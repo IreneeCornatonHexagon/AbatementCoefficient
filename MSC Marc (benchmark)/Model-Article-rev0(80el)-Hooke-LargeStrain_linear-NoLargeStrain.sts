@@ -1,0 +1,24 @@
+style=1
+information summary of job:  Model-Article-rev0(80el)-Hooke-LargeStrain_linear-NoLargeStrain
+version:  Marc 2025.2
+date:     Tue Oct 13 11:30:15 2026
+
+    case   inc  cycl  sepa cut   cycl   separ   cut  rmesh time step   total time        displ-mag              
+      #     #     #     #   #      #      #      #     #      of           of         min         max    
+               |--of the inc--|------of the analysis------| the inc      the job
+
+      0      0    0    0    0       0       0     0     0  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+      1      1    1    0    0       1       0     0     0  1.0000E-01  1.0000E-01  6.4891E-15  3.5253E+00
+      1      2    1    0    0       2       0     0     0  1.0000E-01  2.0000E-01  1.2978E-14  7.0506E+00
+      1      3    1    0    0       3       0     0     0  1.0000E-01  3.0000E-01  1.9467E-14  1.0576E+01
+      1      4    1    0    0       4       0     0     0  1.0000E-01  4.0000E-01  2.5956E-14  1.4101E+01
+      1      5    1    0    0       5       0     0     0  1.0000E-01  5.0000E-01  3.2446E-14  1.7626E+01
+      1      6    1    0    0       6       0     0     0  1.0000E-01  6.0000E-01  3.8935E-14  2.1152E+01
+      1      7    1    0    0       7       0     0     0  1.0000E-01  7.0000E-01  4.5424E-14  2.4677E+01
+      1      8    1    0    0       8       0     0     0  1.0000E-01  8.0000E-01  5.1913E-14  2.8202E+01
+      1      9    1    0    0       9       0     0     0  1.0000E-01  9.0000E-01  5.8402E-14  3.1728E+01
+      1     10    1    0    0      10       0     0     0  1.0000E-01  1.0000E+00  6.4891E-14  3.5253E+01
+
+ Job ends with exit number :    3004
+            total wall time:         14.22
+            total cpu  time:         19.06

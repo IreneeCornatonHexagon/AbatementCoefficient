@@ -1,0 +1,361 @@
+ 
+Program name         : marc  
+Job ID               : C:\Users\tcpham\OneDrive - Octave\Documents\WORKS\Docs Pipestress Dev Team\00001-coefficent g Article\Analysis Hex\Model-Article-rev0(80el)-Hooke-LargeStrain_linear-NoLargeStrain 
+Version type         : i8  
+User subroutine name :   
+User objects/libs    :   
+Restart file job ID  :    
+Substructure file ID :    
+Post file job ID     :    
+Defaults file ID     :    
+View factor file ID  :    
+Save generated module: no 
+MPI library          : intelmpi 
+Contact decoupling   : 0 
+DDM processes        :  
+Element loop threads : 2 
+Solver processes     :  
+Solver threads       :  
+GPGPU option         : auto 
+Host file            :    
+Distributed i/o      :    
+Run directory        : C:\Users\tcpham\OneDrive - Octave\Documents\WORKS\Docs Pipestress Dev Team\00001-coefficent g Article\Analysis Hex 
+Scratch directory    : C:\Users\tcpham\OneDrive - Octave\Documents\WORKS\Docs Pipestress Dev Team\00001-coefficent g Article\Analysis Hex 
+Default bin directory: C:\Program Files\MSC.Software\Marc\2025.2.0\marc2025.2\bin\win64i8 
+Material database    : C:\Program Files\MSC.Software\Marc\2025.2.0\marc2025.2\AF_flowmat\  
+  
+ 
+Tue 10/13/2026 
+11:30 AM
+ 
+ Marc Model-Article-rev0(80el)-Hooke-LargeStrain_linear-NoLargeStrain begins execution
+
+     (c) COPYRIGHT 2025 Hexagon Manufacturing Intelligence, Inc., all rights reserved
+
+
+ Requested number of element threads                     =    2
+ Requested number of solver threads                      =    1
+
+
+ VERSION: Marc 2025.2, build 7edd4dcac (2025-11-22)
+
+
+
+     Date: Tue Oct 13 11:30:15 2026
+
+                              Marc execution begins
+ Date:          Tue Oct 13 11:30:15 2026
+ MSC Id:        00090faa0001 (ethernet) (Intel)
+ Hostname:      PAR-XTCPHAM01 (user tcpham, display PAR-XTCPHAM01)
+ License files: 27500@PAR-XTCPHAM01
+ CEID:          ADFEB9AB-B3AE86A5
+ User:          tcpham
+ Display:       PAR-XTCPHAM01
+ LAPI Version:  LAPI 2025.1.0 (CL 81b1d9c5) (FLEXlm 11.19.6.3)
+Acquired 1 license for Marc from license server on host PAR-XTCPHAM01
+
+
+             general memory initially set to =        25 MByte
+
+             maximum available memory set to =     64980 MByte
+
+             general memory increasing from      25 MByte to     133 MByte
+
+   Customer Entitlement ID
+        ADFEB9AB-B3AE86A5
+
+Acquired 1 license for Marc GPU from license server on host PAR-XTCPHAM01
+Acquired 2 licenses for Marc Parallel from license server on host PAR-XTCPHAM01
+             wall time =           1.00
+
+             wall time =           1.00
+
+
+             Number of warning messages is 1
+             wall time =           1.00
+
+
+             total  memory =          252  MByte
+
+             e n d   o f   i n c r e m e n t       0
+             wall time =           1.00
+
+
+             start of loadcase :   1
+             loadcase title    :           lcase1
+
+
+             convergence testing is on both residual and displacement
+
+
+             control of residual convergence:
+               relative tolerance:              5.00000E-03
+               cut-off value     :              0.00000E+00
+               absolute tolerance:              0.00000E+00
+               relative moment tolerance:       5.00000E-03
+               moment cut-off value     :       0.00000E+00
+               absolute moment tolerance:       0.00000E+00
+
+             control of displacement convergence:
+               relative tolerance:              1.00000E-02
+               cut-off value     :              0.00000E+00
+               absolute tolerance:              0.00000E+00
+               relative rotation tolerance:     1.00000E-02
+               rotation cut-off value     :     0.00000E+00
+               absolute rotation tolerance:     0.00000E+00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       1
+
+             stress pass                   
+
+             start of assembly     cycle number is     0
+             wall time =           1.00
+
+             using gpu id   0 : NVIDIA RTX 2000 Ada Generation Laptop GPU
+
+
+             start of matrix solution
+             wall time =           2.00
+
+
+
+             singularity ratio    4.8152E-04
+
+
+             end of matrix solution
+             wall time =           2.00
+
+
+             total  memory =          610  MByte
+
+             e n d   o f   i n c r e m e n t       1
+             wall time =           3.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       2
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =           3.00
+
+
+             total  memory =          610  MByte
+
+             e n d   o f   i n c r e m e n t       2
+             wall time =           3.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       3
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =           3.00
+
+
+             total  memory =          610  MByte
+
+             e n d   o f   i n c r e m e n t       3
+             wall time =           4.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       4
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =           4.00
+
+
+             total  memory =          610  MByte
+
+             e n d   o f   i n c r e m e n t       4
+             wall time =           5.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       5
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =           5.00
+
+
+             total  memory =          610  MByte
+
+             e n d   o f   i n c r e m e n t       5
+             wall time =           6.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       6
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =           6.00
+
+
+             total  memory =          610  MByte
+
+             e n d   o f   i n c r e m e n t       6
+             wall time =           7.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       7
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =           8.00
+
+
+             total  memory =          610  MByte
+
+             e n d   o f   i n c r e m e n t       7
+             wall time =          10.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       8
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          10.00
+
+
+             total  memory =          610  MByte
+
+             e n d   o f   i n c r e m e n t       8
+             wall time =          11.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       9
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          12.00
+
+
+             total  memory =          610  MByte
+
+             e n d   o f   i n c r e m e n t       9
+             wall time =          13.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      10
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          13.00
+
+
+             total  memory =          610  MByte
+
+             e n d   o f   i n c r e m e n t      10
+             wall time =          14.00
+
+Returned 1 license for Marc
+Returned 1 license for Marc GPU
+Returned 2 licenses for Marc Parallel
+
+
+             memory usage:                       MByte       words  % of total
+
+              within general memory:           
+               element stiffness matrices:          25     6430100         4.0
+               solver: first part                   46    11975376         7.5
+               overallocation initial allocation    63    16466204        10.3
+               other:                                1      132784         0.1
+              allocated separately:
+               solver 12                           311    81526784        51.0
+               nodal vectors:                       18     4760284         3.0
+               defined sets:                         0       64654         0.0
+               tyings:                               0       29498         0.0
+               transformations:                      0       64328         0.0
+               kinematic boundary conditions:        0        1810         0.0
+               tables:                               0         104         0.0
+               points, curves and surfaces:          0       12188         0.0
+               mem_none:                            48    12522416         7.8
+               element storage:                     71    18725328        11.7
+               material properties:                  0        4636         0.0
+               element coloring resident:            0       32032         0.0
+               element coloring peak:                1      192198         0.1
+               multi-threading scratch array:        0         296         0.0
+               executable and common blocks:        27     7000000         4.4
+               ---------------------------------------------------------------
+               total:                              610   159908754
+
+               general memory allocated:           134    35004464
+               general memory used:                 71    18538260
+
+               peak memory usage:                  611   160101742
+
+
+             timing information:                             wall time      cpu time
+
+               total time for input:                              0.95          0.94
+               total time for stiffness matrix assembly:          3.11          5.81
+               total time for mass matrix assembly:               0.00          0.00
+               total time for stress recovery:                    4.18          6.64
+               total time for matrix solution:                    1.10          1.03
+               total time for output:                             4.36          4.14
+               total time for miscellaneous:                      0.52          0.48
+               ---------------------------------------------------------------------
+               total time:                                       14.22         19.05
+
+
+             multi-threading overheads:                      wall time      cpu time
+
+               total time for multi-threading:                    0.02          0.06
+               (note that this time is also counted
+                in other sections)
+
+
+
+             **************************************************************************
+
+
+             
+             This is a successful completion to a Marc simulation,
+             indicating that no additional incremental data was
+             found and that the analysis is complete.
+             
+
+
+
+
+             **************************************************************************
+
+
+
+
+
+                                        Marc 2025.2
+
+                                        Number of warning messages is 1
+
+                                        Exit number 3004

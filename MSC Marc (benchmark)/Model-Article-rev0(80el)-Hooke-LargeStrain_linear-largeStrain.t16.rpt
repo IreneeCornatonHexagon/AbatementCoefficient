@@ -1,0 +1,128 @@
+
+  Model:           C:\Users\tcpham\OneDrive - Octave\Documents\WORKS\Docs Pipestress Dev Team\00001-coefficent g Article\Analysis Hex\Model-Article-rev0(80el)-Hooke-LargeStrain_linear-largeStrain.t16
+
+  Title:           lcase1
+
+  Selected Scalar: Equivalent Von Mises Stress
+
+  Unit System:     mm, s, N, degC, A, mol, cd
+
+  Nodes              16082          Elements              16000
+  Points               408          Curves                    0
+  Surfaces               1          Solids                    0
+
+  SCALARS  40
+  ========================================
+    Displacement X
+    Displacement Y
+    Displacement Z
+    Rotation X
+    Rotation Y
+    Rotation Z
+    External Force X
+    External Force Y
+    External Force Z
+    External Moment X
+    External Moment Y
+    External Moment Z
+    Reaction Force X
+    Reaction Force Y
+    Reaction Force Z
+    Reaction Moment X
+    Reaction Moment Y
+    Reaction Moment Z
+    Equivalent Von Mises Stress
+    Comp 11 of Stress
+    Comp 22 of Stress
+    Comp 33 of Stress
+    Comp 12 of Stress
+    Comp 23 of Stress
+    Comp 31 of Stress
+    Displacement
+    Rotation
+    External Force
+    External Moment
+    Reaction Force
+    Reaction Moment
+    Normal Stress
+    Shear Stress
+    Minimum Principal Value of Stress
+    Intermediate Principal Value of Stress
+    Maximum Principal Value of Stress
+    Major Principal Value of Stress
+    Maximum Principal Shear Value of Stress
+    Equivalent of Stress
+    Triaxiality of Stress
+
+  VECTORS  13
+  ========================================
+    Displacement
+    Rotation
+    External Force
+    External Moment
+    Reaction Force
+    Reaction Moment
+    Normal Stress
+    Shear Stress
+    Minimum Principal Value of Stress
+    Intermediate Principal Value of Stress
+    Maximum Principal Value of Stress
+    Major Principal Value of Stress
+    Maximum Principal Shear Value of Stress
+
+  TENSORS   1
+  ========================================
+    Stress
+
+
+  ELEMENT CLASSES
+
+       Class       Count
+      -------------------
+       quad4        16000
+
+
+  ELEMENT TYPES
+
+       Type       Count
+      -----------------
+        75        16000
+
+
+
+  GLOBALS
+  =============================================================
+                                 Increment         10
+                             Sub Increment          0
+                                      Time      1.000000000000e+00 s
+                                 Frequency      0.000000000000e+00 Hz
+                                     Modal         Off
+                                    Buckle         Off
+                                  Harmonic         Off
+                                   Complex         Off
+                          Process Pressure      0.000000000000e+00 MPa
+                                    Cycles          3
+                                Separation          0
+                                   Cutback          0
+                                 Splitting          0
+                              Total Volume      1.216582200000e+07 mm^3
+                                Total Mass      0.000000000000e+00 t
+                       Total Strain Energy      1.236698250000e+06 mJ
+                            Plastic Energy      0.000000000000e+00 mJ
+                              Creep Energy      0.000000000000e+00 mJ
+                            Kinetic Energy      0.000000000000e+00 mJ
+                            Damping Energy      0.000000000000e+00 mJ
+                                Total Work      1.238147875000e+06 mJ
+                            Thermal Energy      0.000000000000e+00 mJ
+               Total Elastic Strain Energy      1.236698250000e+06 mJ
+              Total Work by Contact Forces      0.000000000000e+00 mJ
+             Total Work by Friction Forces      0.000000000000e+00 mJ
+                     Total Work by Springs      0.000000000000e+00 mJ
+                 Total Work by Foundations      0.000000000000e+00 mJ
+         Total Work by Applied Force/Disp.      1.238147875000e+06 mJ
+
+            Loadcase Percentage Completion      0.000000000000e+00 %
+                                   fixed 1      0.000000000000e+00 
+                                 initial 2      2.000000000000e+01 
+                       apply_temperature 3      5.500000000000e+02 
+

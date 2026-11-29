@@ -1,0 +1,1847 @@
+                            M               M
+                            W               W
+                          MMMMM           MMMMM
+                          WWWWW           WWWWW
+                        MMMMMMMMM       MMMMMMMMM
+                        WWWWWWWWW       WWWWWWWWW
+                      MMMMMMMMMMMMM   MMMMMMMMMMMMM
+                      WWWWWWWWWWWWW   WWWWWWWWWWWWW
+                    MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+                    WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+                    MMMMMMMM MMMMMMMMMMMMMMM MMMMMMMM
+                    WWWWWWWW WWWWWWWWWWWWWWW WWWWWWWW
+                    MMMMMM     MMMMMMMMMMM     MMMMMM
+                    WWWWWW     WWWWWWWWWWW     WWWWWW
+                    MMMM         MMMMMMM         MMMM
+                    WWWW         WWWWWWW         WWWW
+                    MM             MMM             MM
+                    WW             WWW             WW
+                    M               M               M
+                    W               W               W
+                    MM             MMM             MM
+                    WW             WWW             WW
+                    MMMM         MMMMMMM         MMMM
+                    WWWW         WWWWWWW         WWWW
+                    MMMMMM     MMMMMMMMMMM     MMMMMM
+                    WWWWWW     WWWWWWWWWWW     WWWWWW
+                    MMMMMMMM MMMMMMMMMMMMMMM MMMMMMMM
+                    WWWWWWWW WWWWWWWWWWWWWWW WWWWWWWW
+                    MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+                    WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+                      MMMMMMMMMMMMM   MMMMMMMMMMMMM
+                      WWWWWWWWWWWWW   WWWWWWWWWWWWW
+                        MMMMMMMMM       MMMMMMMMM
+                        WWWWWWWWW       WWWWWWWWW
+                          MMMMM           MMMMM
+                          WWWWW           WWWWW
+                            M               M
+                            W               W
+
+             version: Marc 2025.2, build 7edd4dcac (2025-11-22)
+
+             machine type: WINDOWS
+
+             integer*8 version: integers are 64-bits
+
+             date: Tue Oct 13 11:30:15 2026
+
+
+             (c) COPYRIGHT 2025 Hexagon Manufacturing Intelligence, Inc., all rights reserved
+
+                    Marc - W i n d o w s       
+
+                     i n p u t   d a t a
+
+
+                p a g e          1
+
+                             10        20        30        40        50        60        70        80        90       100       110       120       130       140       150       160
+                     ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+                     title               linear-NoLargeStrain
+                     $....MARC input file produced by Marc Mentat 2025.2
+                     $...................................
+                     $....input file using extended precision
+    card         5   extended
+                     $...................................
+                     sizing                                 0     16000     16082         0
+                     alloc                       25
+                     elements                    75
+    card        10   version                     15         2         0         0
+                     table                        0         0         2         1         1         0         0         1         1
+                     processor                    1         1         1         0
+                     ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+                             10        20        30        40        50        60        70        80        90       100       110       120       130       140       150       160
+                     ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+                     ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+1
+
+             The following units are used as base quantities:
+
+                 Quantity                    Unit
+
+                 length                      millimeter
+                 time                        second
+                 current                     ampere
+                 temperature                 Degree Celsius
+                 amount of substance         mole
+                 luminous intensity          candela
+                 force                       newton
+
+             - A consistent mass unit is used for all analysis passes
+
+             - A consistent energy unit is used for all analysis passes
+
+             - Force is a base quantity and mass will be derived
+
+
+             general memory increasing from      25 MByte to     133 MByte
+
+
+             memory increased to        35004464 words during 
+             pre-reading of sets
+
+
+             *** warning - GPGPU device 0 : NVIDIA RTX 2000 Ada Generation Laptop GPU has TCC mode disabled.
+
+             allocated          2 words of memory due to tables
+
+
+   Customer Entitlement ID
+        ADFEB9AB-B3AE86A5
+
+
+
+                    *************************************************
+                    *************************************************
+
+                     program sizing and options requested as follows
+
+
+
+                     element type requested*************************        75
+                     number of elements in mesh*********************     16000
+                     number of nodes in mesh************************     16082
+                     load correction was suppressed*****************
+                     number of constraint(tying) equations**********       160
+                     number of retained nodes plus one**************         8
+                     elastic re-analysis flagged********************
+                     values stored at all integration points********
+                     tape no.for input of coordinates + connectivity         5
+                     no.of different materials    1 max.no of slopes         5
+                     number of points on shell section *************         5
+                     new style input format will be used************
+                     requested number of element threads************         2
+                     requested number of solver threads*************         1
+                     number of tables used *************************         1
+                     extended precision input is used ************** 
+                     Marc input version ****************************        15
+                     maximum number of boundary conditions *********         3
+                     suppress echo of list items *******************
+                     suppress echo of bc summary *******************
+                     suppress echo of nurbs data *******************
+
+
+                     end of parameters and sizing
+                    *************************************************
+                    *************************************************
+
+
+
+
+
+                              key to stress, strain and displacement output
+
+
+
+                                        element type        75
+
+
+                              4-node shell element                                   
+
+                              generalized strains in local coordinates                
+                                1=local x membrane                                    
+                                2=local y membrane                                    
+                                3=local xy shear                                      
+                                4=local yz transverse shear                           
+                                5=local zx transverse shear                           
+                              stresses correspond to strains in each fiber            
+
+                              transverse shear strain distribution is constant 
+                               through the thickness                           
+
+                              displacements in global directions                      
+                                1=u global x direction                                
+                                2=v global y direction                                
+                                3=w global z direction                                
+                                4=theta x rotation about global x axis                
+                                5=theta y rotation about global y axis                
+                                6=theta z rotation about global z axis                
+
+             allocated    4695956 words of memory due to nodal vectors
+
+
+             allocated        102 words of memory due to tables
+
+
+             allocated       1546 words of memory due to boundary conditions
+
+
+             allocated       7344 words of memory due to geometric points
+
+
+             allocated         46 words of memory due to geometric curves
+
+
+             allocated       4742 words of memory due to geometric surfaces
+
+
+             allocated      64328 words of memory due to shell, user or contact transformations
+
+
+             allocated       6408 words of memory due to tyings
+
+
+             allocated         32 words of memory due to tyings
+
+
+
+             workspace needed for input and stiffness assembly:         1089256
+
+
+             internal core allocation parameters
+             degrees of freedom per node (ndeg)  6
+             max. number of coordinates per node  3
+             max. nodes per element (nnodmx)  4
+             max. invariants per int. points (neqst)  5
+             max.stress components per int. point (nstrmx)  25
+             strains per integration point (ngens) 11
+
+
+             flag for element storage (ielsto)  0
+
+             element data in core
+
+             memory usage per element group
+                group   # elements     nelsto      MByte            words
+                  1        16000        1124          69          17984000
+                ----------------------------------------------------------
+                total      16000                      69          17984000
+
+
+
+                              internal element variables
+
+
+
+                              internal element number         1  library code type   75
+                              number of nodes=  4
+                              stresses stored per integration point =  5
+                              direct continuum components stored =  2
+                              shear continuum components stored =  3
+                              shell/beam flag = 1
+                              curvilinear  coord. flag = 0
+                              int.points for elem. stiffness  4
+                              number of local inertia directions  6
+                              int.point for print if all points not flagged  5
+                              int. points for dist. surface loads (pressure)  4
+                              library code type =    75
+                              large disp. row counts     6    6   11    0    0    0    0    0    0    0    0
+
+
+
+                              residual load correction is switched off
+
+
+
+             $...................                                                                                                                                            
+
+             solver                                                                                                                                                          
+             ----------
+
+
+             Mumps direct sparse solver invoked
+
+             optimize                    11                                                                                                                                  
+             ----------
+
+
+
+             metis nested dissection algorithm
+
+             points                                                                                                                                                          
+             ----------
+
+
+             surfaces                                                                                                                                                        
+             ----------
+
+
+             $....surface 1                                                                                                                                                  
+
+             surface number          1 is a NURBS surface 
+
+             connectivity                                                                                                                                                    
+             ----------
+
+             geometry id =                   1
+             material id =                   1
+
+                meshr1,  iprnt
+                      5      1
+                elem no., type,        nodes
+
+             coordinates                                                                                                                                                     
+             ----------
+
+             ncrd1 ,meshr1,iprnt
+                    3         5         1
+                   node      coordinates
+
+             define              element             set                 apply_temperature_elements                                                                          
+             ----------
+
+             from element          1 to element      16000 by          1
+
+             define              element             set                 initial_elements                                                                                    
+             ----------
+
+             from element          1 to element      16000 by          1
+
+             define              node                set                 fixed_nodes                                                                                         
+             ----------
+
+             a list of nodes given below 
+                 16282     16283
+
+             define              node                set                 rbe2_1_nodes                                                                                        
+             ----------
+
+             from node      16201 to node      16280 by          1
+
+             define              node                set                 rbe2_2_nodes                                                                                        
+             ----------
+
+             from node          1 to node         80 by          1
+
+             attach node                                                                                                                                                     
+             ----------
+
+
+             allocated         16 words of memory due to attach options
+
+
+             nodes attached to point            24
+             a list of nodes given below 
+                     1
+
+             nodes attached to point           482
+             a list of nodes given below 
+                 16201
+
+             attach face                                                                                                                                                     
+             ----------
+
+
+             allocated     160000 words of memory due to attach options
+
+
+             attach information given using Mentat convention
+
+             surface id          1
+             from element        1 to element    16000 by        1
+             face id     1
+
+             isotropic           structural                                                                                                                                  
+             ----------
+
+
+             isotropic material  material id =               1
+              elastic    yield criteria
+              isotropic  hardening rule
+
+             material name is:       material1               
+
+
+                 structural  property                         value       table id
+
+
+             Youngs modulus                              1.55000E+05              0
+             Poissons ratio                              3.00000E-01              0
+             mass density                                0.00000E+00              0
+             shear modulus                               5.96154E+04              0
+             secant coeff. thermal expansion             1.85000E-05              0
+             reference temperature for secant coeff.     2.00000E+01
+             Yield stress                                1.00000E+20              0
+             cost per unit volume                        0.00000E+00              0
+             cost per unit mass                          0.00000E+00              0
+
+
+
+             mat color                                                                                                                                                       
+             ----------
+
+
+             material id is:                  1
+                material type      =          1
+                material RGB color =        230         0         0
+
+             table               temperature                                                                                                                                 
+             ----------
+
+
+             table identifier                  3
+
+             dependent variable type: temperature                                       
+             table name is           temperature                     
+             unit number                       5
+             number of independent var.        1
+             read independent variable, function pairs
+             abscissa                  
+             time                       
+             number of data points             2
+               extrapolation is used if independent variable is outside range
+                   first    variable             function
+                      1    0.00000E+00         2.00000E+01
+                      2    1.00000E+00         5.50000E+02
+
+             geometry                                                                                                                                                        
+             ----------
+
+
+             geometry name is:       geom1
+
+
+             geometry id =                 1
+             geometry RGB color =        230         0         0
+
+             geometric parameter       value
+                       1             3.76000E+00
+                       2             0.00000E+00
+                       3             0.00000E+00
+                       4             0.00000E+00
+                       5             0.00000E+00
+                       6             0.00000E+00
+                       7             0.00000E+00
+                       8             0.00000E+00
+
+             fixed disp                                                                                                                                                      
+             ----------
+
+
+             read data from unit    5
+
+             name of boundary condition fixed
+
+             Prescribed Displacement for dof  1 =      0.00000E+00  table id is        0
+
+             Prescribed Displacement for dof  2 =      0.00000E+00  table id is        0
+
+             Prescribed Displacement for dof  3 =      0.00000E+00  table id is        0
+
+             Prescribed Displacement for dof  4 =      0.00000E+00  table id is        0
+
+             Prescribed Displacement for dof  5 =      0.00000E+00  table id is        0
+
+             Prescribed Displacement for dof  6 =      0.00000E+00  table id is        0
+
+             applied to node ids       
+
+             fixed_nodes
+
+             initial state                                                                                                                                                   
+             ----------
+
+
+             read data from unit    5
+
+             name of initial  condition initial
+
+             state variable number     1
+
+             read from data     1 geometric types 
+
+             Initial State Variable=      2.00000E+01  table id is        0
+
+             applied to element ids    
+
+             initial_elements
+
+             change state                                                                                                                                                    
+             ----------
+
+
+             read data from unit    5
+
+             name of boundary condition apply_temperature
+
+             state variable number     1
+
+             read from data     1 geometric types 
+
+             State Variable        =      1.00000E+00  table id is        3
+
+             applied to element ids    
+
+             apply_temperature_elements
+
+             loadcase            linear-NoLargeStrain                                                                                                                        
+             ----------
+
+
+             activate boundary condition initial
+
+             activate boundary condition fixed
+
+             rbe2                                                                                                                                                            
+             ----------
+
+             read from unit     5
+             reference node                
+             a list of nodes given below 
+                 16283
+             DOF of the tied nodes        =         0
+             tied node type               =         1
+                    0,1 = node 
+                    23  = model section vertex 
+             name of node set is rbe2_1_nodes
+             reference node                
+             a list of nodes given below 
+                 16282
+             DOF of the tied nodes        =         0
+             tied node type               =         1
+                    0,1 = node 
+                    23  = model section vertex 
+             name of node set is rbe2_2_nodes
+
+             no print                                                                                                                                                        
+             ----------
+
+
+             post                                                                                                                                                            
+             ----------
+
+             number of element variables on post file:    2
+
+             binary post file will be used
+
+             initial output frequency of post file:       1
+
+             Marc 2025 style post file
+
+             post variable     1 is post code    17 =                                                 
+             post variable     2 is post code   311 =                                                 
+             maximum record length on binary post file=          16082
+             approximate no. of words per increment on file=         448016
+
+
+             parameters                                                                                                                                                      
+             ----------
+
+
+             parameters set as follows 
+
+             predictor used for stress-strain calculation    1.00000E+00
+             penalty factor for boundary conditions          1.00000E+09
+             penalty for incompressibility - r-p flow        1.00000E+02
+             penalty for incompressibility - fluid flow      1.00000E+06
+             beta parameter for Newmark operator             2.50000E-01
+             gamma parameter for Newmark operator            5.00000E-01
+             gamma1 parameter for Single-Step-Houbolt        1.50000E+00
+             gamma parameter for Single-Step-Houbolt        -5.00000E-01
+             sharp angle for sticking/separating - 2D        8.62500E+00
+             sharp angle for sticking/separating - 3D        2.00000E+01
+             initial strain rate for r-p flow                1.00000E-04
+             lowest strain rate cut-off for r-p flow         1.00000E-06
+             fraction of dilatational stress neglected       1.00000E+00
+             factor for drilling d.o.f for shells            1.00000E-04
+             factor for displacement after rezoning          1.00000E+00
+
+             universal gas constant                          8.31446E+03
+             absolute temperature offset                     2.73150E+02
+             thermal properties evaluation weight            5.00000E-01
+             surface projection factor in ssh dynamics       0.00000E+00
+             Stefan Boltzmann constant                       5.67037E-11
+             Planck's second radiation constant              1.43877E+01
+             Speed of light in vacuum                        2.99790E+11
+             Permeability of vacuum                          1.25664E-06
+             Permittivity of vacuum                          8.85419E-18
+             maximum iterative displacement component        1.00000E+30
+             initial stiffness to simulate sticking          0.00000E+00
+             minimum angle between the normal vectors of 
+             contacting segments                             1.20000E+02
+             radiation reflection cut-off                    1.00000E-03
+             angle for averaging adjacent beams (s2s)        1.60000E+02
+             stabilizer stiffness for model sections         0.00000E+00
+
+             maximum change in temperature per iteration     1.00000E+02
+             maximum rbe3 conditioning number                0.10000E+07
+             gasket initial stress stiffness factor          4.00000E-01
+
+             end option                                                                                                                                                      
+             ----------
+
+             wall time =           1.00
+
+             wall time =           1.00
+
+
+             Mumps direct symmetric multi-frontal sparse solver is invoked for region   1
+
+
+             number of element groups used:         1
+
+                group     # elements     element type     material                             formulation
+
+                   1       16000            75                1                                    S
+ 
+               formulation:
+                     S:   small displacement
+ 
+
+             Number of warning messages is 1
+
+
+             maximum connectivity in stiffness matrix is        161 at node      16282
+
+
+
+             maximum half-bandwidth is      16081  between nodes          1  and      16282
+
+             number of profile entries excluding fill-in is           80482
+
+
+
+             total workspace needed with in-core matrix storage =        18538264
+               part of solver workspace is allocated separately
+
+             allocated        264 words of memory due to kinematic boundary conditions
+
+             wall time =           1.00
+
+
+
+
+
+
+
+             load increments for each degree of freedom
+             summed over the whole model
+
+             from distributed loads
+             dist. loads on undeformed configuration - increments for dist. loads
+             increments for point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+
+             point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+
+             increment zero is a null step
+
+
+             total strain energy         is    0.00000E+00
+               within which:
+               elastic strain energy     is    0.00000E+00
+             total ext-force work        is    0.00000E+00
+               within which:
+               work by appl. force/disp. is    0.00000E+00
+               work by frictional forces is    0.00000E+00
+
+
+             memory usage:                       MByte       words  % of total
+
+              within general memory:           
+               element stiffness matrices:          25     6430100         9.7
+               solver: first part                   46    11975376        18.2
+               overallocation initial allocation    63    16466204        25.0
+               other:                                1      132784         0.2
+              allocated separately:
+               nodal vectors:                       18     4760284         7.2
+               defined sets:                         0       64654         0.1
+               tyings:                               0       29498         0.0
+               transformations:                      0       64328         0.1
+               kinematic boundary conditions:        0        1810         0.0
+               tables:                               0         104         0.0
+               points, curves and surfaces:          0       12188         0.0
+               mem_none:                             0       98598         0.1
+               element storage:                     71    18725328        28.4
+               material properties:                  0        4636         0.0
+               element coloring resident:            0       32032         0.0
+               element coloring peak:                1      192198         0.3
+               multi-threading scratch array:        0         296         0.0
+               executable and common blocks:        27     7000000        10.6
+               ---------------------------------------------------------------
+               total:                              252    65958152
+
+               general memory allocated:           134    35004464
+               general memory used:                 71    18538260
+
+               peak memory usage:                  254    66499324
+
+             e n d   o f   i n c r e m e n t       0
+
+             binary post data at increment       0.  subincrement    0.  on file 16
+             wall time =           1.00
+
+
+             $...................                                                                                                                                            
+
+             $....start of loadcase lcase1                                                                                                                                   
+
+             title               lcase1                                                                                                                                      
+             ----------
+
+
+             loadcase            lcase1                                                                                                                                      
+             ----------
+
+
+             activate boundary condition fixed
+
+             activate boundary condition apply_temperature
+
+             control             structural                                                                                                                                  
+             ----------
+
+
+             control information for region   1
+
+             maximum number of increments      99999
+             maximum number of recycles           10
+             minimum number of recycles            0
+
+             convergence testing is on both residual and displacement
+
+
+             control of residual convergence:
+               relative tolerance:              5.00000E-03
+               cut-off value     :              0.00000E+00
+               absolute tolerance:              0.00000E+00
+               relative moment tolerance:       5.00000E-03
+               moment cut-off value     :       0.00000E+00
+               absolute moment tolerance:       0.00000E+00
+
+             control of displacement convergence:
+               relative tolerance:              1.00000E-02
+               cut-off value     :              0.00000E+00
+               absolute tolerance:              0.00000E+00
+               relative rotation tolerance:     1.00000E-02
+               rotation cut-off value     :     0.00000E+00
+               absolute rotation tolerance:     0.00000E+00
+
+
+
+             full newton-raphson technique chosen
+
+             convergence testing is automatically switched between
+             residual and displacement testing if reactions or displacements 
+             become too small 
+
+             control messages will be written to log file
+
+             parameters                                                                                                                                                      
+             ----------
+
+
+             parameters set as follows 
+
+             predictor used for stress-strain calculation    1.00000E+00
+             penalty factor for boundary conditions          1.00000E+09
+             penalty for incompressibility - r-p flow        1.00000E+02
+             penalty for incompressibility - fluid flow      1.00000E+06
+             beta parameter for Newmark operator             2.50000E-01
+             gamma parameter for Newmark operator            5.00000E-01
+             gamma1 parameter for Single-Step-Houbolt        1.50000E+00
+             gamma parameter for Single-Step-Houbolt        -5.00000E-01
+             sharp angle for sticking/separating - 2D        8.62500E+00
+             sharp angle for sticking/separating - 3D        2.00000E+01
+             initial strain rate for r-p flow                1.00000E-04
+             lowest strain rate cut-off for r-p flow         1.00000E-06
+             fraction of dilatational stress neglected       1.00000E+00
+             factor for drilling d.o.f for shells            1.00000E-04
+             factor for displacement after rezoning          1.00000E+00
+
+             universal gas constant                          8.31446E+03
+             absolute temperature offset                     2.73150E+02
+             thermal properties evaluation weight            5.00000E-01
+             surface projection factor in ssh dynamics       0.00000E+00
+             Stefan Boltzmann constant                       5.67037E-11
+             Planck's second radiation constant              1.43877E+01
+             Speed of light in vacuum                        2.99790E+11
+             Permeability of vacuum                          1.25664E-06
+             Permittivity of vacuum                          8.85419E-18
+             maximum iterative displacement component        1.00000E+30
+             initial stiffness to simulate sticking          0.00000E+00
+             minimum angle between the normal vectors of 
+             contacting segments                             1.20000E+02
+             radiation reflection cut-off                    1.00000E-03
+             angle for averaging adjacent beams (s2s)        1.60000E+02
+             stabilizer stiffness for model sections         0.00000E+00
+
+             maximum change in temperature per iteration     1.00000E+02
+             maximum rbe3 conditioning number                0.10000E+07
+             gasket initial stress stiffness factor          4.00000E-01
+
+             auto load                                                                                                                                                       
+             ----------
+
+
+             iotnum,incasm
+                     10         0
+
+
+             maximum number of time step cutback           10
+             maximum number of forced remeshing             1
+             cutback step for next forced remeshing         0
+
+             time step                                                                                                                                                       
+             ----------
+
+             time increment =     1.00000E-01
+
+             continue                                                                                                                                                        
+             ----------
+
+
+
+             equal load incs specified for      10 increments
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       1
+
+             stress pass                   
+
+
+
+
+
+
+             load increments for each degree of freedom
+             summed over the whole model
+
+             from distributed loads
+             dist. loads on undeformed configuration - increments for dist. loads
+             increments for point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+
+             point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+             start of assembly     cycle number is     0
+             wall time =           1.00
+
+             Metis nested dissection ordering used
+             using gpu id   0 : NVIDIA RTX 2000 Ada Generation Laptop GPU
+
+
+             start of matrix solution
+             wall time =           2.00
+
+
+
+             estimated minimum memory required for in-core  matrix full rank solution
+             using MUMPS solver is        374 MBytes. 
+
+
+             estimated minimum memory required for out-of-core  matrix full rank solution
+             using MUMPS solver is        106 MBytes. 
+
+
+             singularity ratio    4.8152E-04
+
+
+             end of matrix solution
+             wall time =           2.00
+
+
+
+             element with highest stress relative to yield is         21
+             where equivalent stress is 1.547E-18  of yield
+
+
+
+
+
+
+
+
+             total transient time = 1.000000000000000E-01
+
+
+
+   WINDOWS version
+   Marc 2025.2
+   output for increment       1. "          lcase1"
+
+
+             total strain energy         is    1.24303E+04
+               within which:
+               elastic strain energy     is    1.24303E+04
+             total ext-force work        is    1.24305E+04
+               within which:
+               work by appl. force/disp. is    1.24305E+04
+               work by frictional forces is    0.00000E+00
+
+
+             memory usage:                       MByte       words  % of total
+
+              within general memory:           
+               element stiffness matrices:          25     6430100         4.0
+               solver: first part                   46    11975376         7.5
+               overallocation initial allocation    63    16466204        10.3
+               other:                                1      132784         0.1
+              allocated separately:
+               solver 12                           311    81526784        51.0
+               nodal vectors:                       18     4760284         3.0
+               defined sets:                         0       64654         0.0
+               tyings:                               0       29498         0.0
+               transformations:                      0       64328         0.0
+               kinematic boundary conditions:        0        1810         0.0
+               tables:                               0         104         0.0
+               points, curves and surfaces:          0       12188         0.0
+               mem_none:                            48    12522416         7.8
+               element storage:                     71    18725328        11.7
+               material properties:                  0        4636         0.0
+               element coloring resident:            0       32032         0.0
+               element coloring peak:                1      192198         0.1
+               multi-threading scratch array:        0         296         0.0
+               executable and common blocks:        27     7000000         4.4
+               ---------------------------------------------------------------
+               total:                              610   159908754
+
+               general memory allocated:           134    35004464
+               general memory used:                 71    18538260
+
+               peak memory usage:                  611   160101742
+
+             e n d   o f   i n c r e m e n t       1
+
+             binary post data at increment       1.  subincrement    0.  on file 16
+             wall time =           3.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       2
+
+             stress pass                   
+
+
+
+
+
+
+             load increments for each degree of freedom
+             summed over the whole model
+
+             from distributed loads
+             dist. loads on undeformed configuration - increments for dist. loads
+             increments for point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+
+             point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+             end of matrix back substitution
+             wall time =           3.00
+
+
+
+             element with highest stress relative to yield is         21
+             where equivalent stress is 3.093E-18  of yield
+
+
+
+
+
+
+
+
+             total transient time = 2.000000000000000E-01
+
+
+
+   WINDOWS version
+   Marc 2025.2
+   output for increment       2. "          lcase1"
+
+
+             total strain energy         is    4.97210E+04
+               within which:
+               elastic strain energy     is    4.97210E+04
+             total ext-force work        is    4.97222E+04
+               within which:
+               work by appl. force/disp. is    4.97222E+04
+               work by frictional forces is    0.00000E+00
+
+
+             memory usage:                       MByte       words  % of total
+
+              within general memory:           
+               element stiffness matrices:          25     6430100         4.0
+               solver: first part                   46    11975376         7.5
+               overallocation initial allocation    63    16466204        10.3
+               other:                                1      132784         0.1
+              allocated separately:
+               solver 12                           311    81526784        51.0
+               nodal vectors:                       18     4760284         3.0
+               defined sets:                         0       64654         0.0
+               tyings:                               0       29498         0.0
+               transformations:                      0       64328         0.0
+               kinematic boundary conditions:        0        1810         0.0
+               tables:                               0         104         0.0
+               points, curves and surfaces:          0       12188         0.0
+               mem_none:                            48    12522416         7.8
+               element storage:                     71    18725328        11.7
+               material properties:                  0        4636         0.0
+               element coloring resident:            0       32032         0.0
+               element coloring peak:                1      192198         0.1
+               multi-threading scratch array:        0         296         0.0
+               executable and common blocks:        27     7000000         4.4
+               ---------------------------------------------------------------
+               total:                              610   159908754
+
+               general memory allocated:           134    35004464
+               general memory used:                 71    18538260
+
+               peak memory usage:                  611   160101742
+
+             e n d   o f   i n c r e m e n t       2
+
+             binary post data at increment       2.  subincrement    0.  on file 16
+             wall time =           3.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       3
+
+             stress pass                   
+
+
+
+
+
+
+             load increments for each degree of freedom
+             summed over the whole model
+
+             from distributed loads
+             dist. loads on undeformed configuration - increments for dist. loads
+             increments for point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+
+             point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+             end of matrix back substitution
+             wall time =           3.00
+
+
+
+             element with highest stress relative to yield is         21
+             where equivalent stress is 4.640E-18  of yield
+
+
+
+
+
+
+
+
+             total transient time = 3.000000000000000E-01
+
+
+
+   WINDOWS version
+   Marc 2025.2
+   output for increment       3. "          lcase1"
+
+
+             total strain energy         is    1.11872E+05
+               within which:
+               elastic strain energy     is    1.11872E+05
+             total ext-force work        is    1.11875E+05
+               within which:
+               work by appl. force/disp. is    1.11875E+05
+               work by frictional forces is    0.00000E+00
+
+
+             memory usage:                       MByte       words  % of total
+
+              within general memory:           
+               element stiffness matrices:          25     6430100         4.0
+               solver: first part                   46    11975376         7.5
+               overallocation initial allocation    63    16466204        10.3
+               other:                                1      132784         0.1
+              allocated separately:
+               solver 12                           311    81526784        51.0
+               nodal vectors:                       18     4760284         3.0
+               defined sets:                         0       64654         0.0
+               tyings:                               0       29498         0.0
+               transformations:                      0       64328         0.0
+               kinematic boundary conditions:        0        1810         0.0
+               tables:                               0         104         0.0
+               points, curves and surfaces:          0       12188         0.0
+               mem_none:                            48    12522416         7.8
+               element storage:                     71    18725328        11.7
+               material properties:                  0        4636         0.0
+               element coloring resident:            0       32032         0.0
+               element coloring peak:                1      192198         0.1
+               multi-threading scratch array:        0         296         0.0
+               executable and common blocks:        27     7000000         4.4
+               ---------------------------------------------------------------
+               total:                              610   159908754
+
+               general memory allocated:           134    35004464
+               general memory used:                 71    18538260
+
+               peak memory usage:                  611   160101742
+
+             e n d   o f   i n c r e m e n t       3
+
+             binary post data at increment       3.  subincrement    0.  on file 16
+             wall time =           4.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       4
+
+             stress pass                   
+
+
+
+
+
+
+             load increments for each degree of freedom
+             summed over the whole model
+
+             from distributed loads
+             dist. loads on undeformed configuration - increments for dist. loads
+             increments for point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+
+             point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+             end of matrix back substitution
+             wall time =           4.00
+
+
+
+             element with highest stress relative to yield is         21
+             where equivalent stress is 6.187E-18  of yield
+
+
+
+
+
+
+
+
+             total transient time = 4.000000000000000E-01
+
+
+
+   WINDOWS version
+   Marc 2025.2
+   output for increment       4. "          lcase1"
+
+
+             total strain energy         is    1.98884E+05
+               within which:
+               elastic strain energy     is    1.98884E+05
+             total ext-force work        is    1.98889E+05
+               within which:
+               work by appl. force/disp. is    1.98889E+05
+               work by frictional forces is    0.00000E+00
+
+
+             memory usage:                       MByte       words  % of total
+
+              within general memory:           
+               element stiffness matrices:          25     6430100         4.0
+               solver: first part                   46    11975376         7.5
+               overallocation initial allocation    63    16466204        10.3
+               other:                                1      132784         0.1
+              allocated separately:
+               solver 12                           311    81526784        51.0
+               nodal vectors:                       18     4760284         3.0
+               defined sets:                         0       64654         0.0
+               tyings:                               0       29498         0.0
+               transformations:                      0       64328         0.0
+               kinematic boundary conditions:        0        1810         0.0
+               tables:                               0         104         0.0
+               points, curves and surfaces:          0       12188         0.0
+               mem_none:                            48    12522416         7.8
+               element storage:                     71    18725328        11.7
+               material properties:                  0        4636         0.0
+               element coloring resident:            0       32032         0.0
+               element coloring peak:                1      192198         0.1
+               multi-threading scratch array:        0         296         0.0
+               executable and common blocks:        27     7000000         4.4
+               ---------------------------------------------------------------
+               total:                              610   159908754
+
+               general memory allocated:           134    35004464
+               general memory used:                 71    18538260
+
+               peak memory usage:                  611   160101742
+
+             e n d   o f   i n c r e m e n t       4
+
+             binary post data at increment       4.  subincrement    0.  on file 16
+             wall time =           5.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       5
+
+             stress pass                   
+
+
+
+
+
+
+             load increments for each degree of freedom
+             summed over the whole model
+
+             from distributed loads
+             dist. loads on undeformed configuration - increments for dist. loads
+             increments for point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+
+             point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+             end of matrix back substitution
+             wall time =           5.00
+
+
+
+             element with highest stress relative to yield is         21
+             where equivalent stress is 7.734E-18  of yield
+
+
+
+
+
+
+
+
+             total transient time = 5.000000000000000E-01
+
+
+
+   WINDOWS version
+   Marc 2025.2
+   output for increment       5. "          lcase1"
+
+
+             total strain energy         is    3.10756E+05
+               within which:
+               elastic strain energy     is    3.10756E+05
+             total ext-force work        is    3.10764E+05
+               within which:
+               work by appl. force/disp. is    3.10764E+05
+               work by frictional forces is    0.00000E+00
+
+
+             memory usage:                       MByte       words  % of total
+
+              within general memory:           
+               element stiffness matrices:          25     6430100         4.0
+               solver: first part                   46    11975376         7.5
+               overallocation initial allocation    63    16466204        10.3
+               other:                                1      132784         0.1
+              allocated separately:
+               solver 12                           311    81526784        51.0
+               nodal vectors:                       18     4760284         3.0
+               defined sets:                         0       64654         0.0
+               tyings:                               0       29498         0.0
+               transformations:                      0       64328         0.0
+               kinematic boundary conditions:        0        1810         0.0
+               tables:                               0         104         0.0
+               points, curves and surfaces:          0       12188         0.0
+               mem_none:                            48    12522416         7.8
+               element storage:                     71    18725328        11.7
+               material properties:                  0        4636         0.0
+               element coloring resident:            0       32032         0.0
+               element coloring peak:                1      192198         0.1
+               multi-threading scratch array:        0         296         0.0
+               executable and common blocks:        27     7000000         4.4
+               ---------------------------------------------------------------
+               total:                              610   159908754
+
+               general memory allocated:           134    35004464
+               general memory used:                 71    18538260
+
+               peak memory usage:                  611   160101742
+
+             e n d   o f   i n c r e m e n t       5
+
+             binary post data at increment       5.  subincrement    0.  on file 16
+             wall time =           6.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       6
+
+             stress pass                   
+
+
+
+
+
+
+             load increments for each degree of freedom
+             summed over the whole model
+
+             from distributed loads
+             dist. loads on undeformed configuration - increments for dist. loads
+             increments for point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+
+             point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+             end of matrix back substitution
+             wall time =           6.00
+
+
+
+             element with highest stress relative to yield is         21
+             where equivalent stress is 9.280E-18  of yield
+
+
+
+
+
+
+
+
+             total transient time = 6.000000000000000E-01
+
+
+
+   WINDOWS version
+   Marc 2025.2
+   output for increment       6. "          lcase1"
+
+
+             total strain energy         is    4.47489E+05
+               within which:
+               elastic strain energy     is    4.47489E+05
+             total ext-force work        is    4.47500E+05
+               within which:
+               work by appl. force/disp. is    4.47500E+05
+               work by frictional forces is    0.00000E+00
+
+
+             memory usage:                       MByte       words  % of total
+
+              within general memory:           
+               element stiffness matrices:          25     6430100         4.0
+               solver: first part                   46    11975376         7.5
+               overallocation initial allocation    63    16466204        10.3
+               other:                                1      132784         0.1
+              allocated separately:
+               solver 12                           311    81526784        51.0
+               nodal vectors:                       18     4760284         3.0
+               defined sets:                         0       64654         0.0
+               tyings:                               0       29498         0.0
+               transformations:                      0       64328         0.0
+               kinematic boundary conditions:        0        1810         0.0
+               tables:                               0         104         0.0
+               points, curves and surfaces:          0       12188         0.0
+               mem_none:                            48    12522416         7.8
+               element storage:                     71    18725328        11.7
+               material properties:                  0        4636         0.0
+               element coloring resident:            0       32032         0.0
+               element coloring peak:                1      192198         0.1
+               multi-threading scratch array:        0         296         0.0
+               executable and common blocks:        27     7000000         4.4
+               ---------------------------------------------------------------
+               total:                              610   159908754
+
+               general memory allocated:           134    35004464
+               general memory used:                 71    18538260
+
+               peak memory usage:                  611   160101742
+
+             e n d   o f   i n c r e m e n t       6
+
+             binary post data at increment       6.  subincrement    0.  on file 16
+             wall time =           7.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       7
+
+             stress pass                   
+
+
+
+
+
+
+             load increments for each degree of freedom
+             summed over the whole model
+
+             from distributed loads
+             dist. loads on undeformed configuration - increments for dist. loads
+             increments for point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+
+             point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+             end of matrix back substitution
+             wall time =           8.00
+
+
+
+             element with highest stress relative to yield is         21
+             where equivalent stress is 1.083E-17  of yield
+
+
+
+
+
+
+
+
+             total transient time = 7.000000000000000E-01
+
+
+
+   WINDOWS version
+   Marc 2025.2
+   output for increment       7. "          lcase1"
+
+
+             total strain energy         is    6.09083E+05
+               within which:
+               elastic strain energy     is    6.09083E+05
+             total ext-force work        is    6.09097E+05
+               within which:
+               work by appl. force/disp. is    6.09097E+05
+               work by frictional forces is    0.00000E+00
+
+
+             memory usage:                       MByte       words  % of total
+
+              within general memory:           
+               element stiffness matrices:          25     6430100         4.0
+               solver: first part                   46    11975376         7.5
+               overallocation initial allocation    63    16466204        10.3
+               other:                                1      132784         0.1
+              allocated separately:
+               solver 12                           311    81526784        51.0
+               nodal vectors:                       18     4760284         3.0
+               defined sets:                         0       64654         0.0
+               tyings:                               0       29498         0.0
+               transformations:                      0       64328         0.0
+               kinematic boundary conditions:        0        1810         0.0
+               tables:                               0         104         0.0
+               points, curves and surfaces:          0       12188         0.0
+               mem_none:                            48    12522416         7.8
+               element storage:                     71    18725328        11.7
+               material properties:                  0        4636         0.0
+               element coloring resident:            0       32032         0.0
+               element coloring peak:                1      192198         0.1
+               multi-threading scratch array:        0         296         0.0
+               executable and common blocks:        27     7000000         4.4
+               ---------------------------------------------------------------
+               total:                              610   159908754
+
+               general memory allocated:           134    35004464
+               general memory used:                 71    18538260
+
+               peak memory usage:                  611   160101742
+
+             e n d   o f   i n c r e m e n t       7
+
+             binary post data at increment       7.  subincrement    0.  on file 16
+             wall time =          10.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       8
+
+             stress pass                   
+
+
+
+
+
+
+             load increments for each degree of freedom
+             summed over the whole model
+
+             from distributed loads
+             dist. loads on undeformed configuration - increments for dist. loads
+             increments for point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+
+             point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+             end of matrix back substitution
+             wall time =          10.00
+
+
+
+             element with highest stress relative to yield is         21
+             where equivalent stress is 1.237E-17  of yield
+
+
+
+
+
+
+
+
+             total transient time = 7.999999999999999E-01
+
+
+
+   WINDOWS version
+   Marc 2025.2
+   output for increment       8. "          lcase1"
+
+
+             total strain energy         is    7.95536E+05
+               within which:
+               elastic strain energy     is    7.95536E+05
+             total ext-force work        is    7.95555E+05
+               within which:
+               work by appl. force/disp. is    7.95555E+05
+               work by frictional forces is    0.00000E+00
+
+
+             memory usage:                       MByte       words  % of total
+
+              within general memory:           
+               element stiffness matrices:          25     6430100         4.0
+               solver: first part                   46    11975376         7.5
+               overallocation initial allocation    63    16466204        10.3
+               other:                                1      132784         0.1
+              allocated separately:
+               solver 12                           311    81526784        51.0
+               nodal vectors:                       18     4760284         3.0
+               defined sets:                         0       64654         0.0
+               tyings:                               0       29498         0.0
+               transformations:                      0       64328         0.0
+               kinematic boundary conditions:        0        1810         0.0
+               tables:                               0         104         0.0
+               points, curves and surfaces:          0       12188         0.0
+               mem_none:                            48    12522416         7.8
+               element storage:                     71    18725328        11.7
+               material properties:                  0        4636         0.0
+               element coloring resident:            0       32032         0.0
+               element coloring peak:                1      192198         0.1
+               multi-threading scratch array:        0         296         0.0
+               executable and common blocks:        27     7000000         4.4
+               ---------------------------------------------------------------
+               total:                              610   159908754
+
+               general memory allocated:           134    35004464
+               general memory used:                 71    18538260
+
+               peak memory usage:                  611   160101742
+
+             e n d   o f   i n c r e m e n t       8
+
+             binary post data at increment       8.  subincrement    0.  on file 16
+             wall time =          11.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       9
+
+             stress pass                   
+
+
+
+
+
+
+             load increments for each degree of freedom
+             summed over the whole model
+
+             from distributed loads
+             dist. loads on undeformed configuration - increments for dist. loads
+             increments for point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+
+             point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+             end of matrix back substitution
+             wall time =          12.00
+
+
+
+             element with highest stress relative to yield is         21
+             where equivalent stress is 1.392E-17  of yield
+
+
+
+
+
+
+
+
+             total transient time = 8.999999999999999E-01
+
+
+
+   WINDOWS version
+   Marc 2025.2
+   output for increment       9. "          lcase1"
+
+
+             total strain energy         is    1.00685E+06
+               within which:
+               elastic strain energy     is    1.00685E+06
+             total ext-force work        is    1.00687E+06
+               within which:
+               work by appl. force/disp. is    1.00687E+06
+               work by frictional forces is    0.00000E+00
+
+
+             memory usage:                       MByte       words  % of total
+
+              within general memory:           
+               element stiffness matrices:          25     6430100         4.0
+               solver: first part                   46    11975376         7.5
+               overallocation initial allocation    63    16466204        10.3
+               other:                                1      132784         0.1
+              allocated separately:
+               solver 12                           311    81526784        51.0
+               nodal vectors:                       18     4760284         3.0
+               defined sets:                         0       64654         0.0
+               tyings:                               0       29498         0.0
+               transformations:                      0       64328         0.0
+               kinematic boundary conditions:        0        1810         0.0
+               tables:                               0         104         0.0
+               points, curves and surfaces:          0       12188         0.0
+               mem_none:                            48    12522416         7.8
+               element storage:                     71    18725328        11.7
+               material properties:                  0        4636         0.0
+               element coloring resident:            0       32032         0.0
+               element coloring peak:                1      192198         0.1
+               multi-threading scratch array:        0         296         0.0
+               executable and common blocks:        27     7000000         4.4
+               ---------------------------------------------------------------
+               total:                              610   159908754
+
+               general memory allocated:           134    35004464
+               general memory used:                 71    18538260
+
+               peak memory usage:                  611   160101742
+
+             e n d   o f   i n c r e m e n t       9
+
+             binary post data at increment       9.  subincrement    0.  on file 16
+             wall time =          13.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      10
+
+             stress pass                   
+
+
+
+
+
+
+             load increments for each degree of freedom
+             summed over the whole model
+
+             from distributed loads
+             dist. loads on undeformed configuration - increments for dist. loads
+             increments for point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+
+             point loads
+             0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00   0.000000E+00
+
+             end of matrix back substitution
+             wall time =          13.00
+
+
+
+             element with highest stress relative to yield is         21
+             where equivalent stress is 1.547E-17  of yield
+
+
+
+
+
+
+
+
+             total transient time = 9.999999999999999E-01
+
+
+
+   WINDOWS version
+   Marc 2025.2
+   output for increment      10. "          lcase1"
+
+
+             total strain energy         is    1.24303E+06
+               within which:
+               elastic strain energy     is    1.24303E+06
+             total ext-force work        is    1.24305E+06
+               within which:
+               work by appl. force/disp. is    1.24305E+06
+               work by frictional forces is    0.00000E+00
+
+
+             memory usage:                       MByte       words  % of total
+
+              within general memory:           
+               element stiffness matrices:          25     6430100         4.0
+               solver: first part                   46    11975376         7.5
+               overallocation initial allocation    63    16466204        10.3
+               other:                                1      132784         0.1
+              allocated separately:
+               solver 12                           311    81526784        51.0
+               nodal vectors:                       18     4760284         3.0
+               defined sets:                         0       64654         0.0
+               tyings:                               0       29498         0.0
+               transformations:                      0       64328         0.0
+               kinematic boundary conditions:        0        1810         0.0
+               tables:                               0         104         0.0
+               points, curves and surfaces:          0       12188         0.0
+               mem_none:                            48    12522416         7.8
+               element storage:                     71    18725328        11.7
+               material properties:                  0        4636         0.0
+               element coloring resident:            0       32032         0.0
+               element coloring peak:                1      192198         0.1
+               multi-threading scratch array:        0         296         0.0
+               executable and common blocks:        27     7000000         4.4
+               ---------------------------------------------------------------
+               total:                              610   159908754
+
+               general memory allocated:           134    35004464
+               general memory used:                 71    18538260
+
+               peak memory usage:                  611   160101742
+
+             e n d   o f   i n c r e m e n t      10
+
+             binary post data at increment      10.  subincrement    0.  on file 16
+             wall time =          14.00
+
+
+             $....end of loadcase lcase1                                                                                                                                     
+
+             $...................                                                                                                                                            
+
+
+                              *** end of input deck - job ends
+
+
+             memory usage:                       MByte       words  % of total
+
+              within general memory:           
+               element stiffness matrices:          25     6430100         4.0
+               solver: first part                   46    11975376         7.5
+               overallocation initial allocation    63    16466204        10.3
+               other:                                1      132784         0.1
+              allocated separately:
+               solver 12                           311    81526784        51.0
+               nodal vectors:                       18     4760284         3.0
+               defined sets:                         0       64654         0.0
+               tyings:                               0       29498         0.0
+               transformations:                      0       64328         0.0
+               kinematic boundary conditions:        0        1810         0.0
+               tables:                               0         104         0.0
+               points, curves and surfaces:          0       12188         0.0
+               mem_none:                            48    12522416         7.8
+               element storage:                     71    18725328        11.7
+               material properties:                  0        4636         0.0
+               element coloring resident:            0       32032         0.0
+               element coloring peak:                1      192198         0.1
+               multi-threading scratch array:        0         296         0.0
+               executable and common blocks:        27     7000000         4.4
+               ---------------------------------------------------------------
+               total:                              610   159908754
+
+               general memory allocated:           134    35004464
+               general memory used:                 71    18538260
+
+               peak memory usage:                  611   160101742
+
+
+             timing information:                             wall time      cpu time
+
+               total time for input:                              0.95          0.94
+               total time for stiffness matrix assembly:          3.11          5.81
+               total time for mass matrix assembly:               0.00          0.00
+               total time for stress recovery:                    4.18          6.64
+               total time for matrix solution:                    1.10          1.03
+               total time for output:                             4.36          4.14
+               total time for miscellaneous:                      0.52          0.48
+               ---------------------------------------------------------------------
+               total time:                                       14.22         19.05
+
+
+             multi-threading overheads:                      wall time      cpu time
+
+               total time for multi-threading:                    0.02          0.06
+               (note that this time is also counted
+                in other sections)
+
+
+
+             **************************************************************************
+
+
+             
+             This is a successful completion to a Marc simulation,
+             indicating that no additional incremental data was
+             found and that the analysis is complete.
+             
+
+
+
+
+             **************************************************************************
+
+
+
+
+
+                                        Marc 2025.2
+
+                                        Number of warning messages is 1
+
+                                        Exit number 3004

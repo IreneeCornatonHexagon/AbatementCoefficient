@@ -1,0 +1,1786 @@
+ 
+Program name         : marc  
+Job ID               : C:\Users\tcpham\OneDrive - Octave\Documents\WORKS\Docs Pipestress Dev Team\00001-coefficent g Article\Analysis Hex\Model-Article-rev0(80el)_linear 
+Version type         : i8  
+User subroutine name :   
+User objects/libs    :   
+Restart file job ID  :    
+Substructure file ID :    
+Post file job ID     :    
+Defaults file ID     :    
+View factor file ID  :    
+Save generated module: no 
+MPI library          : intelmpi 
+Contact decoupling   : 0 
+DDM processes        :  
+Element loop threads :  
+Solver processes     :  
+Solver threads       :  
+GPGPU option         :  
+Host file            :    
+Distributed i/o      :    
+Run directory        : C:\Users\tcpham\OneDrive - Octave\Documents\WORKS\Docs Pipestress Dev Team\00001-coefficent g Article\Analysis Hex 
+Scratch directory    : C:\Users\tcpham\OneDrive - Octave\Documents\WORKS\Docs Pipestress Dev Team\00001-coefficent g Article\Analysis Hex 
+Default bin directory: C:\Program Files\MSC.Software\Marc\2025.2.0\marc2025.2\bin\win64i8 
+Material database    : C:\Program Files\MSC.Software\Marc\2025.2.0\marc2025.2\AF_flowmat\  
+  
+ 
+Thu 11/26/2026 
+10:09 PM
+ 
+ Marc Model-Article-rev0(80el)_linear begins execution
+
+     (c) COPYRIGHT 2025 Hexagon Manufacturing Intelligence, Inc., all rights reserved
+
+
+ Requested number of element threads                     =    1
+ Requested number of solver threads                      =    1
+
+
+ VERSION: Marc 2025.2, build 7edd4dcac (2025-11-22)
+
+
+
+     Date: Thu Nov 26 22:09:42 2026
+
+                              Marc execution begins
+ Date:          Thu Nov 26 22:09:42 2026
+ MSC Id:        00090ffe0001 (ethernet) (Intel)
+ Hostname:      PAR-XTCPHAM01 (user tcpham, display PAR-XTCPHAM01)
+ License files: 27500@PAR-XTCPHAM01
+ CEID:          ADFEB9AB-B3B36813
+ User:          tcpham
+ Display:       PAR-XTCPHAM01
+ LAPI Version:  LAPI 2025.1.0 (CL 81b1d9c5) (FLEXlm 11.19.6.3)
+Acquired 1 license for Marc from license server on host PAR-XTCPHAM01
+
+
+             general memory initially set to =        25 MByte
+
+             maximum available memory set to =     64980 MByte
+
+             general memory increasing from      25 MByte to     133 MByte
+
+   Customer Entitlement ID
+        ADFEB9AB-B3B36813
+
+             wall time =           1.00
+
+             wall time =           1.00
+
+
+             Number of warning messages is 0
+             wall time =           1.00
+
+
+             total  memory =          290  MByte
+
+             e n d   o f   i n c r e m e n t       0
+             wall time =           2.00
+
+
+             start of loadcase :   1
+             loadcase title    :           lcase1
+
+
+             convergence testing is on both residual and displacement
+
+
+             control of residual convergence:
+               relative tolerance:              5.00000E-03
+               cut-off value     :              0.00000E+00
+               absolute tolerance:              0.00000E+00
+               relative moment tolerance:       5.00000E-03
+               moment cut-off value     :       0.00000E+00
+               absolute moment tolerance:       0.00000E+00
+
+             control of displacement convergence:
+               relative tolerance:              1.00000E-02
+               cut-off value     :              0.00000E+00
+               absolute tolerance:              0.00000E+00
+               relative rotation tolerance:     1.00000E-02
+               rotation cut-off value     :     0.00000E+00
+               absolute rotation tolerance:     0.00000E+00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       1
+
+             stress pass                   
+
+             start of assembly     cycle number is     0
+             wall time =           2.00
+
+
+
+             start of matrix solution
+             wall time =           3.00
+
+
+
+             singularity ratio    4.8152E-04
+
+
+             end of matrix solution
+             wall time =           3.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t       1
+             wall time =           4.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       2
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =           5.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t       2
+             wall time =           6.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       3
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =           7.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t       3
+             wall time =           8.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       4
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =           9.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t       4
+             wall time =          10.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       5
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          10.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t       5
+             wall time =          12.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       6
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          12.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t       6
+             wall time =          13.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       7
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          14.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t       7
+             wall time =          16.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       8
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          17.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t       8
+             wall time =          18.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t       9
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          19.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t       9
+             wall time =          21.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      10
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          22.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      10
+             wall time =          24.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      11
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          24.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      11
+             wall time =          26.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      12
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          26.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      12
+             wall time =          28.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      13
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          28.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      13
+             wall time =          30.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      14
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          30.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      14
+             wall time =          31.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      15
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          32.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      15
+             wall time =          33.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      16
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          34.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      16
+             wall time =          35.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      17
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          36.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      17
+             wall time =          37.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      18
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          38.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      18
+             wall time =          39.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      19
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          39.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      19
+             wall time =          40.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      20
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          41.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      20
+             wall time =          42.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      21
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          43.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      21
+             wall time =          44.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      22
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          44.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      22
+             wall time =          46.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      23
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          46.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      23
+             wall time =          48.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      24
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          49.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      24
+             wall time =          50.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      25
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          51.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      25
+             wall time =          53.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      26
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          54.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      26
+             wall time =          55.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      27
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          57.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      27
+             wall time =          58.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      28
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          59.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      28
+             wall time =          60.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      29
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          60.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      29
+             wall time =          61.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      30
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          62.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      30
+             wall time =          63.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      31
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          64.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      31
+             wall time =          65.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      32
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          66.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      32
+             wall time =          67.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      33
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          67.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      33
+             wall time =          68.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      34
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          69.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      34
+             wall time =          70.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      35
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          71.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      35
+             wall time =          72.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      36
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          73.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      36
+             wall time =          74.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      37
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          74.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      37
+             wall time =          75.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      38
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          76.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      38
+             wall time =          77.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      39
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          78.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      39
+             wall time =          79.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      40
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          79.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      40
+             wall time =          81.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      41
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          81.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      41
+             wall time =          82.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      42
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          83.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      42
+             wall time =          84.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      43
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          85.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      43
+             wall time =          86.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      44
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          86.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      44
+             wall time =          87.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      45
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          88.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      45
+             wall time =          89.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      46
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          90.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      46
+             wall time =          91.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      47
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          92.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      47
+             wall time =          93.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      48
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          93.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      48
+             wall time =          94.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      49
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          95.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      49
+             wall time =          96.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      50
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          97.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      50
+             wall time =          98.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      51
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =          98.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      51
+             wall time =          99.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      52
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         100.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      52
+             wall time =         101.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      53
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         102.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      53
+             wall time =         103.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      54
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         103.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      54
+             wall time =         104.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      55
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         105.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      55
+             wall time =         106.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      56
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         107.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      56
+             wall time =         108.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      57
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         108.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      57
+             wall time =         109.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      58
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         110.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      58
+             wall time =         111.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      59
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         112.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      59
+             wall time =         113.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      60
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         113.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      60
+             wall time =         114.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      61
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         115.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      61
+             wall time =         116.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      62
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         117.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      62
+             wall time =         118.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      63
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         118.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      63
+             wall time =         119.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      64
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         120.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      64
+             wall time =         121.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      65
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         122.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      65
+             wall time =         123.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      66
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         123.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      66
+             wall time =         124.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      67
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         125.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      67
+             wall time =         126.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      68
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         127.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      68
+             wall time =         128.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      69
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         128.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      69
+             wall time =         129.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      70
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         130.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      70
+             wall time =         131.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      71
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         132.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      71
+             wall time =         133.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      72
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         133.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      72
+             wall time =         134.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      73
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         135.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      73
+             wall time =         136.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      74
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         137.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      74
+             wall time =         138.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      75
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         138.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      75
+             wall time =         139.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      76
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         140.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      76
+             wall time =         141.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      77
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         141.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      77
+             wall time =         142.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      78
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         143.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      78
+             wall time =         144.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      79
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         145.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      79
+             wall time =         146.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      80
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         146.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      80
+             wall time =         147.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      81
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         148.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      81
+             wall time =         149.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      82
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         149.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      82
+             wall time =         150.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      83
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         151.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      83
+             wall time =         152.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      84
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         153.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      84
+             wall time =         154.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      85
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         154.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      85
+             wall time =         155.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      86
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         156.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      86
+             wall time =         157.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      87
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         157.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      87
+             wall time =         158.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      88
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         159.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      88
+             wall time =         160.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      89
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         161.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      89
+             wall time =         161.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      90
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         162.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      90
+             wall time =         163.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      91
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         164.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      91
+             wall time =         165.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      92
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         165.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      92
+             wall time =         166.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      93
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         167.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      93
+             wall time =         168.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      94
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         168.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      94
+             wall time =         169.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      95
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         170.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      95
+             wall time =         171.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      96
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         172.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      96
+             wall time =         173.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      97
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         173.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      97
+             wall time =         174.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      98
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         175.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      98
+             wall time =         176.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t      99
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         176.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t      99
+             wall time =         177.00
+
+
+
+
+             s t a r t   o f   i n c r e m e n t     100
+
+             stress pass                   
+
+             end of matrix back substitution
+             wall time =         178.00
+
+
+             total  memory =          648  MByte
+
+             e n d   o f   i n c r e m e n t     100
+             wall time =         179.00
+
+Returned 1 license for Marc
+
+
+             memory usage:                       MByte       words  % of total
+
+              within general memory:           
+               element stiffness matrices:          25     6430100         3.8
+               solver: first part                   46    11975376         7.0
+               overallocation initial allocation    63    16466428         9.7
+               other:                                1      132560         0.1
+              allocated separately:
+               solver 12                           311    81526784        48.0
+               nodal vectors:                       18     4760284         2.8
+               defined sets:                         0       64654         0.0
+               tyings:                               0       29498         0.0
+               transformations:                      0       64328         0.0
+               kinematic boundary conditions:        0        1810         0.0
+               tables:                               0         848         0.0
+               points, curves and surfaces:          0       12188         0.0
+               mem_none:                            48    12522414         7.4
+               element storage:                    110    28716884        16.9
+               material properties:                  0        4960         0.0
+               executable and common blocks:        27     7000000         4.1
+               miscellaneous                         1      160226         0.1
+               ---------------------------------------------------------------
+               total:                              648   169869342
+
+               general memory allocated:           134    35004464
+               general memory used:                 71    18538036
+
+               peak memory usage:                  649   170062326
+
+
+             timing information:                             wall time      cpu time
+
+               total time for input:                              0.89          0.89
+               total time for stiffness matrix assembly:         64.29         63.52
+               total time for mass matrix assembly:               0.00          0.00
+               total time for stress recovery:                   73.74         72.91
+               total time for matrix solution:                    3.76          3.59
+               total time for output:                            31.94         31.58
+               total time for miscellaneous:                      4.40          4.38
+               ---------------------------------------------------------------------
+               total time:                                      179.01        176.86
+
+
+             **************************************************************************
+
+
+             
+             This is a successful completion to a Marc simulation,
+             indicating that no additional incremental data was
+             found and that the analysis is complete.
+             
+
+
+
+
+             **************************************************************************
+
+
+
+
+
+                                        Marc 2025.2
+
+                                        Number of warning messages is 0
+
+                                        Exit number 3004
