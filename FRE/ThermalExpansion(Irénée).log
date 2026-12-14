@@ -1,0 +1,39 @@
+          PIPESTRESS Version 5.0.0.091  PC-ISL-32b    Dated: Jul 2025
+          ===========================================================
+
+
+          Run Date = 2026/10/10    Run Time = 16:29:36  [1]
+
+
+          Job number                    : 1   
+          Lines-per-page                : 50
+          Input Data File               : C:\Users\tcpham\OneDrive - Octave\Documents\WORKS\
+                                          Docs Pipestress Dev Team\00001-coefficent g Articl
+                                          e\FRE\ThermalExpansion(Irénée).fre                
+          First report file             : C:\Users\tcpham\OneDrive - Octave\Documents\WORKS\
+                                          Docs Pipestress Dev Team\00001-coefficent g Articl
+                                          e\FRE\ThermalExpansion(Irénée).prd                
+          Output restart file           : C:\Users\tcpham\OneDrive - Octave\Documents\WORKS\
+                                          Docs Pipestress Dev Team\00001-coefficent g Articl
+                                          e\FRE\ThermalExpansion(Irénée).rs1                
+          Output SPP file               : C:\Users\tcpham\OneDrive - Octave\Documents\WORKS\
+                                          Docs Pipestress Dev Team\00001-coefficent g Articl
+                                          e\FRE\ThermalExpansion(Irénée).spp                
+          Output APP file               : C:\Users\tcpham\OneDrive - Octave\Documents\WORKS\
+                                          Docs Pipestress Dev Team\00001-coefficent g Articl
+                                          e\FRE\ThermalExpansion(Irénée).app                
+          Output ERR file               : C:\Users\tcpham\OneDrive - Octave\Documents\WORKS\
+                                          Docs Pipestress Dev Team\00001-coefficent g Articl
+                                          e\FRE\ThermalExpansion(Irénée).err                
+          COMMAND file                  : pipestr.cmd                                       
+             User path                  : C:\Users\tcpham\OneDrive - Octave\Documents\WORKS\
+                                          Docs Pipestress Dev Team\00001-coefficent g Articl
+                                          e\FRE\                                            
+          ------------------------------------------------------------
+
+
+
+ 16:29:36.........ECHO                                     .......
+ 16:29:36.........                  0.02 SEC               .......
+ 16:29:37.........FREE                                     .......
+ 16:29:37.........                  0.00 SEC               .......

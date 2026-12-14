@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  29 NOV 2026 11:59
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  14 DEC 2026 20:13
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -867,12 +867,6 @@ File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
 )
 (./Octave_PlasticityDisplacementControlledLoads_paper.aux
 
-LaTeX Warning: Label `eq:fe-reference-stress' multiply defined.
-
-
-LaTeX Warning: Label `eq:fe-reconstructed-g' multiply defined.
-
-
 LaTeX Warning: Label `eq:roche6' multiply defined.
 
 
@@ -1033,7 +1027,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 140--141
 
  []
 
-<figures/Modele-visuel-bis_01.png, id=130, 1367.8603pt x 691.08188pt>
+<figures/Modele-visuel-bis_01.png, id=126, 1367.8603pt x 691.08188pt>
 File: figures/Modele-visuel-bis_01.png Graphic file (type png)
 <use figures/Modele-visuel-bis_01.png>
 Package pdftex.def Info: figures/Modele-visuel-bis_01.png  used on input line 1
@@ -1045,17 +1039,17 @@ Package pdftex.def Info: figures/Modele-visuel-bis_01.png  used on input line 1
  <./figures/Modele-visuel-bis_01.png>] [4] [5
 
 ]
-<figures/beam1ok.png, id=176, 777.50475pt x 481.8pt>
+<figures/beam1ok.png, id=172, 777.50475pt x 481.8pt>
 File: figures/beam1ok.png Graphic file (type png)
 <use figures/beam1ok.png>
 Package pdftex.def Info: figures/beam1ok.png  used on input line 359.
 (pdftex.def)             Requested size: 193.47578pt x 119.89098pt.
-<figures/beam2ok.png, id=177, 793.16325pt x 396.88275pt>
+<figures/beam2ok.png, id=173, 793.16325pt x 396.88275pt>
 File: figures/beam2ok.png Graphic file (type png)
 <use figures/beam2ok.png>
 Package pdftex.def Info: figures/beam2ok.png  used on input line 367.
 (pdftex.def)             Requested size: 193.47578pt x 96.81018pt.
-<figures/beam3ok.png, id=178, 831.70724pt x 427.5975pt>
+<figures/beam3ok.png, id=174, 831.70724pt x 427.5975pt>
 File: figures/beam3ok.png Graphic file (type png)
 <use figures/beam3ok.png>
 Package pdftex.def Info: figures/beam3ok.png  used on input line 375.
@@ -1085,258 +1079,230 @@ Underfull \hbox (badness 10000) in paragraph at lines 456--458
 [8]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 546.
+(hyperref)                removing `math shift' on input line 559.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 546.
+(hyperref)                removing `subscript' on input line 559.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 546.
+(hyperref)                removing `math shift' on input line 559.
+
+
+LaTeX Warning: Reference `app:derivation-overview' on page 9 undefined on input
+ line 563.
 
 [9
 
 ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 642.
+(hyperref)                removing `math shift' on input line 655.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 642.
+(hyperref)                removing `math shift' on input line 655.
 
 [10] [11] [12]
-<figures/FEA_model.png, id=263, 425.1885pt x 369.17924pt>
+<figures/FEA_model.png, id=257, 425.1885pt x 369.17924pt>
 File: figures/FEA_model.png Graphic file (type png)
 <use figures/FEA_model.png>
-Package pdftex.def Info: figures/FEA_model.png  used on input line 815.
+Package pdftex.def Info: figures/FEA_model.png  used on input line 826.
 (pdftex.def)             Requested size: 224.91727pt x 195.29227pt.
-<figures/Beam piping model.png, id=264, 606.01407pt x 472.01344pt>
+<figures/Beam piping model.png, id=258, 606.01407pt x 472.01344pt>
 File: figures/Beam piping model.png Graphic file (type png)
 <use figures/Beam piping model.png>
-Package pdftex.def Info: figures/Beam piping model.png  used on input line 822.
+Package pdftex.def Info: figures/Beam piping model.png  used on input line 833.
 
 (pdftex.def)             Requested size: 251.52443pt x 195.91074pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 832--833
+Underfull \hbox (badness 10000) in paragraph at lines 843--844
 
  []
 
-<figures/mesh.png, id=267, 1052.13075pt x 490.2315pt>
+<figures/mesh.png, id=261, 1052.13075pt x 490.2315pt>
 File: figures/mesh.png Graphic file (type png)
 <use figures/mesh.png>
-Package pdftex.def Info: figures/mesh.png  used on input line 839.
+Package pdftex.def Info: figures/mesh.png  used on input line 850.
 (pdftex.def)             Requested size: 396.63496pt x 184.80879pt.
 [13
 
  <./figures/FEA_model.png> <./figures/Beam piping model.png>]
-<figures/Displacement-Marc-final.png, id=284, 124.3044pt x 158.0304pt>
+
+LaTeX Warning: Reference `fig:elastic-vonmises' on page 14 undefined on input l
+ine 865.
+
+<figures/Displacement-Marc-final.png, id=277, 124.3044pt x 158.0304pt>
 File: figures/Displacement-Marc-final.png Graphic file (type png)
 <use figures/Displacement-Marc-final.png>
 Package pdftex.def Info: figures/Displacement-Marc-final.png  used on input lin
-e 894.
+e 897.
 (pdftex.def)             Requested size: 166.876pt x 212.16472pt.
-<figures/Displacement-PEPS-final.png, id=285, 138.5175pt x 193.6836pt>
+<figures/Displacement-PEPS-final.png, id=278, 138.5175pt x 193.6836pt>
 File: figures/Displacement-PEPS-final.png Graphic file (type png)
 <use figures/Displacement-PEPS-final.png>
 Package pdftex.def Info: figures/Displacement-PEPS-final.png  used on input lin
-e 902.
+e 905.
 (pdftex.def)             Requested size: 156.23314pt x 218.455pt.
- [14 <./figures/Mesh.png>] [15 <./figures/Displacement-Marc-final.png> <./figur
-es/Displacement-PEPS-final.png>]
-<figures/VM-elastic-full-final.png, id=309, 197.2971pt x 179.2296pt>
-File: figures/VM-elastic-full-final.png Graphic file (type png)
-<use figures/VM-elastic-full-final.png>
-Package pdftex.def Info: figures/VM-elastic-full-final.png  used on input line 
-927.
-(pdftex.def)             Requested size: 241.84843pt x 219.71814pt.
-<figures/VM_elastic1.png, id=310, 449.2785pt x 391.4625pt>
-File: figures/VM_elastic1.png Graphic file (type png)
-<use figures/VM_elastic1.png>
-Package pdftex.def Info: figures/VM_elastic1.png  used on input line 936.
-(pdftex.def)             Requested size: 241.84843pt x 210.72954pt.
- [16 <./figures/VM-elastic-full-final.png> <./figures/VM_elastic1.png>] [17]
-<figures/material_law_plasticity.png, id=331, 444.4605pt x 401.0985pt>
+[14 <./figures/Mesh.png>] [15 <./figures/Displacement-Marc-final.png> <./figure
+s/Displacement-PEPS-final.png>]
+<figures/material_law_plasticity.png, id=299, 406.51875pt x 337.26pt>
 File: figures/material_law_plasticity.png Graphic file (type png)
 <use figures/material_law_plasticity.png>
 Package pdftex.def Info: figures/material_law_plasticity.png  used on input lin
-e 969.
-(pdftex.def)             Requested size: 203.1518pt x 183.33244pt.
-
-
-LaTeX Warning: Reference `fig:critical-vonmises-detail' on page 18 undefined on
- input line 990.
-
-<figures/Elastoplastic-elbow-stress-layer6.png, id=339, 190.7928pt x 177.5433pt
->
-File: figures/Elastoplastic-elbow-stress-layer6.png Graphic file (type png)
-<use figures/Elastoplastic-elbow-stress-layer6.png>
-Package pdftex.def Info: figures/Elastoplastic-elbow-stress-layer6.png  used on
- input line 994.
-(pdftex.def)             Requested size: 290.22107pt x 270.0799pt.
-[18
+e 949.
+(pdftex.def)             Requested size: 203.1518pt x 168.53694pt.
+<figures/Ovalisation.png, id=306, 172.7253pt x 177.7842pt>
+File: figures/Ovalisation.png Graphic file (type png)
+<use figures/Ovalisation.png>
+Package pdftex.def Info: figures/Ovalisation.png  used on input line 974.
+(pdftex.def)             Requested size: 193.47578pt x 199.14946pt.
+ [16
 
  <./figures/material_law_plasticity.png>]
-<figures/VM-midCROS-1-elastoplastic.png, id=349, 448.074pt x 389.0535pt>
-File: figures/VM-midCROS-1-elastoplastic.png Graphic file (type png)
-<use figures/VM-midCROS-1-elastoplastic.png>
-Package pdftex.def Info: figures/VM-midCROS-1-elastoplastic.png  used on input 
-line 1003.
-(pdftex.def)             Requested size: 241.84843pt x 209.9967pt.
- [19 <./figures/Elastoplastic-elbow-stress-layer6.png> <./figures/VM-midCROS-1-
-elastoplastic.png>]
-<figures/g_Marc.png, id=359, 654.372pt x 431.211pt>
-File: figures/g_Marc.png Graphic file (type png)
-<use figures/g_Marc.png>
-Package pdftex.def Info: figures/g_Marc.png  used on input line 1035.
-(pdftex.def)             Requested size: 411.14528pt x 270.9406pt.
- [20
+[17 <./figures/Ovalisation.png>]
+<figures/Moment-distributions-PEPS.png, id=321, 571.38469pt x 300.3722pt>
+File: figures/Moment-distributions-PEPS.png Graphic file (type png)
+<use figures/Moment-distributions-PEPS.png>
+Package pdftex.def Info: figures/Moment-distributions-PEPS.png  used on input l
+ine 1001.
+(pdftex.def)             Requested size: 241.84843pt x 127.13628pt.
+<figures/All-sections-observation.png, id=323, 308.352pt x 178.266pt>
+File: figures/All-sections-observation.png Graphic file (type png)
+<use figures/All-sections-observation.png>
+Package pdftex.def Info: figures/All-sections-observation.png  used on input li
+ne 1010.
+(pdftex.def)             Requested size: 241.84843pt x 139.81941pt.
+<figures/VM-sectionR-Elastoplastic-Marc.png, id=325, 707.808pt x 416.319pt>
+File: figures/VM-sectionR-Elastoplastic-Marc.png Graphic file (type png)
+<use figures/VM-sectionR-Elastoplastic-Marc.png>
+Package pdftex.def Info: figures/VM-sectionR-Elastoplastic-Marc.png  used on in
+put line 1024.
+(pdftex.def)             Requested size: 241.84843pt x 142.25171pt.
+ [18
 
- <./figures/g_Marc.png>]
-<figures/g_Marc_22_5.png, id=384, 597.213pt x 459.462pt>
-File: figures/g_Marc_22_5.png Graphic file (type png)
-<use figures/g_Marc_22_5.png>
-Package pdftex.def Info: figures/g_Marc_22_5.png  used on input line 1100.
-(pdftex.def)             Requested size: 411.14528pt x 316.32103pt.
- [21 <./figures/g_Marc_22_5.png>]
-<figures/hexagon_benchmark_rM_g_table.png, id=400, 718.18312pt x 616.55344pt>
-File: figures/hexagon_benchmark_rM_g_table.png Graphic file (type png)
-<use figures/hexagon_benchmark_rM_g_table.png>
-Package pdftex.def Info: figures/hexagon_benchmark_rM_g_table.png  used on inpu
-t line 1157.
-(pdftex.def)             Requested size: 411.14528pt x 352.97258pt.
-<figures/ns_solver_stress_table.png, id=403, 1385.92781pt x 662.475pt>
-File: figures/ns_solver_stress_table.png Graphic file (type png)
-<use figures/ns_solver_stress_table.png>
-Package pdftex.def Info: figures/ns_solver_stress_table.png  used on input line
- 1164.
-(pdftex.def)             Requested size: 362.77264pt x 173.40192pt.
- [22] [23 <./figures/hexagon_benchmark_rM_g_table.png> <./figures/ns_solver_str
-ess_table.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 1248--1249
+ <./figures/Moment-distributions-PEPS.png> <./figures/All-sections-observation.
+png>] [19 <./figures/VM-sectionR-Elastoplastic-Marc.png>]
+<figures/VM-sectionR-Elastic-Marc.png, id=353, 708.465pt x 476.325pt>
+File: figures/VM-sectionR-Elastic-Marc.png Graphic file (type png)
+<use figures/VM-sectionR-Elastic-Marc.png>
+Package pdftex.def Info: figures/VM-sectionR-Elastic-Marc.png  used on input li
+ne 1105.
+(pdftex.def)             Requested size: 193.47578pt x 130.07762pt.
+<figures/45degree-AllPoints.png, id=358, 883.446pt x 438.876pt>
+File: figures/45degree-AllPoints.png Graphic file (type png)
+<use figures/45degree-AllPoints.png>
+Package pdftex.def Info: figures/45degree-AllPoints.png  used on input line 112
+1.
+(pdftex.def)             Requested size: 193.47578pt x 96.11102pt.
+ [20 <./figures/VM-sectionR-Elastic-Marc.png> <./figures/45degree-AllPoints.png
+>] [21]
 
- []
+LaTeX Warning: Reference `app:mesh-sensitivity' on page 22 undefined on input l
+ine 1231.
 
-
-Overfull \hbox (53.96681pt too wide) in paragraph at lines 1252--1253
-[]|   []   |   []   |   []   |   []   |   []   |   []   |   []   |   []   |   [
-]   |   []   |   []
- []
-
-[24]
-
-LaTeX Warning: Reference `app:mesh-sensitivity' on page 25 undefined on input l
-ine 1274.
-
-<figures/ramberg_osgood_temperature_family.png, id=446, 1454.43375pt x 1013.787
+<figures/ramberg_osgood_temperature_family.png, id=387, 1454.43375pt x 1013.787
 5pt>
 File: figures/ramberg_osgood_temperature_family.png Graphic file (type png)
 <use figures/ramberg_osgood_temperature_family.png>
 Package pdftex.def Info: figures/ramberg_osgood_temperature_family.png  used on
- input line 1285.
+ input line 1242.
 (pdftex.def)             Requested size: 193.47578pt x 134.84442pt.
-<figures/ramberg_osgood_550c_sensitivity.png, id=447, 1719.42375pt x 1141.26375
+<figures/ramberg_osgood_550c_sensitivity.png, id=388, 1719.42375pt x 1141.26375
 pt>
 File: figures/ramberg_osgood_550c_sensitivity.png Graphic file (type png)
 <use figures/ramberg_osgood_550c_sensitivity.png>
 Package pdftex.def Info: figures/ramberg_osgood_550c_sensitivity.png  used on i
-nput line 1287.
+nput line 1244.
 (pdftex.def)             Requested size: 193.47578pt x 128.41275pt.
-[25
+[22
 
  <./figures/ramberg_osgood_temperature_family.png (PNG copy)> <./figures/ramber
-g_osgood_550c_sensitivity.png (PNG copy)>] [26
+g_osgood_550c_sensitivity.png (PNG copy)>] [23
 
 ]
-<figures/FirstApproach.png, id=474, 509.65407pt x 175.40532pt>
+<figures/FirstApproach.png, id=414, 509.65407pt x 175.40532pt>
 File: figures/FirstApproach.png Graphic file (type png)
 <use figures/FirstApproach.png>
-Package pdftex.def Info: figures/FirstApproach.png  used on input line 1369.
+Package pdftex.def Info: figures/FirstApproach.png  used on input line 1326.
 (pdftex.def)             Requested size: 241.84843pt x 83.23541pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 1386--1387
+Underfull \hbox (badness 10000) in paragraph at lines 1343--1344
 
  []
 
-[27
+[24
 
- <./figures/FirstApproach.png>] [28]
-<figures/energy_balance_equivalent_stress_scheme.png, id=516, 969.6225pt x 438.
+ <./figures/FirstApproach.png>] [25]
+<figures/energy_balance_equivalent_stress_scheme.png, id=458, 969.6225pt x 438.
 63875pt>
 File: figures/energy_balance_equivalent_stress_scheme.png Graphic file (type pn
 g)
 <use figures/energy_balance_equivalent_stress_scheme.png>
 Package pdftex.def Info: figures/energy_balance_equivalent_stress_scheme.png  u
-sed on input line 1527.
+sed on input line 1484.
 (pdftex.def)             Requested size: 241.84843pt x 109.40508pt.
- [29] [30 <./figures/energy_balance_equivalent_stress_scheme.png (PNG copy)>] [
-31]
-Underfull \hbox (badness 10000) in paragraph at lines 1644--1645
+ [26] [27 <./figures/energy_balance_equivalent_stress_scheme.png (PNG copy)>] [
+28]
+Underfull \hbox (badness 10000) in paragraph at lines 1601--1602
 
  []
 
-[32] [33]
-Underfull \hbox (badness 10000) in paragraph at lines 1761--1764
+[29] [30]
+Underfull \hbox (badness 10000) in paragraph at lines 1914--1915
 
  []
 
-[34
-
-] [35] [36]
-Underfull \hbox (badness 10000) in paragraph at lines 1956--1957
-
- []
-
-<figures/AppendixC.png, id=643, 754.31813pt x 410.2828pt>
+<figures/AppendixC.png, id=551, 754.31813pt x 410.2828pt>
 File: figures/AppendixC.png Graphic file (type png)
 <use figures/AppendixC.png>
-Package pdftex.def Info: figures/AppendixC.png  used on input line 1962.
+Package pdftex.def Info: figures/AppendixC.png  used on input line 1920.
 (pdftex.def)             Requested size: 266.03474pt x 144.6967pt.
-[37
+[31
 
  <./figures/AppendixC.png (PNG copy)>]
-Underfull \hbox (badness 10000) in paragraph at lines 2029--2030
+Underfull \hbox (badness 10000) in paragraph at lines 1987--1988
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2039--2040
+Underfull \hbox (badness 10000) in paragraph at lines 1997--1998
 
  []
 
-[38]
-Underfull \hbox (badness 10000) in paragraph at lines 2080--2081
+[32]
+Underfull \hbox (badness 10000) in paragraph at lines 2038--2039
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2090--2091
+Underfull \hbox (badness 10000) in paragraph at lines 2048--2049
 
  []
 
-[39]
-<figures/rm_graphical_definition_slide.png, id=658, 474.77374pt x 278.03876pt>
+[33]
+<figures/rm_graphical_definition_slide.png, id=566, 474.77374pt x 278.03876pt>
 File: figures/rm_graphical_definition_slide.png Graphic file (type png)
 <use figures/rm_graphical_definition_slide.png>
 Package pdftex.def Info: figures/rm_graphical_definition_slide.png  used on inp
-ut line 2138.
+ut line 2096.
 (pdftex.def)             Requested size: 266.03474pt x 155.80246pt.
-<figures/roche_spring_stiffness_parametric_sweep.png, id=659, 1284.8pt x 722.7p
+<figures/roche_spring_stiffness_parametric_sweep.png, id=567, 1284.8pt x 722.7p
 t>
 File: figures/roche_spring_stiffness_parametric_sweep.png Graphic file (type pn
 g)
 <use figures/roche_spring_stiffness_parametric_sweep.png>
 Package pdftex.def Info: figures/roche_spring_stiffness_parametric_sweep.png  u
-sed on input line 2150.
+sed on input line 2108.
 (pdftex.def)             Requested size: 241.84843pt x 136.03523pt.
- [40 <./figures/rm_graphical_definition_slide.png (PNG copy)> <./figures/roche_
+ [34 <./figures/rm_graphical_definition_slide.png (PNG copy)> <./figures/roche_
 spring_stiffness_parametric_sweep.png (PNG copy)>]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [41
+ [35
 
 ]
 (./Octave_PlasticityDisplacementControlledLoads_paper.aux)
@@ -1353,16 +1319,16 @@ LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `Octave_PlasticityDisplacementControlledLoads
 _paper.out' has not changed.
-(rerunfilecheck)             Checksum: 6C9183E4323D63A303DFF9683D205A9B;5774.
+(rerunfilecheck)             Checksum: 19BD626248DC361EA332C031E362965F;5444.
  ) 
 Here is how much of TeX's memory you used:
- 40372 strings out of 467349
- 953247 string characters out of 5419862
- 3007024 words of memory out of 5000000
- 68453 multiletter control sequences out of 15000+600000
- 657207 words of font info for 227 fonts, out of 8000000 for 9000
+ 40313 strings out of 467349
+ 952180 string characters out of 5419862
+ 3005865 words of memory out of 5000000
+ 68419 multiletter control sequences out of 15000+600000
+ 656974 words of font info for 224 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,19n,118p,1519b,2241s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,19n,118p,1365b,2241s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/tex
 live/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2026
 /texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/texlive/2026/texmf-di
@@ -1388,11 +1354,11 @@ c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb><c:/texlive
 /2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb><c:/texlive/2026/texm
 f-dist/fonts/type1/public/cm-super/sfti1000.pfb><c:/texlive/2026/texmf-dist/fon
 ts/type1/public/cm-super/sftt1000.pfb>
-Output written on Octave_PlasticityDisplacementControlledLoads_paper.pdf (41 pa
-ges, 2519464 bytes).
+Output written on Octave_PlasticityDisplacementControlledLoads_paper.pdf (35 pa
+ges, 3039380 bytes).
 PDF statistics:
- 837 PDF objects out of 1000 (max. 8388607)
- 645 compressed objects within 7 object streams
- 176 named destinations out of 1000 (max. 500000)
- 49970 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 740 PDF objects out of 1000 (max. 8388607)
+ 563 compressed objects within 6 object streams
+ 157 named destinations out of 1000 (max. 500000)
+ 49952 words of extra memory for PDF output out of 51595 (max. 10000000)
 

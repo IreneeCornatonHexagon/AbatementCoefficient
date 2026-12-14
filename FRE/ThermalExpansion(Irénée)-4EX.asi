@@ -1,0 +1,1349 @@
+  H E X A G O N                                                                             J-1.1                 PAGE NO.     1    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          GENERAL NOTES                                                                                                              
+                                                                                                                                     
+- X, Y, and Z denote the three axes of the uniquely defined global coordinate system                                                 
+- X', Y', and Z' denote three axes of a local coordinate system attach to a component (node, element or restraint)                   
+                                                                                                                                     
+                                                                                                                                     
+  H E X A G O N                                                                             J-1.2                 PAGE NO.     2    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          PIPING CODES                                                                                                               
+                                                                                                                                     
+                   PIPING CODE                  CODE EDITION                                                                         
+                                                                                                                                     
+                 RCC-MRx VOL.B                          2022                                                                         
+                                                                                                                                     
+  H E X A G O N                                                                             J-1.3                 PAGE NO.     3    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          GENERAL OPTIONS                                                                                                            
+                                                                                                                                     
+WEIGHT MODELING                                             Uniform                                                                  
+PRESSURE CORRECTION                                         Enabled                                                                  
+PRESSURE STRESS                                             Simplified                                                               
+ALLOWABLE TEMPERATURES                                      Operating temperature(s)                                                 
+STRESS INDICES AND STRESS INTENSIFICATION FACTORS           Based on nominal geometry                                                
+NUMBER OF THREADS FOR STATIC CASES                          22                                                                       
+CHOLESKY METHOD                                             Intel MKL PARDISO                                                        
+LOW RANK UPDATE (MKL)                                       Activated                                                                
+NUMBER OF THREADS FOR RESPONSE SPECTRUM CASES               22                                                                       
+STOPPING CRITERIA (FEAST)                                   12                                                                       
+NUMBER OF CONTOUR POINTS (FEAST)                            8                                                                        
+NUMBER OF REFINMENT LOOPS (FEAST)                           20                                                                       
+GUESS FOR DIMENSION OF SUBSPACE (FEAST)                     0                                                                        
+SEED FOR RANDOM GENERATION (SSI)                            243589                                                                   
+MAX NUMBER OF ITERATIONS (SSI)                              100                                                                      
+EPSILON (SSI)                                               1E-05                                                                    
+MAXIMAL SIZE OF GROUP OF MODES (SSI)                        8                                                                        
+MAXIMAL NUMBER OF ITERATIONS (NON-LINEAR CONVERGENCE)       200                                                                      
+FRICTION RATIO PARAMETER (NON-LINEAR CONVERGENCE)           0.001                                                                    
+FORCE DIFFERENCE PARAMETER (NON-LINEAR CONVERGENCE)         0.0445 N                                                                 
+MAXIMAL STIFFNESS PARAMETER (NON-LINEAR CONVERGENCE)        1.7513E+009 N/mm                                                         
+ZONE BLENDING PARAMETER (NON-LINEAR CONVERGENCE)            0.0000 mm                                                                
+                                                                                                                                     
+  H E X A G O N                                                                             J-1.4                 PAGE NO.     4    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          GRAVITY                                                                                                                    
+                                                                                                                                     
+MAGNITUDE    ------- COMPONENTS (m/s^2) --------                                                                                     
+  (m/s^2)            X            Y            Z                                                                                     
+                                                                                                                                     
+   9.8067       0.0000      -9.8067       0.0000                                                                                     
+                                                                                                                                     
+  H E X A G O N                                                                             J-2.1                 PAGE NO.     5    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          MATERIAL PROPERTIES NOT DEPENDING ON TEMPERATURE                                                                           
+                                                                                                                                     
+                                   ---------- THERMAL EXPANSION ----------                                                           
+                                                                 REFERENCE    COLD MODULUS                                           
+MATERIAL               MATERIAL                                TEMPERATURE     TEMPERATURE    POISSON'S      DENSITY                 
+     NO.                   TYPE                        TYPE           (°C)            (°C)        RATIO     (kg/m^3)                 
+                                                                                                                                     
+     101       Austenitic steel            Mean coefficient         20.000          21.111        0.300                              
+                                                                                                                                     
+  H E X A G O N                                                                             J-2.2                 PAGE NO.     6    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          MATERIAL PROPERTIES DEPENDING ON TEMPERATURE                                                                               
+                                                                                                                                     
+                                                      ------ THERMAL EXPANSION ------                                                
+MATERIAL                   MODULUS OF        SHEAR            LTE                MEAN                                                
+     NO.    TEMPERATURE    ELASTICITY      MODULUS    COEFFICIENT         COEFFICIENT                                                
+                   (°C)     (kN/mm^2)    (kN/mm^2)         (mm/m)           (µm/m/°C)                                                
+                                                                                                                                     
+     101         20.000       200.000       76.923              -              15.300                                                
+     101        100.000       193.000       74.231              -              15.900                                                
+     101        200.000       185.000       71.154              -              16.600                                                
+     101        300.000       176.000       67.692              -              17.200                                                
+     101        350.000       172.000       66.154              -              17.500                                                
+     101        400.000       168.000       64.615              -              17.800                                                
+     101        550.000       155.000       59.615              -              37.000                                                
+                                                                                                                                     
+                                                                                                                                     
+  H E X A G O N                                                                             J-2.3                 PAGE NO.     7    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+        MATERIAL PROPERTIES DEPENDING ON TEMPERATURE AND PIPING CODE                                                                 
+                                                                                                                                     
+                                                                                                                                     
+MATERIAL              ALLOWABLE    MinYIELD   MeanYIELD  MinRUPTURE   PlasticLaw   PlasticLaw  CreepStrain  CreepStrain    DURATION  
+     NO.       TEMP      STRESS      STRESS      STRESS      STRESS           C0           N0            B            N          DU  
+               (°C)    (N/mm^2)    (N/mm^2)    (N/mm^2)    (N/mm^2)                                                             (h)  
+                                                                                                                                     
+     101      20.00     127.000     190.000     235.000     480.000       1.1980       0.1125    .2671E-23       8.4000           -  
+     101     100.00     127.000     165.000     196.000     430.000            -            -            -            -           -  
+     101     200.00     123.000     137.000     159.000     390.000            -            -            -            -           -  
+     101     300.00     102.000     113.000     135.000     380.000            -            -            -            -           -  
+     101     350.00      89.000      99.000     126.000     380.000            -            -            -            -           -  
+     101     400.00      87.000      97.000     120.000     380.000            -            -            -            -           -  
+     101     550.00      77.000      86.000     106.000     350.000            -            -    .2671E-23       8.4000     109.000  
+                                                                                                                                     
+                                                                                                                                     
+  H E X A G O N                                                                             J-3.1                 PAGE NO.     8    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          STATIC CASE SPECIFIC PROPERTIES                                                                                            
+                                                                                                                                     
+                        ------- INCLUDE EFFECTS OF -------                                                                           
+LOAD        USE COLD                 THERMAL      PRESSURE    IS NON                                                                 
+CASE NO.     MODULUS    GRAVITY    EXPANSION    ELONGATION    LINEAR                                                                 
+                                                                                                                                     
+     101       False       True        False         False     False                                                                 
+     102       False      False         True         False     False                                                                 
+                                                                                                                                     
+  H E X A G O N                                                                             J-3.5                 PAGE NO.     9    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          LOAD CASE COMBINATION SPECIFIC PROPERTIES                                                                                  
+                                                                                                                                     
+LOAD        REFERENCE               COMBINATION    CASES                                                                             
+CASE NO.     CASE NO.                    METHOD      NO.    MULTIPLIERS                                                              
+                                                                                                                                     
+     202          102                    ABATMT      101          1.000                                                              
+                                                     102          1.000                                                              
+                                                                                                                                     
+  H E X A G O N                                                                             J-4.1                 PAGE NO.    10    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          CROSS-SECTION PROPERTIES OF PIPES                                                                                          
+                                                                                                                                     
+  CROSS      CROSS         OUTER    ------------------- THICKNESS OF -------------------        LINEAR    ------ CORROSION -------   
+SECTION    SECTION      DIAMETER     PIPE WALL    INSULATION         LINER      TOP COAT          MASS      EXTERNAL      INTERNAL   
+    NO.       NAME          (mm)          (mm)          (mm)          (mm)          (mm)        (kg/m)          (mm)          (mm)   
+                                                                                                                                     
+      0        200       219.070         3.760         0.000         0.000         0.000         0.000         0.000         0.000   
+                                                                                                                                     
+  H E X A G O N                                                                             J-5.1                 PAGE NO.    11    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          NODE POSITIONS                                                                                                             
+                                                                                                                                     
+      NODE    ------------- POSITION (m) --------------           IS                                                                 
+       NO.              X              Y              Z    GENERATED                                                                 
+                                                                                                                                     
+        10          0.000          0.000          0.000        False                                                                 
+      Y001          0.040          0.000          0.000         True                                                                 
+      Y002          0.080          0.000          0.000         True                                                                 
+      Y003          0.120          0.000          0.000         True                                                                 
+      Y004          0.160          0.000          0.000         True                                                                 
+      Y005          0.200          0.000          0.000         True                                                                 
+      Y006          0.240          0.000          0.000         True                                                                 
+      Y007          0.280          0.000          0.000         True                                                                 
+      Y008          0.320          0.000          0.000         True                                                                 
+      Y009          0.360          0.000          0.000         True                                                                 
+      Y010          0.400          0.000          0.000         True                                                                 
+      Y011          0.440          0.000          0.000         True                                                                 
+      Y012          0.480          0.000          0.000         True                                                                 
+      Y013          0.520          0.000          0.000         True                                                                 
+      Y014          0.560          0.000          0.000         True                                                                 
+      Y015          0.600          0.000          0.000         True                                                                 
+      Y016          0.640          0.000          0.000         True                                                                 
+      Y017          0.680          0.000          0.000         True                                                                 
+      Y018          0.720          0.000          0.000         True                                                                 
+      Y019          0.760          0.000          0.000         True                                                                 
+      Y020          0.800          0.000          0.000         True                                                                 
+      Y021          0.840          0.000          0.000         True                                                                 
+      Y022          0.880          0.000          0.000         True                                                                 
+      Y023          0.920          0.000          0.000         True                                                                 
+      Y024          0.960          0.000          0.000         True                                                                 
+      Y025          1.000          0.000          0.000         True                                                                 
+      Y026          1.040          0.000          0.000         True                                                                 
+      Y027          1.080          0.000          0.000         True                                                                 
+      Y028          1.120          0.000          0.000         True                                                                 
+      Y029          1.160          0.000          0.000         True                                                                 
+      Y030          1.200          0.000          0.000         True                                                                 
+      Y031          1.240          0.000          0.000         True                                                                 
+      Y032          1.280          0.000          0.000         True                                                                 
+      Y033          1.320          0.000          0.000         True                                                                 
+      Y034          1.360          0.000          0.000         True                                                                 
+      Y035          1.400          0.000          0.000         True                                                                 
+      Y036          1.440          0.000          0.000         True                                                                 
+      Y037          1.480          0.000          0.000         True                                                                 
+      Y038          1.520          0.000          0.000         True                                                                 
+      Y039          1.560          0.000          0.000         True                                                                 
+      Y040          1.600          0.000          0.000         True                                                                 
+      Y041          1.640          0.000          0.000         True                                                                 
+      Y042          1.680          0.000          0.000         True                                                                 
+                                                                                                                                     
+  H E X A G O N                                                                             J-5.1                 PAGE NO.    12    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          NODE POSITIONS                                                                                                             
+                                                                                                                                     
+      NODE    ------------- POSITION (m) --------------           IS                                                                 
+       NO.              X              Y              Z    GENERATED                                                                 
+                                                                                                                                     
+      Y043          1.720          0.000          0.000         True                                                                 
+      Y044          1.760          0.000          0.000         True                                                                 
+      Y045          1.800          0.000          0.000         True                                                                 
+      Y046          1.840          0.000          0.000         True                                                                 
+      Y047          1.880          0.000          0.000         True                                                                 
+      Y048          1.920          0.000          0.000         True                                                                 
+      Y049          1.960          0.000          0.000         True                                                                 
+        20          2.000          0.000          0.000        False                                                                 
+      Z001          2.039          0.002          0.000         True                                                                 
+      Z002          2.078          0.006          0.000         True                                                                 
+      Z003          2.117          0.014          0.000         True                                                                 
+      Z004          2.155          0.024          0.000         True                                                                 
+      Z005          2.191          0.038          0.000         True                                                                 
+      Z006          2.227          0.054          0.000         True                                                                 
+      Z007          2.261          0.074          0.000         True                                                                 
+      Z008          2.294          0.095          0.000         True                                                                 
+      Z009          2.325          0.120          0.000         True                                                                 
+      Z010          2.354          0.146          0.000         True                                                                 
+      Z011          2.380          0.175          0.000         True                                                                 
+      Z012          2.405          0.206          0.000         True                                                                 
+      Z013          2.426          0.239          0.000         True                                                                 
+      Z014          2.446          0.273          0.000         True                                                                 
+      Z015          2.462          0.309          0.000         True                                                                 
+      Z016          2.476          0.345          0.000         True                                                                 
+      Z017          2.486          0.383          0.000         True                                                                 
+      Z018          2.494          0.422          0.000         True                                                                 
+      Z019          2.498          0.461          0.000         True                                                                 
+        30          2.500          0.500          0.000        False                                                                 
+      Y050          2.500          0.540          0.000         True                                                                 
+      Y051          2.500          0.580          0.000         True                                                                 
+      Y052          2.500          0.620          0.000         True                                                                 
+      Y053          2.500          0.660          0.000         True                                                                 
+      Y054          2.500          0.700          0.000         True                                                                 
+      Y055          2.500          0.740          0.000         True                                                                 
+      Y056          2.500          0.780          0.000         True                                                                 
+      Y057          2.500          0.820          0.000         True                                                                 
+      Y058          2.500          0.860          0.000         True                                                                 
+      Y059          2.500          0.900          0.000         True                                                                 
+      Y060          2.500          0.940          0.000         True                                                                 
+      Y061          2.500          0.980          0.000         True                                                                 
+      Y062          2.500          1.020          0.000         True                                                                 
+      Y063          2.500          1.060          0.000         True                                                                 
+      Y064          2.500          1.100          0.000         True                                                                 
+                                                                                                                                     
+  H E X A G O N                                                                             J-5.1                 PAGE NO.    13    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          NODE POSITIONS                                                                                                             
+                                                                                                                                     
+      NODE    ------------- POSITION (m) --------------           IS                                                                 
+       NO.              X              Y              Z    GENERATED                                                                 
+                                                                                                                                     
+      Y065          2.500          1.140          0.000         True                                                                 
+      Y066          2.500          1.180          0.000         True                                                                 
+      Y067          2.500          1.220          0.000         True                                                                 
+      Y068          2.500          1.260          0.000         True                                                                 
+      Y069          2.500          1.300          0.000         True                                                                 
+      Y070          2.500          1.340          0.000         True                                                                 
+      Y071          2.500          1.380          0.000         True                                                                 
+      Y072          2.500          1.420          0.000         True                                                                 
+      Y073          2.500          1.460          0.000         True                                                                 
+      Y074          2.500          1.500          0.000         True                                                                 
+      Y075          2.500          1.540          0.000         True                                                                 
+      Y076          2.500          1.580          0.000         True                                                                 
+      Y077          2.500          1.620          0.000         True                                                                 
+      Y078          2.500          1.660          0.000         True                                                                 
+      Y079          2.500          1.700          0.000         True                                                                 
+      Y080          2.500          1.740          0.000         True                                                                 
+      Y081          2.500          1.780          0.000         True                                                                 
+      Y082          2.500          1.820          0.000         True                                                                 
+      Y083          2.500          1.860          0.000         True                                                                 
+      Y084          2.500          1.900          0.000         True                                                                 
+      Y085          2.500          1.940          0.000         True                                                                 
+      Y086          2.500          1.980          0.000         True                                                                 
+      Y087          2.500          2.020          0.000         True                                                                 
+      Y088          2.500          2.060          0.000         True                                                                 
+      Y089          2.500          2.100          0.000         True                                                                 
+      Y090          2.500          2.140          0.000         True                                                                 
+      Y091          2.500          2.180          0.000         True                                                                 
+      Y092          2.500          2.220          0.000         True                                                                 
+      Y093          2.500          2.260          0.000         True                                                                 
+      Y094          2.500          2.300          0.000         True                                                                 
+      Y095          2.500          2.340          0.000         True                                                                 
+      Y096          2.500          2.380          0.000         True                                                                 
+      Y097          2.500          2.420          0.000         True                                                                 
+      Y098          2.500          2.460          0.000         True                                                                 
+        40          2.500          2.500          0.000        False                                                                 
+                                                                                                                                     
+  H E X A G O N                                                                             J-6.1                 PAGE NO.    14    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          ELEMENT CONNECTIVITIES AND MEDIUM LINE GEOMETRY                                                                            
+                                                                                                                                     
+   ELEMENT    ------ NODES NO. -------        LENGTH    ---------- FROM TANGENT -----------    ----------- TO TANGENT ------------   
+       NO.          FROM            TO           (m)            X            Y            Z            X            Y            Z   
+                                                                                                                                     
+         0            10          Y001         0.040        0.040        0.000        0.000                                          
+         1          Y001          Y002         0.040        0.040        0.000        0.000                                          
+         2          Y002          Y003         0.040        0.040        0.000        0.000                                          
+         3          Y003          Y004         0.040        0.040        0.000        0.000                                          
+         4          Y004          Y005         0.040        0.040        0.000        0.000                                          
+         5          Y005          Y006         0.040        0.040        0.000        0.000                                          
+         6          Y006          Y007         0.040        0.040        0.000        0.000                                          
+         7          Y007          Y008         0.040        0.040        0.000        0.000                                          
+         8          Y008          Y009         0.040        0.040        0.000        0.000                                          
+         9          Y009          Y010         0.040        0.040        0.000        0.000                                          
+        10          Y010          Y011         0.040        0.040        0.000        0.000                                          
+        11          Y011          Y012         0.040        0.040        0.000        0.000                                          
+        12          Y012          Y013         0.040        0.040        0.000        0.000                                          
+        13          Y013          Y014         0.040        0.040        0.000        0.000                                          
+        14          Y014          Y015         0.040        0.040        0.000        0.000                                          
+        15          Y015          Y016         0.040        0.040        0.000        0.000                                          
+        16          Y016          Y017         0.040        0.040        0.000        0.000                                          
+        17          Y017          Y018         0.040        0.040        0.000        0.000                                          
+        18          Y018          Y019         0.040        0.040        0.000        0.000                                          
+        19          Y019          Y020         0.040        0.040        0.000        0.000                                          
+        20          Y020          Y021         0.040        0.040        0.000        0.000                                          
+        21          Y021          Y022         0.040        0.040        0.000        0.000                                          
+        22          Y022          Y023         0.040        0.040        0.000        0.000                                          
+        23          Y023          Y024         0.040        0.040        0.000        0.000                                          
+        24          Y024          Y025         0.040        0.040        0.000        0.000                                          
+        25          Y025          Y026         0.040        0.040        0.000        0.000                                          
+        26          Y026          Y027         0.040        0.040        0.000        0.000                                          
+        27          Y027          Y028         0.040        0.040        0.000        0.000                                          
+        28          Y028          Y029         0.040        0.040        0.000        0.000                                          
+        29          Y029          Y030         0.040        0.040        0.000        0.000                                          
+        30          Y030          Y031         0.040        0.040        0.000        0.000                                          
+        31          Y031          Y032         0.040        0.040        0.000        0.000                                          
+        32          Y032          Y033         0.040        0.040        0.000        0.000                                          
+        33          Y033          Y034         0.040        0.040        0.000        0.000                                          
+        34          Y034          Y035         0.040        0.040        0.000        0.000                                          
+        35          Y035          Y036         0.040        0.040        0.000        0.000                                          
+        36          Y036          Y037         0.040        0.040        0.000        0.000                                          
+        37          Y037          Y038         0.040        0.040        0.000        0.000                                          
+        38          Y038          Y039         0.040        0.040        0.000        0.000                                          
+        39          Y039          Y040         0.040        0.040        0.000        0.000                                          
+        40          Y040          Y041         0.040        0.040        0.000        0.000                                          
+        41          Y041          Y042         0.040        0.040        0.000        0.000                                          
+        42          Y042          Y043         0.040        0.040        0.000        0.000                                          
+                                                                                                                                     
+  H E X A G O N                                                                             J-6.1                 PAGE NO.    15    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          ELEMENT CONNECTIVITIES AND MEDIUM LINE GEOMETRY                                                                            
+                                                                                                                                     
+   ELEMENT    ------ NODES NO. -------        LENGTH    ---------- FROM TANGENT -----------    ----------- TO TANGENT ------------   
+       NO.          FROM            TO           (m)            X            Y            Z            X            Y            Z   
+                                                                                                                                     
+        43          Y043          Y044         0.040        0.040        0.000        0.000                                          
+        44          Y044          Y045         0.040        0.040        0.000        0.000                                          
+        45          Y045          Y046         0.040        0.040        0.000        0.000                                          
+        46          Y046          Y047         0.040        0.040        0.000        0.000                                          
+        47          Y047          Y048         0.040        0.040        0.000        0.000                                          
+        48          Y048          Y049         0.040        0.040        0.000        0.000                                          
+        49          Y049            20         0.040        0.040        0.000        0.000                                          
+        50            20          Z001         0.039        0.020        0.000        0.000        0.020        0.002        0.000   
+        51          Z001          Z002         0.039        0.020        0.002        0.000        0.019        0.003        0.000   
+        52          Z002          Z003         0.039        0.019        0.003        0.000        0.019        0.005        0.000   
+        53          Z003          Z004         0.039        0.019        0.005        0.000        0.019        0.006        0.000   
+        54          Z004          Z005         0.039        0.019        0.006        0.000        0.018        0.008        0.000   
+        55          Z005          Z006         0.039        0.018        0.008        0.000        0.018        0.009        0.000   
+        56          Z006          Z007         0.039        0.018        0.009        0.000        0.017        0.010        0.000   
+        57          Z007          Z008         0.039        0.017        0.010        0.000        0.016        0.012        0.000   
+        58          Z008          Z009         0.039        0.016        0.012        0.000        0.015        0.013        0.000   
+        59          Z009          Z010         0.039        0.015        0.013        0.000        0.014        0.014        0.000   
+        60          Z010          Z011         0.039        0.014        0.014        0.000        0.013        0.015        0.000   
+        61          Z011          Z012         0.039        0.013        0.015        0.000        0.012        0.016        0.000   
+        62          Z012          Z013         0.039        0.012        0.016        0.000        0.010        0.017        0.000   
+        63          Z013          Z014         0.039        0.010        0.017        0.000        0.009        0.018        0.000   
+        64          Z014          Z015         0.039        0.009        0.018        0.000        0.008        0.018        0.000   
+        65          Z015          Z016         0.039        0.008        0.018        0.000        0.006        0.019        0.000   
+        66          Z016          Z017         0.039        0.006        0.019        0.000        0.005        0.019        0.000   
+        67          Z017          Z018         0.039        0.005        0.019        0.000        0.003        0.019        0.000   
+        68          Z018          Z019         0.039        0.003        0.019        0.000        0.002        0.020        0.000   
+        69          Z019            30         0.039        0.002        0.020        0.000        0.000        0.020        0.000   
+        70            30          Y050         0.040        0.000        0.040        0.000                                          
+        71          Y050          Y051         0.040        0.000        0.040        0.000                                          
+        72          Y051          Y052         0.040        0.000        0.040        0.000                                          
+        73          Y052          Y053         0.040        0.000        0.040        0.000                                          
+        74          Y053          Y054         0.040        0.000        0.040        0.000                                          
+        75          Y054          Y055         0.040        0.000        0.040        0.000                                          
+        76          Y055          Y056         0.040        0.000        0.040        0.000                                          
+        77          Y056          Y057         0.040        0.000        0.040        0.000                                          
+        78          Y057          Y058         0.040        0.000        0.040        0.000                                          
+        79          Y058          Y059         0.040        0.000        0.040        0.000                                          
+        80          Y059          Y060         0.040        0.000        0.040        0.000                                          
+        81          Y060          Y061         0.040        0.000        0.040        0.000                                          
+        82          Y061          Y062         0.040        0.000        0.040        0.000                                          
+        83          Y062          Y063         0.040        0.000        0.040        0.000                                          
+        84          Y063          Y064         0.040        0.000        0.040        0.000                                          
+        85          Y064          Y065         0.040        0.000        0.040        0.000                                          
+                                                                                                                                     
+  H E X A G O N                                                                             J-6.1                 PAGE NO.    16    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          ELEMENT CONNECTIVITIES AND MEDIUM LINE GEOMETRY                                                                            
+                                                                                                                                     
+   ELEMENT    ------ NODES NO. -------        LENGTH    ---------- FROM TANGENT -----------    ----------- TO TANGENT ------------   
+       NO.          FROM            TO           (m)            X            Y            Z            X            Y            Z   
+                                                                                                                                     
+        86          Y065          Y066         0.040        0.000        0.040        0.000                                          
+        87          Y066          Y067         0.040        0.000        0.040        0.000                                          
+        88          Y067          Y068         0.040        0.000        0.040        0.000                                          
+        89          Y068          Y069         0.040        0.000        0.040        0.000                                          
+        90          Y069          Y070         0.040        0.000        0.040        0.000                                          
+        91          Y070          Y071         0.040        0.000        0.040        0.000                                          
+        92          Y071          Y072         0.040        0.000        0.040        0.000                                          
+        93          Y072          Y073         0.040        0.000        0.040        0.000                                          
+        94          Y073          Y074         0.040        0.000        0.040        0.000                                          
+        95          Y074          Y075         0.040        0.000        0.040        0.000                                          
+        96          Y075          Y076         0.040        0.000        0.040        0.000                                          
+        97          Y076          Y077         0.040        0.000        0.040        0.000                                          
+        98          Y077          Y078         0.040        0.000        0.040        0.000                                          
+        99          Y078          Y079         0.040        0.000        0.040        0.000                                          
+       100          Y079          Y080         0.040        0.000        0.040        0.000                                          
+       101          Y080          Y081         0.040        0.000        0.040        0.000                                          
+       102          Y081          Y082         0.040        0.000        0.040        0.000                                          
+       103          Y082          Y083         0.040        0.000        0.040        0.000                                          
+       104          Y083          Y084         0.040        0.000        0.040        0.000                                          
+       105          Y084          Y085         0.040        0.000        0.040        0.000                                          
+       106          Y085          Y086         0.040        0.000        0.040        0.000                                          
+       107          Y086          Y087         0.040        0.000        0.040        0.000                                          
+       108          Y087          Y088         0.040        0.000        0.040        0.000                                          
+       109          Y088          Y089         0.040        0.000        0.040        0.000                                          
+       110          Y089          Y090         0.040        0.000        0.040        0.000                                          
+       111          Y090          Y091         0.040        0.000        0.040        0.000                                          
+       112          Y091          Y092         0.040        0.000        0.040        0.000                                          
+       113          Y092          Y093         0.040        0.000        0.040        0.000                                          
+       114          Y093          Y094         0.040        0.000        0.040        0.000                                          
+       115          Y094          Y095         0.040        0.000        0.040        0.000                                          
+       116          Y095          Y096         0.040        0.000        0.040        0.000                                          
+       117          Y096          Y097         0.040        0.000        0.040        0.000                                          
+       118          Y097          Y098         0.040        0.000        0.040        0.000                                          
+       119          Y098            40         0.040        0.000        0.040        0.000                                          
+                                                                                                                                     
+  H E X A G O N                                                                             J-6.2                 PAGE NO.    17    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          ELEMENT TYPE AND MATERIAL DISTRIBUTION                                                                                     
+                                                                                                                                     
+   ELEMENT         ELEMENT        IS    MATERIAL    -- TEMPERATURE (°C) --                                                           
+       NO.            TYPE    BURIED         NO.         ROOM    REFERENCE                                                           
+                                                                                                                                     
+         0         TANGENT     False         101       20.000                                                                        
+         1         TANGENT     False         101       20.000                                                                        
+         2         TANGENT     False         101       20.000                                                                        
+         3         TANGENT     False         101       20.000                                                                        
+         4         TANGENT     False         101       20.000                                                                        
+         5         TANGENT     False         101       20.000                                                                        
+         6         TANGENT     False         101       20.000                                                                        
+         7         TANGENT     False         101       20.000                                                                        
+         8         TANGENT     False         101       20.000                                                                        
+         9         TANGENT     False         101       20.000                                                                        
+        10         TANGENT     False         101       20.000                                                                        
+        11         TANGENT     False         101       20.000                                                                        
+        12         TANGENT     False         101       20.000                                                                        
+        13         TANGENT     False         101       20.000                                                                        
+        14         TANGENT     False         101       20.000                                                                        
+        15         TANGENT     False         101       20.000                                                                        
+        16         TANGENT     False         101       20.000                                                                        
+        17         TANGENT     False         101       20.000                                                                        
+        18         TANGENT     False         101       20.000                                                                        
+        19         TANGENT     False         101       20.000                                                                        
+        20         TANGENT     False         101       20.000                                                                        
+        21         TANGENT     False         101       20.000                                                                        
+        22         TANGENT     False         101       20.000                                                                        
+        23         TANGENT     False         101       20.000                                                                        
+        24         TANGENT     False         101       20.000                                                                        
+        25         TANGENT     False         101       20.000                                                                        
+        26         TANGENT     False         101       20.000                                                                        
+        27         TANGENT     False         101       20.000                                                                        
+        28         TANGENT     False         101       20.000                                                                        
+        29         TANGENT     False         101       20.000                                                                        
+        30         TANGENT     False         101       20.000                                                                        
+        31         TANGENT     False         101       20.000                                                                        
+        32         TANGENT     False         101       20.000                                                                        
+        33         TANGENT     False         101       20.000                                                                        
+        34         TANGENT     False         101       20.000                                                                        
+        35         TANGENT     False         101       20.000                                                                        
+        36         TANGENT     False         101       20.000                                                                        
+        37         TANGENT     False         101       20.000                                                                        
+        38         TANGENT     False         101       20.000                                                                        
+        39         TANGENT     False         101       20.000                                                                        
+        40         TANGENT     False         101       20.000                                                                        
+        41         TANGENT     False         101       20.000                                                                        
+        42         TANGENT     False         101       20.000                                                                        
+                                                                                                                                     
+  H E X A G O N                                                                             J-6.2                 PAGE NO.    18    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          ELEMENT TYPE AND MATERIAL DISTRIBUTION                                                                                     
+                                                                                                                                     
+   ELEMENT         ELEMENT        IS    MATERIAL    -- TEMPERATURE (°C) --                                                           
+       NO.            TYPE    BURIED         NO.         ROOM    REFERENCE                                                           
+                                                                                                                                     
+        43         TANGENT     False         101       20.000                                                                        
+        44         TANGENT     False         101       20.000                                                                        
+        45         TANGENT     False         101       20.000                                                                        
+        46         TANGENT     False         101       20.000                                                                        
+        47         TANGENT     False         101       20.000                                                                        
+        48         TANGENT     False         101       20.000                                                                        
+        49         TANGENT     False         101       20.000                                                                        
+        50        LR ELBOW     False         101       20.000                                                                        
+        51        LR ELBOW     False         101       20.000                                                                        
+        52        LR ELBOW     False         101       20.000                                                                        
+        53        LR ELBOW     False         101       20.000                                                                        
+        54        LR ELBOW     False         101       20.000                                                                        
+        55        LR ELBOW     False         101       20.000                                                                        
+        56        LR ELBOW     False         101       20.000                                                                        
+        57        LR ELBOW     False         101       20.000                                                                        
+        58        LR ELBOW     False         101       20.000                                                                        
+        59        LR ELBOW     False         101       20.000                                                                        
+        60        LR ELBOW     False         101       20.000                                                                        
+        61        LR ELBOW     False         101       20.000                                                                        
+        62        LR ELBOW     False         101       20.000                                                                        
+        63        LR ELBOW     False         101       20.000                                                                        
+        64        LR ELBOW     False         101       20.000                                                                        
+        65        LR ELBOW     False         101       20.000                                                                        
+        66        LR ELBOW     False         101       20.000                                                                        
+        67        LR ELBOW     False         101       20.000                                                                        
+        68        LR ELBOW     False         101       20.000                                                                        
+        69        LR ELBOW     False         101       20.000                                                                        
+        70         TANGENT     False         101       20.000                                                                        
+        71         TANGENT     False         101       20.000                                                                        
+        72         TANGENT     False         101       20.000                                                                        
+        73         TANGENT     False         101       20.000                                                                        
+        74         TANGENT     False         101       20.000                                                                        
+        75         TANGENT     False         101       20.000                                                                        
+        76         TANGENT     False         101       20.000                                                                        
+        77         TANGENT     False         101       20.000                                                                        
+        78         TANGENT     False         101       20.000                                                                        
+        79         TANGENT     False         101       20.000                                                                        
+        80         TANGENT     False         101       20.000                                                                        
+        81         TANGENT     False         101       20.000                                                                        
+        82         TANGENT     False         101       20.000                                                                        
+        83         TANGENT     False         101       20.000                                                                        
+        84         TANGENT     False         101       20.000                                                                        
+        85         TANGENT     False         101       20.000                                                                        
+                                                                                                                                     
+  H E X A G O N                                                                             J-6.2                 PAGE NO.    19    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          ELEMENT TYPE AND MATERIAL DISTRIBUTION                                                                                     
+                                                                                                                                     
+   ELEMENT         ELEMENT        IS    MATERIAL    -- TEMPERATURE (°C) --                                                           
+       NO.            TYPE    BURIED         NO.         ROOM    REFERENCE                                                           
+                                                                                                                                     
+        86         TANGENT     False         101       20.000                                                                        
+        87         TANGENT     False         101       20.000                                                                        
+        88         TANGENT     False         101       20.000                                                                        
+        89         TANGENT     False         101       20.000                                                                        
+        90         TANGENT     False         101       20.000                                                                        
+        91         TANGENT     False         101       20.000                                                                        
+        92         TANGENT     False         101       20.000                                                                        
+        93         TANGENT     False         101       20.000                                                                        
+        94         TANGENT     False         101       20.000                                                                        
+        95         TANGENT     False         101       20.000                                                                        
+        96         TANGENT     False         101       20.000                                                                        
+        97         TANGENT     False         101       20.000                                                                        
+        98         TANGENT     False         101       20.000                                                                        
+        99         TANGENT     False         101       20.000                                                                        
+       100         TANGENT     False         101       20.000                                                                        
+       101         TANGENT     False         101       20.000                                                                        
+       102         TANGENT     False         101       20.000                                                                        
+       103         TANGENT     False         101       20.000                                                                        
+       104         TANGENT     False         101       20.000                                                                        
+       105         TANGENT     False         101       20.000                                                                        
+       106         TANGENT     False         101       20.000                                                                        
+       107         TANGENT     False         101       20.000                                                                        
+       108         TANGENT     False         101       20.000                                                                        
+       109         TANGENT     False         101       20.000                                                                        
+       110         TANGENT     False         101       20.000                                                                        
+       111         TANGENT     False         101       20.000                                                                        
+       112         TANGENT     False         101       20.000                                                                        
+       113         TANGENT     False         101       20.000                                                                        
+       114         TANGENT     False         101       20.000                                                                        
+       115         TANGENT     False         101       20.000                                                                        
+       116         TANGENT     False         101       20.000                                                                        
+       117         TANGENT     False         101       20.000                                                                        
+       118         TANGENT     False         101       20.000                                                                        
+       119         TANGENT     False         101       20.000                                                                        
+                                                                                                                                     
+  H E X A G O N                                                                             J-6.3                 PAGE NO.    20    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          STRAIGHT PIPES                                                                                                             
+                                                                                                                                     
+   ELEMENT     CROSS                                                                                                                 
+       NO.       NO.                                                                                                                 
+                                                                                                                                     
+         0         0                                                                                                                 
+         1         0                                                                                                                 
+         2         0                                                                                                                 
+         3         0                                                                                                                 
+         4         0                                                                                                                 
+         5         0                                                                                                                 
+         6         0                                                                                                                 
+         7         0                                                                                                                 
+         8         0                                                                                                                 
+         9         0                                                                                                                 
+        10         0                                                                                                                 
+        11         0                                                                                                                 
+        12         0                                                                                                                 
+        13         0                                                                                                                 
+        14         0                                                                                                                 
+        15         0                                                                                                                 
+        16         0                                                                                                                 
+        17         0                                                                                                                 
+        18         0                                                                                                                 
+        19         0                                                                                                                 
+        20         0                                                                                                                 
+        21         0                                                                                                                 
+        22         0                                                                                                                 
+        23         0                                                                                                                 
+        24         0                                                                                                                 
+        25         0                                                                                                                 
+        26         0                                                                                                                 
+        27         0                                                                                                                 
+        28         0                                                                                                                 
+        29         0                                                                                                                 
+        30         0                                                                                                                 
+        31         0                                                                                                                 
+        32         0                                                                                                                 
+        33         0                                                                                                                 
+        34         0                                                                                                                 
+        35         0                                                                                                                 
+        36         0                                                                                                                 
+        37         0                                                                                                                 
+        38         0                                                                                                                 
+        39         0                                                                                                                 
+        40         0                                                                                                                 
+        41         0                                                                                                                 
+        42         0                                                                                                                 
+                                                                                                                                     
+  H E X A G O N                                                                             J-6.3                 PAGE NO.    21    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          STRAIGHT PIPES                                                                                                             
+                                                                                                                                     
+   ELEMENT     CROSS                                                                                                                 
+       NO.       NO.                                                                                                                 
+                                                                                                                                     
+        43         0                                                                                                                 
+        44         0                                                                                                                 
+        45         0                                                                                                                 
+        46         0                                                                                                                 
+        47         0                                                                                                                 
+        48         0                                                                                                                 
+        49         0                                                                                                                 
+        70         0                                                                                                                 
+        71         0                                                                                                                 
+        72         0                                                                                                                 
+        73         0                                                                                                                 
+        74         0                                                                                                                 
+        75         0                                                                                                                 
+        76         0                                                                                                                 
+        77         0                                                                                                                 
+        78         0                                                                                                                 
+        79         0                                                                                                                 
+        80         0                                                                                                                 
+        81         0                                                                                                                 
+        82         0                                                                                                                 
+        83         0                                                                                                                 
+        84         0                                                                                                                 
+        85         0                                                                                                                 
+        86         0                                                                                                                 
+        87         0                                                                                                                 
+        88         0                                                                                                                 
+        89         0                                                                                                                 
+        90         0                                                                                                                 
+        91         0                                                                                                                 
+        92         0                                                                                                                 
+        93         0                                                                                                                 
+        94         0                                                                                                                 
+        95         0                                                                                                                 
+        96         0                                                                                                                 
+        97         0                                                                                                                 
+        98         0                                                                                                                 
+        99         0                                                                                                                 
+       100         0                                                                                                                 
+       101         0                                                                                                                 
+       102         0                                                                                                                 
+       103         0                                                                                                                 
+       104         0                                                                                                                 
+       105         0                                                                                                                 
+                                                                                                                                     
+  H E X A G O N                                                                             J-6.3                 PAGE NO.    22    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          STRAIGHT PIPES                                                                                                             
+                                                                                                                                     
+   ELEMENT     CROSS                                                                                                                 
+       NO.       NO.                                                                                                                 
+                                                                                                                                     
+       106         0                                                                                                                 
+       107         0                                                                                                                 
+       108         0                                                                                                                 
+       109         0                                                                                                                 
+       110         0                                                                                                                 
+       111         0                                                                                                                 
+       112         0                                                                                                                 
+       113         0                                                                                                                 
+       114         0                                                                                                                 
+       115         0                                                                                                                 
+       116         0                                                                                                                 
+       117         0                                                                                                                 
+       118         0                                                                                                                 
+       119         0                                                                                                                 
+                                                                                                                                     
+  H E X A G O N                                                                             J-6.6                 PAGE NO.    23    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          BENDS                                                                                                                      
+                                                                                                                                     
+                                             TOTAL    ------- USER-DEFINED -------    NUMBER OF                                      
+   ELEMENT     CROSS    RADIUS     ANGLE     ANGLE    --- FLEXIBILITY FACTORS ----    CONNECTED                                      
+       NO.       NO.       (m)       (°)       (°)        IN-PLANE    OUT-OF-PLANE      FLANGES                                      
+                                                                                                                                     
+        50         0    0.5000      4.50     90.00                                            0                                      
+        51         0    0.5000      4.50     90.00                                            0                                      
+        52         0    0.5000      4.50     90.00                                            0                                      
+        53         0    0.5000      4.50     90.00                                            0                                      
+        54         0    0.5000      4.50     90.00                                            0                                      
+        55         0    0.5000      4.50     90.00                                            0                                      
+        56         0    0.5000      4.50     90.00                                            0                                      
+        57         0    0.5000      4.50     90.00                                            0                                      
+        58         0    0.5000      4.50     90.00                                            0                                      
+        59         0    0.5000      4.50     90.00                                            0                                      
+        60         0    0.5000      4.50     90.00                                            0                                      
+        61         0    0.5000      4.50     90.00                                            0                                      
+        62         0    0.5000      4.50     90.00                                            0                                      
+        63         0    0.5000      4.50     90.00                                            0                                      
+        64         0    0.5000      4.50     90.00                                            0                                      
+        65         0    0.5000      4.50     90.00                                            0                                      
+        66         0    0.5000      4.50     90.00                                            0                                      
+        67         0    0.5000      4.50     90.00                                            0                                      
+        68         0    0.5000      4.50     90.00                                            0                                      
+        69         0    0.5000      4.50     90.00                                            0                                      
+                                                                                                                                     
+  H E X A G O N                                                                             J-7.1                 PAGE NO.    24    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          TRANSLATIONAL RESTRAINTS                                                                                                   
+                                                                                                                                     
+ RESTRAINT          NODE    --------------- DIRECTION ---------------    --- SPRING CONSTANTS (kN/mm) ---                            
+       NO.           NO.              X              Y              Z            STATIC           DYNAMIC                            
+                                                                                                                                     
+         0            10          1.000          0.000          0.000         1.750E+07         1.750E+07                            
+         1            10          0.000          1.000          0.000         1.750E+07         1.750E+07                            
+         2            10          0.000          0.000          1.000         1.750E+07         1.750E+07                            
+         6            40          1.000          0.000          0.000         1.750E+07         1.750E+07                            
+         7            40          0.000          1.000          0.000         1.750E+07         1.750E+07                            
+         8            40          0.000          0.000          1.000         1.750E+07         1.750E+07                            
+                                                                                                                                     
+  H E X A G O N                                                                             J-7.2                 PAGE NO.    25    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          ROTATIONAL RESTRAINTS                                                                                                      
+                                                                                                                                     
+ RESTRAINT          NODE    --------------- DIRECTION ---------------    -- SPRING CONSTANTS (kN.m/rad) ---                          
+       NO.           NO.              X              Y              Z             STATIC            DYNAMIC                          
+                                                                                                                                     
+         3            10          1.000          0.000          0.000          1.130E+09          1.130E+09                          
+         4            10          0.000          1.000          0.000          1.130E+09          1.130E+09                          
+         5            10          0.000          0.000          1.000          1.130E+09          1.130E+09                          
+         9            40          1.000          0.000          0.000          1.130E+09          1.130E+09                          
+        10            40          0.000          1.000          0.000          1.130E+09          1.130E+09                          
+        11            40          0.000          0.000          1.000          1.130E+09          1.130E+09                          
+                                                                                                                                     
+  H E X A G O N                                                                             J-8.1                 PAGE NO.    26    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          OPERATING CONDITIONS                                                                                                       
+                                                                                                                                     
+     OPERATING    ELEMENT    TEMPERATURE    PRESSURE    --- DENSITY OF FLUIDS (kg/m^3) ---                                           
+CONDITIONS NO.        NO.           (°C)    (N/mm^2)          OPERATING               TEST                                           
+                                                                                                                                     
+          DESN          0        550.000       0.000              0.000              0.000                                           
+          DESN          1        550.000       0.000              0.000              0.000                                           
+          DESN          2        550.000       0.000              0.000              0.000                                           
+          DESN          3        550.000       0.000              0.000              0.000                                           
+          DESN          4        550.000       0.000              0.000              0.000                                           
+          DESN          5        550.000       0.000              0.000              0.000                                           
+          DESN          6        550.000       0.000              0.000              0.000                                           
+          DESN          7        550.000       0.000              0.000              0.000                                           
+          DESN          8        550.000       0.000              0.000              0.000                                           
+          DESN          9        550.000       0.000              0.000              0.000                                           
+          DESN         10        550.000       0.000              0.000              0.000                                           
+          DESN         11        550.000       0.000              0.000              0.000                                           
+          DESN         12        550.000       0.000              0.000              0.000                                           
+          DESN         13        550.000       0.000              0.000              0.000                                           
+          DESN         14        550.000       0.000              0.000              0.000                                           
+          DESN         15        550.000       0.000              0.000              0.000                                           
+          DESN         16        550.000       0.000              0.000              0.000                                           
+          DESN         17        550.000       0.000              0.000              0.000                                           
+          DESN         18        550.000       0.000              0.000              0.000                                           
+          DESN         19        550.000       0.000              0.000              0.000                                           
+          DESN         20        550.000       0.000              0.000              0.000                                           
+          DESN         21        550.000       0.000              0.000              0.000                                           
+          DESN         22        550.000       0.000              0.000              0.000                                           
+          DESN         23        550.000       0.000              0.000              0.000                                           
+          DESN         24        550.000       0.000              0.000              0.000                                           
+          DESN         25        550.000       0.000              0.000              0.000                                           
+          DESN         26        550.000       0.000              0.000              0.000                                           
+          DESN         27        550.000       0.000              0.000              0.000                                           
+          DESN         28        550.000       0.000              0.000              0.000                                           
+          DESN         29        550.000       0.000              0.000              0.000                                           
+          DESN         30        550.000       0.000              0.000              0.000                                           
+          DESN         31        550.000       0.000              0.000              0.000                                           
+          DESN         32        550.000       0.000              0.000              0.000                                           
+          DESN         33        550.000       0.000              0.000              0.000                                           
+          DESN         34        550.000       0.000              0.000              0.000                                           
+          DESN         35        550.000       0.000              0.000              0.000                                           
+          DESN         36        550.000       0.000              0.000              0.000                                           
+          DESN         37        550.000       0.000              0.000              0.000                                           
+          DESN         38        550.000       0.000              0.000              0.000                                           
+          DESN         39        550.000       0.000              0.000              0.000                                           
+          DESN         40        550.000       0.000              0.000              0.000                                           
+          DESN         41        550.000       0.000              0.000              0.000                                           
+          DESN         42        550.000       0.000              0.000              0.000                                           
+                                                                                                                                     
+  H E X A G O N                                                                             J-8.1                 PAGE NO.    27    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          OPERATING CONDITIONS                                                                                                       
+                                                                                                                                     
+     OPERATING    ELEMENT    TEMPERATURE    PRESSURE    --- DENSITY OF FLUIDS (kg/m^3) ---                                           
+CONDITIONS NO.        NO.           (°C)    (N/mm^2)          OPERATING               TEST                                           
+                                                                                                                                     
+          DESN         43        550.000       0.000              0.000              0.000                                           
+          DESN         44        550.000       0.000              0.000              0.000                                           
+          DESN         45        550.000       0.000              0.000              0.000                                           
+          DESN         46        550.000       0.000              0.000              0.000                                           
+          DESN         47        550.000       0.000              0.000              0.000                                           
+          DESN         48        550.000       0.000              0.000              0.000                                           
+          DESN         49        550.000       0.000              0.000              0.000                                           
+          DESN         50        550.000       0.000              0.000              0.000                                           
+          DESN         51        550.000       0.000              0.000              0.000                                           
+          DESN         52        550.000       0.000              0.000              0.000                                           
+          DESN         53        550.000       0.000              0.000              0.000                                           
+          DESN         54        550.000       0.000              0.000              0.000                                           
+          DESN         55        550.000       0.000              0.000              0.000                                           
+          DESN         56        550.000       0.000              0.000              0.000                                           
+          DESN         57        550.000       0.000              0.000              0.000                                           
+          DESN         58        550.000       0.000              0.000              0.000                                           
+          DESN         59        550.000       0.000              0.000              0.000                                           
+          DESN         60        550.000       0.000              0.000              0.000                                           
+          DESN         61        550.000       0.000              0.000              0.000                                           
+          DESN         62        550.000       0.000              0.000              0.000                                           
+          DESN         63        550.000       0.000              0.000              0.000                                           
+          DESN         64        550.000       0.000              0.000              0.000                                           
+          DESN         65        550.000       0.000              0.000              0.000                                           
+          DESN         66        550.000       0.000              0.000              0.000                                           
+          DESN         67        550.000       0.000              0.000              0.000                                           
+          DESN         68        550.000       0.000              0.000              0.000                                           
+          DESN         69        550.000       0.000              0.000              0.000                                           
+          DESN         70        550.000       0.000              0.000              0.000                                           
+          DESN         71        550.000       0.000              0.000              0.000                                           
+          DESN         72        550.000       0.000              0.000              0.000                                           
+          DESN         73        550.000       0.000              0.000              0.000                                           
+          DESN         74        550.000       0.000              0.000              0.000                                           
+          DESN         75        550.000       0.000              0.000              0.000                                           
+          DESN         76        550.000       0.000              0.000              0.000                                           
+          DESN         77        550.000       0.000              0.000              0.000                                           
+          DESN         78        550.000       0.000              0.000              0.000                                           
+          DESN         79        550.000       0.000              0.000              0.000                                           
+          DESN         80        550.000       0.000              0.000              0.000                                           
+          DESN         81        550.000       0.000              0.000              0.000                                           
+          DESN         82        550.000       0.000              0.000              0.000                                           
+          DESN         83        550.000       0.000              0.000              0.000                                           
+          DESN         84        550.000       0.000              0.000              0.000                                           
+          DESN         85        550.000       0.000              0.000              0.000                                           
+                                                                                                                                     
+  H E X A G O N                                                                             J-8.1                 PAGE NO.    28    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          OPERATING CONDITIONS                                                                                                       
+                                                                                                                                     
+     OPERATING    ELEMENT    TEMPERATURE    PRESSURE    --- DENSITY OF FLUIDS (kg/m^3) ---                                           
+CONDITIONS NO.        NO.           (°C)    (N/mm^2)          OPERATING               TEST                                           
+                                                                                                                                     
+          DESN         86        550.000       0.000              0.000              0.000                                           
+          DESN         87        550.000       0.000              0.000              0.000                                           
+          DESN         88        550.000       0.000              0.000              0.000                                           
+          DESN         89        550.000       0.000              0.000              0.000                                           
+          DESN         90        550.000       0.000              0.000              0.000                                           
+          DESN         91        550.000       0.000              0.000              0.000                                           
+          DESN         92        550.000       0.000              0.000              0.000                                           
+          DESN         93        550.000       0.000              0.000              0.000                                           
+          DESN         94        550.000       0.000              0.000              0.000                                           
+          DESN         95        550.000       0.000              0.000              0.000                                           
+          DESN         96        550.000       0.000              0.000              0.000                                           
+          DESN         97        550.000       0.000              0.000              0.000                                           
+          DESN         98        550.000       0.000              0.000              0.000                                           
+          DESN         99        550.000       0.000              0.000              0.000                                           
+          DESN        100        550.000       0.000              0.000              0.000                                           
+          DESN        101        550.000       0.000              0.000              0.000                                           
+          DESN        102        550.000       0.000              0.000              0.000                                           
+          DESN        103        550.000       0.000              0.000              0.000                                           
+          DESN        104        550.000       0.000              0.000              0.000                                           
+          DESN        105        550.000       0.000              0.000              0.000                                           
+          DESN        106        550.000       0.000              0.000              0.000                                           
+          DESN        107        550.000       0.000              0.000              0.000                                           
+          DESN        108        550.000       0.000              0.000              0.000                                           
+          DESN        109        550.000       0.000              0.000              0.000                                           
+          DESN        110        550.000       0.000              0.000              0.000                                           
+          DESN        111        550.000       0.000              0.000              0.000                                           
+          DESN        112        550.000       0.000              0.000              0.000                                           
+          DESN        113        550.000       0.000              0.000              0.000                                           
+          DESN        114        550.000       0.000              0.000              0.000                                           
+          DESN        115        550.000       0.000              0.000              0.000                                           
+          DESN        116        550.000       0.000              0.000              0.000                                           
+          DESN        117        550.000       0.000              0.000              0.000                                           
+          DESN        118        550.000       0.000              0.000              0.000                                           
+          DESN        119        550.000       0.000              0.000              0.000                                           
+           101          0        550.000       0.000              0.000              0.000                                           
+           101          1        550.000       0.000              0.000              0.000                                           
+           101          2        550.000       0.000              0.000              0.000                                           
+           101          3        550.000       0.000              0.000              0.000                                           
+           101          4        550.000       0.000              0.000              0.000                                           
+           101          5        550.000       0.000              0.000              0.000                                           
+           101          6        550.000       0.000              0.000              0.000                                           
+           101          7        550.000       0.000              0.000              0.000                                           
+           101          8        550.000       0.000              0.000              0.000                                           
+                                                                                                                                     
+  H E X A G O N                                                                             J-8.1                 PAGE NO.    29    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          OPERATING CONDITIONS                                                                                                       
+                                                                                                                                     
+     OPERATING    ELEMENT    TEMPERATURE    PRESSURE    --- DENSITY OF FLUIDS (kg/m^3) ---                                           
+CONDITIONS NO.        NO.           (°C)    (N/mm^2)          OPERATING               TEST                                           
+                                                                                                                                     
+           101          9        550.000       0.000              0.000              0.000                                           
+           101         10        550.000       0.000              0.000              0.000                                           
+           101         11        550.000       0.000              0.000              0.000                                           
+           101         12        550.000       0.000              0.000              0.000                                           
+           101         13        550.000       0.000              0.000              0.000                                           
+           101         14        550.000       0.000              0.000              0.000                                           
+           101         15        550.000       0.000              0.000              0.000                                           
+           101         16        550.000       0.000              0.000              0.000                                           
+           101         17        550.000       0.000              0.000              0.000                                           
+           101         18        550.000       0.000              0.000              0.000                                           
+           101         19        550.000       0.000              0.000              0.000                                           
+           101         20        550.000       0.000              0.000              0.000                                           
+           101         21        550.000       0.000              0.000              0.000                                           
+           101         22        550.000       0.000              0.000              0.000                                           
+           101         23        550.000       0.000              0.000              0.000                                           
+           101         24        550.000       0.000              0.000              0.000                                           
+           101         25        550.000       0.000              0.000              0.000                                           
+           101         26        550.000       0.000              0.000              0.000                                           
+           101         27        550.000       0.000              0.000              0.000                                           
+           101         28        550.000       0.000              0.000              0.000                                           
+           101         29        550.000       0.000              0.000              0.000                                           
+           101         30        550.000       0.000              0.000              0.000                                           
+           101         31        550.000       0.000              0.000              0.000                                           
+           101         32        550.000       0.000              0.000              0.000                                           
+           101         33        550.000       0.000              0.000              0.000                                           
+           101         34        550.000       0.000              0.000              0.000                                           
+           101         35        550.000       0.000              0.000              0.000                                           
+           101         36        550.000       0.000              0.000              0.000                                           
+           101         37        550.000       0.000              0.000              0.000                                           
+           101         38        550.000       0.000              0.000              0.000                                           
+           101         39        550.000       0.000              0.000              0.000                                           
+           101         40        550.000       0.000              0.000              0.000                                           
+           101         41        550.000       0.000              0.000              0.000                                           
+           101         42        550.000       0.000              0.000              0.000                                           
+           101         43        550.000       0.000              0.000              0.000                                           
+           101         44        550.000       0.000              0.000              0.000                                           
+           101         45        550.000       0.000              0.000              0.000                                           
+           101         46        550.000       0.000              0.000              0.000                                           
+           101         47        550.000       0.000              0.000              0.000                                           
+           101         48        550.000       0.000              0.000              0.000                                           
+           101         49        550.000       0.000              0.000              0.000                                           
+           101         50        550.000       0.000              0.000              0.000                                           
+           101         51        550.000       0.000              0.000              0.000                                           
+                                                                                                                                     
+  H E X A G O N                                                                             J-8.1                 PAGE NO.    30    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          OPERATING CONDITIONS                                                                                                       
+                                                                                                                                     
+     OPERATING    ELEMENT    TEMPERATURE    PRESSURE    --- DENSITY OF FLUIDS (kg/m^3) ---                                           
+CONDITIONS NO.        NO.           (°C)    (N/mm^2)          OPERATING               TEST                                           
+                                                                                                                                     
+           101         52        550.000       0.000              0.000              0.000                                           
+           101         53        550.000       0.000              0.000              0.000                                           
+           101         54        550.000       0.000              0.000              0.000                                           
+           101         55        550.000       0.000              0.000              0.000                                           
+           101         56        550.000       0.000              0.000              0.000                                           
+           101         57        550.000       0.000              0.000              0.000                                           
+           101         58        550.000       0.000              0.000              0.000                                           
+           101         59        550.000       0.000              0.000              0.000                                           
+           101         60        550.000       0.000              0.000              0.000                                           
+           101         61        550.000       0.000              0.000              0.000                                           
+           101         62        550.000       0.000              0.000              0.000                                           
+           101         63        550.000       0.000              0.000              0.000                                           
+           101         64        550.000       0.000              0.000              0.000                                           
+           101         65        550.000       0.000              0.000              0.000                                           
+           101         66        550.000       0.000              0.000              0.000                                           
+           101         67        550.000       0.000              0.000              0.000                                           
+           101         68        550.000       0.000              0.000              0.000                                           
+           101         69        550.000       0.000              0.000              0.000                                           
+           101         70        550.000       0.000              0.000              0.000                                           
+           101         71        550.000       0.000              0.000              0.000                                           
+           101         72        550.000       0.000              0.000              0.000                                           
+           101         73        550.000       0.000              0.000              0.000                                           
+           101         74        550.000       0.000              0.000              0.000                                           
+           101         75        550.000       0.000              0.000              0.000                                           
+           101         76        550.000       0.000              0.000              0.000                                           
+           101         77        550.000       0.000              0.000              0.000                                           
+           101         78        550.000       0.000              0.000              0.000                                           
+           101         79        550.000       0.000              0.000              0.000                                           
+           101         80        550.000       0.000              0.000              0.000                                           
+           101         81        550.000       0.000              0.000              0.000                                           
+           101         82        550.000       0.000              0.000              0.000                                           
+           101         83        550.000       0.000              0.000              0.000                                           
+           101         84        550.000       0.000              0.000              0.000                                           
+           101         85        550.000       0.000              0.000              0.000                                           
+           101         86        550.000       0.000              0.000              0.000                                           
+           101         87        550.000       0.000              0.000              0.000                                           
+           101         88        550.000       0.000              0.000              0.000                                           
+           101         89        550.000       0.000              0.000              0.000                                           
+           101         90        550.000       0.000              0.000              0.000                                           
+           101         91        550.000       0.000              0.000              0.000                                           
+           101         92        550.000       0.000              0.000              0.000                                           
+           101         93        550.000       0.000              0.000              0.000                                           
+           101         94        550.000       0.000              0.000              0.000                                           
+                                                                                                                                     
+  H E X A G O N                                                                             J-8.1                 PAGE NO.    31    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          OPERATING CONDITIONS                                                                                                       
+                                                                                                                                     
+     OPERATING    ELEMENT    TEMPERATURE    PRESSURE    --- DENSITY OF FLUIDS (kg/m^3) ---                                           
+CONDITIONS NO.        NO.           (°C)    (N/mm^2)          OPERATING               TEST                                           
+                                                                                                                                     
+           101         95        550.000       0.000              0.000              0.000                                           
+           101         96        550.000       0.000              0.000              0.000                                           
+           101         97        550.000       0.000              0.000              0.000                                           
+           101         98        550.000       0.000              0.000              0.000                                           
+           101         99        550.000       0.000              0.000              0.000                                           
+           101        100        550.000       0.000              0.000              0.000                                           
+           101        101        550.000       0.000              0.000              0.000                                           
+           101        102        550.000       0.000              0.000              0.000                                           
+           101        103        550.000       0.000              0.000              0.000                                           
+           101        104        550.000       0.000              0.000              0.000                                           
+           101        105        550.000       0.000              0.000              0.000                                           
+           101        106        550.000       0.000              0.000              0.000                                           
+           101        107        550.000       0.000              0.000              0.000                                           
+           101        108        550.000       0.000              0.000              0.000                                           
+           101        109        550.000       0.000              0.000              0.000                                           
+           101        110        550.000       0.000              0.000              0.000                                           
+           101        111        550.000       0.000              0.000              0.000                                           
+           101        112        550.000       0.000              0.000              0.000                                           
+           101        113        550.000       0.000              0.000              0.000                                           
+           101        114        550.000       0.000              0.000              0.000                                           
+           101        115        550.000       0.000              0.000              0.000                                           
+           101        116        550.000       0.000              0.000              0.000                                           
+           101        117        550.000       0.000              0.000              0.000                                           
+           101        118        550.000       0.000              0.000              0.000                                           
+           101        119        550.000       0.000              0.000              0.000                                           
+           102          0        550.000       0.000              0.000              0.000                                           
+           102          1        550.000       0.000              0.000              0.000                                           
+           102          2        550.000       0.000              0.000              0.000                                           
+           102          3        550.000       0.000              0.000              0.000                                           
+           102          4        550.000       0.000              0.000              0.000                                           
+           102          5        550.000       0.000              0.000              0.000                                           
+           102          6        550.000       0.000              0.000              0.000                                           
+           102          7        550.000       0.000              0.000              0.000                                           
+           102          8        550.000       0.000              0.000              0.000                                           
+           102          9        550.000       0.000              0.000              0.000                                           
+           102         10        550.000       0.000              0.000              0.000                                           
+           102         11        550.000       0.000              0.000              0.000                                           
+           102         12        550.000       0.000              0.000              0.000                                           
+           102         13        550.000       0.000              0.000              0.000                                           
+           102         14        550.000       0.000              0.000              0.000                                           
+           102         15        550.000       0.000              0.000              0.000                                           
+           102         16        550.000       0.000              0.000              0.000                                           
+           102         17        550.000       0.000              0.000              0.000                                           
+                                                                                                                                     
+  H E X A G O N                                                                             J-8.1                 PAGE NO.    32    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          OPERATING CONDITIONS                                                                                                       
+                                                                                                                                     
+     OPERATING    ELEMENT    TEMPERATURE    PRESSURE    --- DENSITY OF FLUIDS (kg/m^3) ---                                           
+CONDITIONS NO.        NO.           (°C)    (N/mm^2)          OPERATING               TEST                                           
+                                                                                                                                     
+           102         18        550.000       0.000              0.000              0.000                                           
+           102         19        550.000       0.000              0.000              0.000                                           
+           102         20        550.000       0.000              0.000              0.000                                           
+           102         21        550.000       0.000              0.000              0.000                                           
+           102         22        550.000       0.000              0.000              0.000                                           
+           102         23        550.000       0.000              0.000              0.000                                           
+           102         24        550.000       0.000              0.000              0.000                                           
+           102         25        550.000       0.000              0.000              0.000                                           
+           102         26        550.000       0.000              0.000              0.000                                           
+           102         27        550.000       0.000              0.000              0.000                                           
+           102         28        550.000       0.000              0.000              0.000                                           
+           102         29        550.000       0.000              0.000              0.000                                           
+           102         30        550.000       0.000              0.000              0.000                                           
+           102         31        550.000       0.000              0.000              0.000                                           
+           102         32        550.000       0.000              0.000              0.000                                           
+           102         33        550.000       0.000              0.000              0.000                                           
+           102         34        550.000       0.000              0.000              0.000                                           
+           102         35        550.000       0.000              0.000              0.000                                           
+           102         36        550.000       0.000              0.000              0.000                                           
+           102         37        550.000       0.000              0.000              0.000                                           
+           102         38        550.000       0.000              0.000              0.000                                           
+           102         39        550.000       0.000              0.000              0.000                                           
+           102         40        550.000       0.000              0.000              0.000                                           
+           102         41        550.000       0.000              0.000              0.000                                           
+           102         42        550.000       0.000              0.000              0.000                                           
+           102         43        550.000       0.000              0.000              0.000                                           
+           102         44        550.000       0.000              0.000              0.000                                           
+           102         45        550.000       0.000              0.000              0.000                                           
+           102         46        550.000       0.000              0.000              0.000                                           
+           102         47        550.000       0.000              0.000              0.000                                           
+           102         48        550.000       0.000              0.000              0.000                                           
+           102         49        550.000       0.000              0.000              0.000                                           
+           102         50        550.000       0.000              0.000              0.000                                           
+           102         51        550.000       0.000              0.000              0.000                                           
+           102         52        550.000       0.000              0.000              0.000                                           
+           102         53        550.000       0.000              0.000              0.000                                           
+           102         54        550.000       0.000              0.000              0.000                                           
+           102         55        550.000       0.000              0.000              0.000                                           
+           102         56        550.000       0.000              0.000              0.000                                           
+           102         57        550.000       0.000              0.000              0.000                                           
+           102         58        550.000       0.000              0.000              0.000                                           
+           102         59        550.000       0.000              0.000              0.000                                           
+           102         60        550.000       0.000              0.000              0.000                                           
+                                                                                                                                     
+  H E X A G O N                                                                             J-8.1                 PAGE NO.    33    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          OPERATING CONDITIONS                                                                                                       
+                                                                                                                                     
+     OPERATING    ELEMENT    TEMPERATURE    PRESSURE    --- DENSITY OF FLUIDS (kg/m^3) ---                                           
+CONDITIONS NO.        NO.           (°C)    (N/mm^2)          OPERATING               TEST                                           
+                                                                                                                                     
+           102         61        550.000       0.000              0.000              0.000                                           
+           102         62        550.000       0.000              0.000              0.000                                           
+           102         63        550.000       0.000              0.000              0.000                                           
+           102         64        550.000       0.000              0.000              0.000                                           
+           102         65        550.000       0.000              0.000              0.000                                           
+           102         66        550.000       0.000              0.000              0.000                                           
+           102         67        550.000       0.000              0.000              0.000                                           
+           102         68        550.000       0.000              0.000              0.000                                           
+           102         69        550.000       0.000              0.000              0.000                                           
+           102         70        550.000       0.000              0.000              0.000                                           
+           102         71        550.000       0.000              0.000              0.000                                           
+           102         72        550.000       0.000              0.000              0.000                                           
+           102         73        550.000       0.000              0.000              0.000                                           
+           102         74        550.000       0.000              0.000              0.000                                           
+           102         75        550.000       0.000              0.000              0.000                                           
+           102         76        550.000       0.000              0.000              0.000                                           
+           102         77        550.000       0.000              0.000              0.000                                           
+           102         78        550.000       0.000              0.000              0.000                                           
+           102         79        550.000       0.000              0.000              0.000                                           
+           102         80        550.000       0.000              0.000              0.000                                           
+           102         81        550.000       0.000              0.000              0.000                                           
+           102         82        550.000       0.000              0.000              0.000                                           
+           102         83        550.000       0.000              0.000              0.000                                           
+           102         84        550.000       0.000              0.000              0.000                                           
+           102         85        550.000       0.000              0.000              0.000                                           
+           102         86        550.000       0.000              0.000              0.000                                           
+           102         87        550.000       0.000              0.000              0.000                                           
+           102         88        550.000       0.000              0.000              0.000                                           
+           102         89        550.000       0.000              0.000              0.000                                           
+           102         90        550.000       0.000              0.000              0.000                                           
+           102         91        550.000       0.000              0.000              0.000                                           
+           102         92        550.000       0.000              0.000              0.000                                           
+           102         93        550.000       0.000              0.000              0.000                                           
+           102         94        550.000       0.000              0.000              0.000                                           
+           102         95        550.000       0.000              0.000              0.000                                           
+           102         96        550.000       0.000              0.000              0.000                                           
+           102         97        550.000       0.000              0.000              0.000                                           
+           102         98        550.000       0.000              0.000              0.000                                           
+           102         99        550.000       0.000              0.000              0.000                                           
+           102        100        550.000       0.000              0.000              0.000                                           
+           102        101        550.000       0.000              0.000              0.000                                           
+           102        102        550.000       0.000              0.000              0.000                                           
+           102        103        550.000       0.000              0.000              0.000                                           
+                                                                                                                                     
+  H E X A G O N                                                                             J-8.1                 PAGE NO.    34    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          OPERATING CONDITIONS                                                                                                       
+                                                                                                                                     
+     OPERATING    ELEMENT    TEMPERATURE    PRESSURE    --- DENSITY OF FLUIDS (kg/m^3) ---                                           
+CONDITIONS NO.        NO.           (°C)    (N/mm^2)          OPERATING               TEST                                           
+                                                                                                                                     
+           102        104        550.000       0.000              0.000              0.000                                           
+           102        105        550.000       0.000              0.000              0.000                                           
+           102        106        550.000       0.000              0.000              0.000                                           
+           102        107        550.000       0.000              0.000              0.000                                           
+           102        108        550.000       0.000              0.000              0.000                                           
+           102        109        550.000       0.000              0.000              0.000                                           
+           102        110        550.000       0.000              0.000              0.000                                           
+           102        111        550.000       0.000              0.000              0.000                                           
+           102        112        550.000       0.000              0.000              0.000                                           
+           102        113        550.000       0.000              0.000              0.000                                           
+           102        114        550.000       0.000              0.000              0.000                                           
+           102        115        550.000       0.000              0.000              0.000                                           
+           102        116        550.000       0.000              0.000              0.000                                           
+           102        117        550.000       0.000              0.000              0.000                                           
+           102        118        550.000       0.000              0.000              0.000                                           
+           102        119        550.000       0.000              0.000              0.000                                           
+                                                                                                                                     
+  H E X A G O N                                                                             J-8.8                 PAGE NO.    35    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          APPLIED SPECTRA                                                                                                            
+                                                                                                                                     
+RESTRAINT NO.     LEVEL                                                                                                              
+                                                                                                                                     
+            0         1                                                                                                              
+            1         1                                                                                                              
+            2         1                                                                                                              
+            3         1                                                                                                              
+            4         1                                                                                                              
+            5         1                                                                                                              
+            6         1                                                                                                              
+            7         1                                                                                                              
+            8         1                                                                                                              
+            9         1                                                                                                              
+           10         1                                                                                                              
+           11         1                                                                                                              
+                                                                                                                                     
+  H E X A G O N                                                                             J-10.4                PAGE NO.    36    
+                                                                                                                                     
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ++ HEXAGON/NEW SOLVER ++                                                       Version 01.00.00.0295  PC-ISL-64b  Release: Jul 2025 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                                                                                     
+          LOAD CASE PROPERTIES FOR STRESS CALCULATION                                                                                
+                                                                                                                                     
+LOAD CASE NO.    NUMBER OF CYCLES                         CODE EQUATION                                                              
+                                                                                                                                     
+          101                   0                pm & pm + pb - LEVEL A                                                              
+          102                   0                                  NONE                                                              
+          202                   0                     sm + sb - LEVEL A                                                              
+                                                                                                                                     

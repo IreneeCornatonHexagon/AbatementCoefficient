@@ -32630,6 +32630,10 @@ define              node                set                 rbe2_1_nodes
        16201          to       16280
 define              node                set                 rbe2_2_nodes
            1          to          80
+define              node                set                 linear_force_balance_nodes
+       12761          to       12765
+define              element             set                 linear_force_balance_elems
+       12527          to       12531
 attach node
          0         0         2
          0         1        24         0
@@ -32761,6 +32765,12 @@ post
        311         9
        311        10
        311        11
+grid force
+         1         1         1         1         0
+select element
+linear_force_balance_elems
+select node
+linear_force_balance_nodes
 parameters
  1.000000000000000+0 1.000000000000000+9 1.000000000000000+2 1.000000000000000+6 2.500000000000000-1 5.000000000000000-1 1.500000000000000+0-5.000000000000000-1
  8.625000000000000+0 2.000000000000000+1 1.000000000000000-4 1.000000000000000-6 1.000000000000000+0 1.000000000000000-4

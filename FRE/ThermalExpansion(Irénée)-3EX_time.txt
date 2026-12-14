@@ -1,0 +1,15 @@
+Static solution        (ms) = 261.0668
+Number of cases solved      = 2
+Average elements stiff (ms) = 0.13979999999999998
+Average assemble       (ms) = 0.29035
+Number of factorization     = 2
+Average load vector    (ms) = 0.0881
+Average factorization  (ms) = 0.48875
+Average solve          (ms) = 0.0133
+Average internals      (ms) = 0.40825
+Modal Extractions      (ms) = 0.0003
+RSA                    (ms) = 0.009300000000000001
+Model comparison       (ms) = 0
+Reports writing        (ms) = 317
+Comparison parsing     (ms) = 0
+Time history          (s) = 2E-07

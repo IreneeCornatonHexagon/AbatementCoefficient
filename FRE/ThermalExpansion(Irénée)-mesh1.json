@@ -1,0 +1,17 @@
+﻿{
+  "InputFilePath": "C:\\Users\\tcpham\\OneDrive - Octave\\Documents\\WORKS\\Docs Pipestress Dev Team\\00001-coefficent g Article\\FRE\\ThermalExpansion(Irénée)-mesh1.fre",
+  "RestartOutputFilePath": "",
+  "Compare": false,
+  "CompareSPP": false,
+  "WriteToFile": true,
+  "PrintTimeInformation": true,
+  "CompareWhatIsComparable": false,
+  "PSTolerance": {
+    "relative": 1.00000000000000E-003,
+    "relativeFreq": 1.00000000000000E-003,
+    "modeAngle": 5.00000000000000E-005,
+    "disableLastModeAngleComparison": false
+  },
+  "PSReaderOptions": {
+  }
+}
