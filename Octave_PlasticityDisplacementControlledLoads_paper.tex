@@ -67,7 +67,7 @@
 \begin{abstract}
 Piping is commonly assessed using linear-elastic calculations. Because these calculations do not directly describe the local redistribution of stress and strain after yielding, their results require a posteriori interpretation, including stress classification and consideration of elastic follow-up. This effect can be important at elevated temperature: when inelastic deformation is concentrated in a limited region while most of the structure remains elastic, the surrounding structure acts as a spring and can drive substantial local deformation, even when the applied loading would otherwise be considered self-limiting. This paper examines the physical meaning of elastic follow-up and its treatment in the RCC-MRx rules, focusing on the monotonic elastic follow-up factor $r_M$ and the abatement coefficient $g$ applied to displacement-controlled moments in type-P assessment against immediate excessive deformation and plastic instability.
 
-The code methodology is compared with elastic and elasto-plastic analyses of a stainless-steel piping configuration with an elbow subjected to restrained thermal expansion. A beam-based piping model, using a bend flexibility factor, is first compared with a shell finite-element model; the elastic anchor moments agree closely when the flexibility factor is included. For the investigated case, the RCC-MRx coefficient is approximately $0.323$, while a reaction-moment-based effective factor from the elasto-plastic model is approximately $0.436$. These values are obtained by different procedures and their comparison alone does not establish whether the code rule is conservative. The study is limited to monotonic loading without pressure or creep.
+The code methodology is compared with elastic and elasto-plastic analyses of a stainless-steel piping configuration with an elbow subjected to restrained thermal expansion. A beam-based piping model, using a bend flexibility factor, is first compared with a shell finite-element model; the elastic anchor moments agree closely when the flexibility factor is included. For the investigated case, the RCC-MRx coefficient is approximately $0.324$, while the ratio of elasto-plastic to elastic anchor reaction moments is approximately $0.442$ at the benchmark loading. The latter is a preliminary result obtained with different geometric options in the elastic and elasto-plastic analyses. These values are obtained by different procedures and their comparison alone does not establish whether the code rule is conservative. The study is limited to monotonic loading without pressure or creep.
 \end{abstract}
 
 \vspace{2\baselineskip}
@@ -377,7 +377,7 @@ In order to illustrate elastic follow-up, Roland L. Roche \cite{Roche1987} propo
 	\label{fig:beam3}
 	\end{subfigure}
 
-\caption{The three beams share a common geometry: tubes of 2\,m length, 219.07\,mm outside diameter, and 3.76\,mm wall thickness. The material is A3.3S (RCC-MRx Edition 2022). Beam~3 includes an additional tubular section representing the spring, with a length of 1\,m and an outside diameter of 434.38\,mm; the wall thickness and material are identical to those of the other beams. The spring section remains purel elastic, whereas plasticity may develop in the common section. All beams are fixed at one end and loaded at the other.}
+\caption{The three beams have the same geometry: length 2\,m, outside diameter 219.07\,mm and wall thickness 3.76\,mm. The common section uses the A3.3S material (RCC-MRx Edition 2022). Beam~3 is connected to an elastic tubular spring of length 1\,m, outside diameter 434.38\,mm and wall thickness 3.76\,mm. For the SP case, the spring is assigned an effective Young's modulus \(E_{\mathrm{spring}}=E/16=9.688\) GPa, giving \(k_{\mathrm{spring}}=k_{\mathrm{section}}/4\). Plasticity is permitted in the common section only. All beams are fixed at one end and loaded at the other.}
 \label{fig:3beams} 
 \end{figure}
 
@@ -456,7 +456,7 @@ Beam 3 in the above example might be understood as a symbolic representation of 
 In the example shown in figure \ref{fig:deviation}, the spring section has a relatively small stiffness compared with the one of the common section, i.e., $k_{spring}=\frac{1}{4}k_{section}$. This stiffness $k_{spring}$ might be viewed as representing a long adjacent piping segment containing several loops, which significantly reduces its overall stiffness. It is also worth noting that the spring section imposes a boundary condition for the common section. Thanks to the surrounding pipings' flexibility, plastic deformation is more likely to develop in the weak zone (the common section). As a result, the position of point \textbf{SP} deviates from its initially predicted location (point \textbf{S}) under the applied secondary load. The displacement remains imposed at the boundary, but the deformation of the weak section is not fixed independently of the surrounding spring. \\
 Moreover, if the spring stiffness is almost zero, plastic deformation can develop almost freely in the weak zone. As a result, point \textbf{SP} converges toward the position of point \textbf{P} (the purely primary-load case), and Beam~3 exhibits essentially the same response as Beam~1. Conversely, if the surrounding structure is very stiff (with an almost infinite stiffness), the weak zone is strongly constrained and plasticity develops in a more controlled manner. In this case, point \textbf{SP} approaches the position of point \textbf{S} (the purely secondary-load case) on the elastoplastic curve, and Beam~3 exhibits essentially the same response as Beam~2. \\
 
-The above remarks are illustrated by points B and D in Figure~\ref{fig:parametric-EFU}. For point B, the spring stiffness is increased to \(k/2\), where \(k\) is the stiffness of the common section. The imposed displacement is increased to 2.435\,mm to achieve the same elastic solution as that predicted for point E. As expected, compared with point SP, the higher spring stiffness causes point B to move closer to the secondary-behavior limit (point S), yielding \(\sigma_B = 90.3\,\text{MPa}\) and \(\varepsilon_B = 0.13\%\). Similarly, for point D, the initial spring stiffness is reduced to \(k/16\), and the imposed displacement is adjusted to 27.591\,mm. As expected, point D moves closer to the primary-behavior limit (point P), yielding \(\sigma_D = 106.7\,\text{MPa}\) and \(\varepsilon_D = 0.283\%\). This parametric study also shows that purely primary behavior is approached as the spring stiffness tends to zero, whereas purely secondary behavior is approached in the limit of infinitely stiff springs.
+The above remarks are illustrated by points B and D in Figure~\ref{fig:parametric-EFU}. For point B, the spring stiffness is increased to \(k/2\), where \(k\) is the stiffness of the common section. The imposed displacement is decreased to 4.869\,mm to achieve the same elastic solution as that predicted for point E. As expected, compared with point SP, the higher spring stiffness causes point B to move closer to the secondary-behavior limit (point S), yielding \(\sigma_B = 90.3\,\text{MPa}\) and \(\varepsilon_B = 0.13\%\). Similarly, for point D, the initial spring stiffness is reduced to \(k/16\), and the imposed displacement is adjusted to 27.591\,mm. As expected, point D moves closer to the primary-behavior limit (point P), yielding \(\sigma_D = 106.7\,\text{MPa}\) and \(\varepsilon_D = 0.283\%\). This parametric study also shows that purely primary behavior is approached as the spring stiffness tends to zero, whereas purely secondary behavior is approached in the limit of infinitely stiff springs.
 
 \begin{figure}[htbp]
 \centering
@@ -509,10 +509,10 @@ The above remarks are illustrated by points B and D in Figure~\ref{fig:parametri
 				\node at (axis cs:0.21,130) {$ ( \varepsilon_E,\sigma_E)$};
 
 				\node at (axis cs:0.083,77) {\textbf{S}};
-				\node at (axis cs:0.083,25) {\textcolor{red}{$k=0$}};
+				\node[fill=white, inner sep=1pt] at (axis cs:0.13,25) {\textcolor{red}{$k_{\mathrm{spring}}\to\infty$}};
 
 				\node at (axis cs:1,118) {\textbf{P}};
-				\node at (axis cs:0.7,126){\textcolor{red}{$k\to\infty$}};
+				\node[fill=white, inner sep=1pt] at (axis cs:0.7,126){\textcolor{red}{$k_{\mathrm{spring}}\to0$}};
 
 				\node at (axis cs:0.12,83) {\textbf{B}};
 				\node at (axis cs:0.16,40) {\textcolor{red}{$k/2$}};
@@ -996,6 +996,15 @@ Figure~\ref{fig:vonmises} shows the von Mises stress distribution over the elbow
 \label{sec:discussion}
 
 Due to thermal expansion and the constraints imposed by the anchors, bending moments develop throughout the piping system, as predicted by the PEPS linear model and illustrated below.
+
+For the current shell analyses, the ratio of the magnitudes of the elasto-plastic and elastic $z$-reaction moments at anchor node 16282 is
+\begin{equation}
+g_{\mathrm{reaction}}=\frac{|M^{\mathrm{EP}}_z|}{|M^{\mathrm{E}}_z|}
+\simeq\frac{\SI{17.81}{kN.m}}{\SI{40.29}{kN.m}}=0.442.
+\label{eq:g-reaction}
+\end{equation}
+This ratio applies to the benchmark thermal loading and uses the elastic small-displacement calculation and the elasto-plastic large-strain calculation with follower forces. Using the elastic large-displacement result, \SI{40.53}{kN.m}, gives approximately $0.439$ instead. The different geometric options and the anchor constraints require further investigation before interpreting either ratio as a validation of the code rule.
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.5\textwidth]{figures/Moment-distributions-PEPS.png}
@@ -1913,6 +1922,8 @@ or
 
 In this section, the parametric analysis of spring stiffness (Figure~\ref{fig:parametric-EFU}) is revisited, but this time the elastic follow-up is quantified using the factor \(r_M\). Because Beam~3 behaves primarily in axial loading, the first approach proposed by Roland L. Roche, presented in §\ref{sec:firstApproach}, is used here. \\
 
+The spring has a different effective Young's modulus from the common section. The calculations therefore use the general energy-weighted definition \(T=\int \sigma_0\varepsilon_0 A\,ds/\int \sigma_0\varepsilon_0^p A\,ds\), with \(\varepsilon_0=\sigma_0/E_{\mathrm{local}}\), rather than the homogeneous-modulus form of Eq.~\eqref{eq:Tglobal}.
+
 \begin{figure}[htbp] 
 \centering
 \setlength{\fboxsep}{5pt} % spacing between image and frame 
@@ -1955,7 +1966,7 @@ t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\var
 
 Global resilience and the elastic follow-up factor:
 \begin{equation*}
-T=\frac{\frac{\sigma_{0,section}}{E}*S*L+\frac{\sigma_{0,spring}}{E/16}*S_{spring}*L_{spring}}{\sigma_{0,section}*\varepsilon_M^p(\sigma_{0,section})*L*S}=0.436
+T=\frac{\frac{\sigma_{0,section}^2}{E}*S*L+\frac{\sigma_{0,spring}^2}{E/16}*S_{spring}*L_{spring}}{\sigma_{0,section}*\varepsilon_M^p(\sigma_{0,section})*L*S}=0.436
 \end{equation*}
 \begin{equation*}
 r_M=\frac{T}{t}-1=4 
@@ -1978,7 +1989,7 @@ The elastoplastic solution found by MSC Marc: $\sigma_{Marc}=95.85\mathrm{MPa}$ 
 \textbf{Point D:} \\
 For point D, we considered:
 \begin{equation*}
-u=27.591mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{64}=2421.875 ~\mathrm{GPa}.
+u=27.591mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{64}=2.421875 ~\mathrm{GPa}.
 \end{equation*}
 \begin{equation*}
 k_{spring}=\frac{E_{spring}*S_{spring}}{L_{spring}}=12.319 \frac{kN}{mm} \ \ \ \ \ \ \text{;} \ \ \ \ k_{total}=\frac{1}{\frac{1}{k_{spring}}+\frac{1}{k_{section}}}=11.595 \frac{kN}{mm}.
@@ -2005,7 +2016,7 @@ t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\var
 
 Global resilience and the elastic follow-up factor:
 \begin{equation*}
-T=\frac{\frac{\sigma_{0,section}}{E}*S*L+\frac{\sigma_{0,spring}}{E/16}*S_{spring}*L_{spring}}{\sigma_{0,section}*\varepsilon_M^p(\sigma_{0,section})*L*S}=1.481
+T=\frac{\frac{\sigma_{0,section}^2}{E}*S*L+\frac{\sigma_{0,spring}^2}{E/64}*S_{spring}*L_{spring}}{\sigma_{0,section}*\varepsilon_M^p(\sigma_{0,section})*L*S}=1.481
 \end{equation*}
 \begin{equation*}
 r_M=\frac{T}{t}-1=16 
@@ -2029,7 +2040,7 @@ The elastoplastic solution found by MSC Marc: $\sigma_{Marc}=106.7\mathrm{MPa}$ 
 \textbf{Point B:} \\
 For point B, we considered:
 \begin{equation*}
-u=4.869mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{8}=19375 ~\mathrm{GPa}.
+u=4.869mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{8}=19.375 ~\mathrm{GPa}.
 \end{equation*}
 \begin{equation*}
 k_{spring}=\frac{E_{spring}*S_{spring}}{L_{spring}}=98.554 \frac{kN}{mm} \ \ \ \ \ \ \text{;} \ \ \ \ k_{total}=\frac{1}{\frac{1}{k_{spring}}+\frac{1}{k_{section}}}=65.703 \frac{kN}{mm}.
@@ -2056,7 +2067,7 @@ t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\var
 
 Global resilience and the elastic follow-up factor:
 \begin{equation*}
-T=\frac{\frac{\sigma_{0,section}}{E}*S*L+\frac{\sigma_{0,spring}}{E/8}*S_{spring}*L_{spring}}{\sigma_{0,section}*\varepsilon_M^p(\sigma_{0,section})*L*S}=0.261
+T=\frac{\frac{\sigma_{0,section}^2}{E}*S*L+\frac{\sigma_{0,spring}^2}{E/8}*S_{spring}*L_{spring}}{\sigma_{0,section}*\varepsilon_M^p(\sigma_{0,section})*L*S}=0.261
 \end{equation*}
 \begin{equation*}
 r_M=\frac{T}{t}-1=2
