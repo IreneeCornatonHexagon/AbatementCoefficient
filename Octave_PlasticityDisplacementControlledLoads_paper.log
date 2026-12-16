@@ -1,24 +1,24 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  14 DEC 2026 20:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.16)  16 DEC 2026 10:38
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **Octave_PlasticityDisplacementControlledLoads_paper.tex
 (./Octave_PlasticityDisplacementControlledLoads_paper.tex
-LaTeX2e <2025-11-01>
-L3 programming layer <2026-03-20>
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-05-26>
 (c:/texlive/2026/texmf-dist/tex/latex/base/article.cls
 Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
 (c:/texlive/2026/texmf-dist/tex/latex/base/size10.clo
 File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 )
-\c@part=\count275
-\c@section=\count276
-\c@subsection=\count277
-\c@subsubsection=\count278
-\c@paragraph=\count279
-\c@subparagraph=\count280
-\c@figure=\count281
-\c@table=\count282
+\c@part=\count276
+\c@section=\count277
+\c@subsection=\count278
+\c@subsubsection=\count279
+\c@paragraph=\count280
+\c@subparagraph=\count281
+\c@figure=\count282
+\c@table=\count283
 \abovecaptionskip=\skip49
 \belowcaptionskip=\skip50
 \bibindent=\dimen150
@@ -32,7 +32,7 @@ Package: inputenc 2024/02/08 v1.3d Input encoding file
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
 )
 (c:/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
-Package: amsmath 2025/07/09 v2.17z AMS math features
+Package: amsmath 2026/05/19 v2.18d AMS math features
 \@mathmargin=\skip51
 
 For additional information on amsmath, use the `?' option.
@@ -51,14 +51,14 @@ Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 (c:/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count283
+\inf@bad=\count284
 LaTeX Info: Redefining \frac on input line 233.
-\uproot@=\count284
-\leftroot@=\count285
+\uproot@=\count285
+\leftroot@=\count286
 LaTeX Info: Redefining \overline on input line 398.
 LaTeX Info: Redefining \colon on input line 409.
-\classnum@=\count286
-\DOTSCASE@=\count287
+\classnum@=\count287
+\DOTSCASE@=\count288
 LaTeX Info: Redefining \ldots on input line 495.
 LaTeX Info: Redefining \dots on input line 498.
 LaTeX Info: Redefining \cdots on input line 619.
@@ -71,20 +71,20 @@ LaTeX Info: Redefining \Bigg on input line 724.
 \big@size=\dimen153
 LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
-\macc@depth=\count288
+\macc@depth=\count289
 LaTeX Info: Redefining \bmod on input line 904.
 LaTeX Info: Redefining \pmod on input line 909.
 LaTeX Info: Redefining \smash on input line 939.
 LaTeX Info: Redefining \relbar on input line 969.
 LaTeX Info: Redefining \Relbar on input line 970.
-\c@MaxMatrixCols=\count289
+\c@MaxMatrixCols=\count290
 \dotsspace@=\muskip17
-\c@parentequation=\count290
-\dspbrk@lvl=\count291
+\c@parentequation=\count291
+\dspbrk@lvl=\count292
 \tag@help=\toks20
-\row@=\count292
-\column@=\count293
-\maxfields@=\count294
+\row@=\count293
+\column@=\count294
+\maxfields@=\count295
 \andhelp@=\toks21
 \eqnshift@=\dimen154
 \alignsep@=\dimen155
@@ -96,8 +96,8 @@ LaTeX Info: Redefining \Relbar on input line 970.
 \multlinegap=\skip52
 \multlinetaggap=\skip53
 \mathdisplay@stack=\toks23
-LaTeX Info: Redefining \[ on input line 2950.
-LaTeX Info: Redefining \] on input line 2951.
+LaTeX Info: Redefining \[ on input line 2965.
+LaTeX Info: Redefining \] on input line 2966.
 )
 (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
@@ -111,14 +111,14 @@ LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
 ))
 (c:/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
-Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+Package: graphicx 2026-05-17 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
 
 (c:/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty
-Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+Package: keyval 2026-05-17 v1.15 key=value parser (DPC)
 \KV@toks@=\toks24
 )
 (c:/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
-Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
 
 (c:/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
@@ -146,12 +146,12 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \cmidrulesep=\dimen169
 \cmidrulekern=\dimen170
 \defaultaddspace=\dimen171
-\@cmidla=\count295
-\@cmidlb=\count296
+\@cmidla=\count296
+\@cmidlb=\count297
 \@aboverulesep=\dimen172
 \@belowrulesep=\dimen173
-\@thisruleclass=\count297
-\@lastruleclass=\count298
+\@thisruleclass=\count298
+\@lastruleclass=\count299
 \@thisrulewidth=\dimen174
 )
 (c:/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
@@ -163,9 +163,9 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 (c:/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 ))
-\Gm@cnth=\count299
-\Gm@cntv=\count300
-\c@Gm@tempcnt=\count301
+\Gm@cnth=\count300
+\Gm@cntv=\count301
+\c@Gm@tempcnt=\count302
 \Gm@bindingoffset=\dimen175
 \Gm@wd@mp=\dimen176
 \Gm@odd@mp=\dimen177
@@ -217,19 +217,19 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 (c:/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count302
+\c@section@level=\count303
 )
 (c:/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count303
+\etb@tempcnta=\count304
 )
 (c:/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
 \@linkdim=\dimen183
-\Hy@linkcounter=\count304
-\Hy@pagecounter=\count305
+\Hy@linkcounter=\count305
+\Hy@pagecounter=\count306
 
 (c:/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2026-04-24 v7.01q Hyperref: PDFDocEncoding definition (HO)
@@ -239,7 +239,7 @@ Now handling font encoding PD1 ...
 (c:/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count306
+\Hy@SavedSpaceFactor=\count307
 
 (c:/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2026-04-24 v7.01q Hyperref: PDF Unicode definition (HO)
@@ -253,7 +253,7 @@ Package hyperref Info: Plain pages OFF on input line 4214.
 Package hyperref Info: Backreferencing OFF on input line 4219.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4466.
-\c@Hy@tempcnt=\count307
+\c@Hy@tempcnt=\count308
 
 (c:/texlive/2026/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip18
@@ -269,7 +269,7 @@ Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count308
+\Fld@menulength=\count309
 \Field@Width=\dimen185
 \Fld@charsize=\dimen186
 Package hyperref Info: Hyper figures OFF on input line 6091.
@@ -279,16 +279,16 @@ Package hyperref Info: backreferencing OFF on input line 6106.
 Package hyperref Info: Link coloring OFF on input line 6111.
 Package hyperref Info: Link coloring with OCG OFF on input line 6116.
 Package hyperref Info: PDF/A mode OFF on input line 6121.
-\Hy@abspage=\count309
-\c@Item=\count310
-\c@Hfootnote=\count311
+\Hy@abspage=\count310
+\c@Item=\count311
+\c@Hfootnote=\count312
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
 
 (c:/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
 File: hpdftex.def 2026-04-24 v7.01q Hyperref driver for pdfTeX
-\Fld@listcount=\count312
-\c@bookmark@seq@number=\count313
+\Fld@listcount=\count313
+\c@bookmark@seq@number=\count314
 
 (c:/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
@@ -305,7 +305,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
 \MT@toks=\toks26
 \MT@tempbox=\box55
-\MT@count=\count314
+\MT@count=\count315
 LaTeX Info: Redefining \noprotrusionifhmode on input line 1084.
 LaTeX Info: Redefining \leftprotrusion on input line 1085.
 \MT@prot@toks=\toks27
@@ -314,7 +314,7 @@ LaTeX Info: Redefining \textls on input line 1449.
 \MT@outer@kern=\dimen187
 LaTeX Info: Redefining \microtypecontext on input line 2053.
 LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
-\MT@listname@count=\count315
+\MT@listname@count=\count316
 
 (c:/texlive/2026/texmf-dist/tex/latex/microtype/microtype-pdftex.def
 File: microtype-pdftex.def 2026/03/01 v3.2d Definitions specific to pdftex (RS)
@@ -331,19 +331,19 @@ File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
 LaTeX Info: Redefining \microtypesetup on input line 3065.
 )
 (c:/texlive/2026/texmf-dist/tex/latex/siunitx/siunitx.sty
-Package: siunitx 2026-04-15 v3.5.4 A comprehensive (SI) units package
-\l__siunitx_number_uncert_offset_int=\count316
-\l__siunitx_number_exponent_fixed_int=\count317
-\l__siunitx_number_min_decimal_int=\count318
-\l__siunitx_number_min_integer_int=\count319
-\l__siunitx_number_round_precision_int=\count320
-\l__siunitx_number_lower_threshold_int=\count321
-\l__siunitx_number_upper_threshold_int=\count322
-\l__siunitx_number_group_first_int=\count323
-\l__siunitx_number_group_size_int=\count324
-\l__siunitx_number_group_min_int=\count325
-\l__siunitx_number_group_minimum_int=\count326
-\l__siunitx_compound_count_int=\count327
+Package: siunitx 2026-05-15 v3.5.5 A comprehensive (SI) units package
+\l__siunitx_number_uncert_offset_int=\count317
+\l__siunitx_number_exponent_fixed_int=\count318
+\l__siunitx_number_min_decimal_int=\count319
+\l__siunitx_number_min_integer_int=\count320
+\l__siunitx_number_round_precision_int=\count321
+\l__siunitx_number_lower_threshold_int=\count322
+\l__siunitx_number_upper_threshold_int=\count323
+\l__siunitx_number_group_first_int=\count324
+\l__siunitx_number_group_size_int=\count325
+\l__siunitx_number_group_min_int=\count326
+\l__siunitx_number_group_minimum_int=\count327
+\l__siunitx_compound_count_int=\count328
 
 (c:/texlive/2026/texmf-dist/tex/latex/translations/translations.sty
 Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
@@ -359,15 +359,15 @@ Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
 \l__siunitx_table_after_box=\box61
 \l__siunitx_table_before_dim=\dimen190
 \l__siunitx_table_carry_dim=\dimen191
-\l__siunitx_unit_tmp_int=\count328
-\l__siunitx_unit_position_int=\count329
-\l__siunitx_unit_total_int=\count330
+\l__siunitx_unit_tmp_int=\count329
+\l__siunitx_unit_position_int=\count330
+\l__siunitx_unit_total_int=\count331
 \l__siunitx_sexagesimal_tmp_dim=\dimen192
 \l__siunitx_sexagesimal_marker_box=\box62
 \l__siunitx_sexagesimal_unit_box=\box63
 
 (c:/texlive/2026/texmf-dist/tex/latex/tools/array.sty
-Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+Package: array 2026/02/24 v2.7b Tabular extension package (FMi)
 \col@sep=\dimen193
 \ar@mcellbox=\box64
 \extrarowheight=\dimen194
@@ -391,17 +391,17 @@ Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@hangindent=\dimen258
 Package caption Info: Standard document class detected.
 )
-\c@caption@flags=\count331
-\c@continuedfloat=\count332
+\c@caption@flags=\count332
+\c@continuedfloat=\count333
 Package caption Info: hyperref package is loaded.
 )
 (c:/texlive/2026/texmf-dist/tex/latex/preprint/authblk.sty
 Package: authblk 2001/02/27 1.3 (PWD)
 \affilsep=\skip58
 \@affilsep=\skip59
-\c@Maxaffil=\count333
-\c@authors=\count334
-\c@affil=\count335
+\c@Maxaffil=\count334
+\c@authors=\count335
+\c@affil=\count336
 )
 (c:/texlive/2026/texmf-dist/tex/latex/placeins/placeins.sty
 Package: placeins 2005/04/18  v 2.2
@@ -413,26 +413,26 @@ Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 \TX@old@col=\dimen261
 \TX@target=\dimen262
 \TX@delta=\dimen263
-\TX@cols=\count336
+\TX@cols=\count337
 \TX@ftn=\toks29
 )
 (c:/texlive/2026/texmf-dist/tex/latex/tools/longtable.sty
-Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
+Package: longtable 2026-01-28 v4.27 Multi-page Table package (DPC)
 \LTleft=\skip60
 \LTright=\skip61
 \LTpre=\skip62
 \LTpost=\skip63
-\LTchunksize=\count337
+\LTchunksize=\count338
 \LTcapwidth=\dimen264
 \LT@head=\box66
 \LT@firsthead=\box67
 \LT@foot=\box68
 \LT@lastfoot=\box69
 \LT@gbox=\box70
-\LT@cols=\count338
-\LT@rows=\count339
-\c@LT@tables=\count340
-\c@LT@chunks=\count341
+\LT@cols=\count339
+\LT@rows=\count340
+\c@LT@tables=\count341
+\c@LT@chunks=\count342
 \LT@p@ftn=\toks30
 )
 (c:/texlive/2026/texmf-dist/tex/latex/pgfplots/pgfplots.sty
@@ -481,14 +481,14 @@ de.tex
 \pgf@yd=\dimen276
 \w@pgf@writea=\write3
 \r@pgf@reada=\read2
-\c@pgf@counta=\count342
-\c@pgf@countb=\count343
-\c@pgf@countc=\count344
-\c@pgf@countd=\count345
+\c@pgf@counta=\count343
+\c@pgf@countb=\count344
+\c@pgf@countc=\count345
+\c@pgf@countd=\count346
 \t@pgf@toka=\toks35
 \t@pgf@tokb=\toks36
 \t@pgf@tokc=\toks37
-\pgf@sys@id@count=\count346
+\pgf@sys@id@count=\count347
  (c:/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
 File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
 )
@@ -502,8 +502,8 @@ File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
 )))
 (c:/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfsyssoftpath@smallbuffer@items=\count347
-\pgfsyssoftpath@bigbuffer@items=\count348
+\pgfsyssoftpath@smallbuffer@items=\count348
+\pgfsyssoftpath@bigbuffer@items=\count349
 )
 (c:/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
 File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
@@ -533,7 +533,7 @@ Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
 (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
 (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
 \pgfmath@dimen=\dimen277
-\pgfmath@count=\count349
+\pgfmath@count=\count350
 \pgfmath@box=\box72
 \pgfmath@toks=\toks38
 \pgfmath@stack@operand=\toks39
@@ -558,7 +558,7 @@ x)
 etics.code.tex)
 (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
 (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
-\c@pgfmathroundto@lastzeros=\count350
+\c@pgfmathroundto@lastzeros=\count351
 ))
 (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
 (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
@@ -595,7 +595,7 @@ File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfpic=\box73
 \pgf@hbox=\box74
 \pgf@layerbox@main=\box75
-\pgf@picture@serial@count=\count351
+\pgf@picture@serial@count=\count352
 )
 (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code
 .tex
@@ -626,8 +626,8 @@ File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@max=\dimen301
-\pgf@sys@shading@range@num=\count352
-\pgf@shadingcount=\count353
+\pgf@sys@shading@range@num=\count353
+\pgf@shadingcount=\count354
 )
 (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
 File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
@@ -681,7 +681,7 @@ Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
 (c:/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.co
 de.tex
 File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@plot@mark@count=\count354
+\pgf@plot@mark@count=\count355
 \pgfplotmarksize=\dimen306
 )
 \tikz@lastx=\dimen307
@@ -696,18 +696,18 @@ File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \tikz@figbox@bg=\box79
 \tikz@tempbox=\box80
 \tikz@tempbox@bg=\box81
-\tikztreelevel=\count355
-\tikznumberofchildren=\count356
-\tikznumberofcurrentchild=\count357
-\tikz@fig@count=\count358
+\tikztreelevel=\count356
+\tikznumberofchildren=\count357
+\tikznumberofcurrentchild=\count358
+\tikz@fig@count=\count359
 
 (c:/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfmatrixcurrentrow=\count359
-\pgfmatrixcurrentcolumn=\count360
-\pgf@matrix@numberofcolumns=\count361
+\pgfmatrixcurrentrow=\count360
+\pgfmatrixcurrentcolumn=\count361
+\pgf@matrix@numberofcolumns=\count362
 )
-\tikz@expandcount=\count362
+\tikz@expandcount=\count363
 
 (c:/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
 brarytopaths.code.tex
@@ -719,8 +719,8 @@ File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \t@pgfplots@tokb=\toks44
 \t@pgfplots@tokc=\toks45
 \pgfplots@tmpa=\dimen315
-\c@pgfplots@coordindex=\count363
-\c@pgfplots@scanlineindex=\count364
+\c@pgfplots@coordindex=\count364
+\c@pgfplots@scanlineindex=\count365
 
 (c:/texlive/2026/texmf-dist/tex/generic/pgfplots/sys/pgfplotssysgeneric.code.te
 x))
@@ -738,13 +738,13 @@ cture.code.tex)
 ctureext.code.tex)
 (c:/texlive/2026/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsarray.co
 de.tex
-\c@pgfplotsarray@tmp=\count365
+\c@pgfplotsarray@tmp=\count366
 )
 (c:/texlive/2026/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsmatrix.c
 ode.tex)
 (c:/texlive/2026/texmf-dist/tex/generic/pgfplots/numtable/pgfplotstableshared.c
 ode.tex
-\c@pgfplotstable@counta=\count366
+\c@pgfplotstable@counta=\count367
 \t@pgfplotstable@a=\toks46
 )
 (c:/texlive/2026/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsdeque.co
@@ -756,7 +756,7 @@ tex))
 x)
 (c:/texlive/2026/texmf-dist/tex/generic/pgfplots/libs/pgflibrarypgfplots.surfsh
 ading.code.tex
-\c@pgfplotslibrarysurf@no=\count367
+\c@pgfplotslibrarysurf@no=\count368
 
 (c:/texlive/2026/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surfsha
 ding.pgfsys-pdftex.def)))
@@ -784,7 +784,7 @@ ex
 \pgfdecoratedinputsegmentcompleteddistance=\dimen318
 \pgfdecoratedinputsegmentremainingdistance=\dimen319
 \pgf@decorate@distancetomove=\dimen320
-\pgf@decorate@repeatstate=\count368
+\pgf@decorate@repeatstate=\count369
 \pgfdecorationsegmentamplitude=\dimen321
 \pgfdecorationsegmentlength=\dimen322
 )
@@ -800,7 +800,7 @@ brarydecorations.pathreplacing.code.tex
 orations.pathreplacing.code.tex))
 (c:/texlive/2026/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.conto
 urlua.code.tex)
-\pgfplots@numplots=\count369
+\pgfplots@numplots=\count370
 \pgfplots@xmin@reg=\dimen323
 \pgfplots@xmax@reg=\dimen324
 \pgfplots@ymin@reg=\dimen325
@@ -821,9 +821,9 @@ Package: parskip 2021-03-14 v2.0h non-zero parskip adjustments
 (c:/texlive/2026/texmf-dist/tex/latex/caption/subcaption.sty
 Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
 Package caption Info: New subtype `subfigure' on input line 238.
-\c@subfigure=\count370
+\c@subfigure=\count371
 Package caption Info: New subtype `subtable' on input line 238.
-\c@subtable=\count371
+\c@subtable=\count372
 )
 (c:/texlive/2026/texmf-dist/tex/generic/ulem/ulem.sty
 \UL@box=\box83
@@ -831,18 +831,18 @@ Package caption Info: New subtype `subtable' on input line 238.
 \UL@skip=\skip64
 \UL@hook=\toks47
 \UL@height=\dimen329
-\UL@pe=\count372
+\UL@pe=\count373
 \UL@pixel=\dimen330
 \ULC@box=\box85
 Package: ulem 2019/11/18
 \ULdepth=\dimen331
 )
 (c:/texlive/2026/texmf-dist/tex/latex/graphics/dvipsnam.def
-File: dvipsnam.def 2016/06/17 v3.0m Driver-dependent file (DPC,SPQR)
+File: dvipsnam.def 2026-05-17 v3.0m Driver-dependent file (DPC,SPQR)
 )
 (c:/texlive/2026/texmf-dist/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count373
+\c@float@type=\count374
 \float@exts=\toks48
 \float@box=\box86
 \@float@everytoks=\toks49
@@ -863,7 +863,7 @@ h' as default language. on input line 63.
 
 (c:/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count374
+\l__color_backend_stack_int=\count375
 )
 (./Octave_PlasticityDisplacementControlledLoads_paper.aux
 
@@ -898,16 +898,16 @@ LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 63.
 LaTeX Font Info:    ... okay on input line 63.
  (c:/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count375
+\scratchcounter=\count376
 \scratchdimen=\dimen332
 \scratchbox=\box88
-\nofMPsegments=\count376
-\nofMParguments=\count377
+\nofMPsegments=\count377
+\nofMParguments=\count378
 \everyMPshowfont=\toks50
-\MPscratchCnt=\count378
+\MPscratchCnt=\count379
 \MPscratchDim=\dimen333
-\MPnumerator=\count379
-\makeMPintoPDFobject=\count380
+\MPnumerator=\count380
+\makeMPintoPDFobject=\count381
 \everyMPtoPDFconversion=\toks51
 ) (c:/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -1166,149 +1166,149 @@ Package pdftex.def Info: figures/Ovalisation.png  used on input line 974.
 File: figures/Moment-distributions-PEPS.png Graphic file (type png)
 <use figures/Moment-distributions-PEPS.png>
 Package pdftex.def Info: figures/Moment-distributions-PEPS.png  used on input l
-ine 1001.
+ine 1010.
 (pdftex.def)             Requested size: 241.84843pt x 127.13628pt.
 <figures/All-sections-observation.png, id=323, 308.352pt x 178.266pt>
 File: figures/All-sections-observation.png Graphic file (type png)
 <use figures/All-sections-observation.png>
 Package pdftex.def Info: figures/All-sections-observation.png  used on input li
-ne 1010.
+ne 1019.
 (pdftex.def)             Requested size: 241.84843pt x 139.81941pt.
 <figures/VM-sectionR-Elastoplastic-Marc.png, id=325, 707.808pt x 416.319pt>
 File: figures/VM-sectionR-Elastoplastic-Marc.png Graphic file (type png)
 <use figures/VM-sectionR-Elastoplastic-Marc.png>
 Package pdftex.def Info: figures/VM-sectionR-Elastoplastic-Marc.png  used on in
-put line 1024.
+put line 1033.
 (pdftex.def)             Requested size: 241.84843pt x 142.25171pt.
  [18
 
  <./figures/Moment-distributions-PEPS.png> <./figures/All-sections-observation.
 png>] [19 <./figures/VM-sectionR-Elastoplastic-Marc.png>]
-<figures/VM-sectionR-Elastic-Marc.png, id=353, 708.465pt x 476.325pt>
+<figures/VM-sectionR-Elastic-Marc.png, id=354, 708.465pt x 476.325pt>
 File: figures/VM-sectionR-Elastic-Marc.png Graphic file (type png)
 <use figures/VM-sectionR-Elastic-Marc.png>
 Package pdftex.def Info: figures/VM-sectionR-Elastic-Marc.png  used on input li
-ne 1105.
+ne 1114.
 (pdftex.def)             Requested size: 193.47578pt x 130.07762pt.
-<figures/45degree-AllPoints.png, id=358, 883.446pt x 438.876pt>
+<figures/45degree-AllPoints.png, id=359, 883.446pt x 438.876pt>
 File: figures/45degree-AllPoints.png Graphic file (type png)
 <use figures/45degree-AllPoints.png>
-Package pdftex.def Info: figures/45degree-AllPoints.png  used on input line 112
-1.
+Package pdftex.def Info: figures/45degree-AllPoints.png  used on input line 113
+0.
 (pdftex.def)             Requested size: 193.47578pt x 96.11102pt.
- [20 <./figures/VM-sectionR-Elastic-Marc.png> <./figures/45degree-AllPoints.png
->] [21]
+ [20 <./figures/VM-sectionR-Elastic-Marc.png>] [21 <./figures/45degree-AllPoint
+s.png>] [22]
 
-LaTeX Warning: Reference `app:mesh-sensitivity' on page 22 undefined on input l
-ine 1231.
+LaTeX Warning: Reference `app:mesh-sensitivity' on page 23 undefined on input l
+ine 1240.
 
-<figures/ramberg_osgood_temperature_family.png, id=387, 1454.43375pt x 1013.787
+<figures/ramberg_osgood_temperature_family.png, id=392, 1454.43375pt x 1013.787
 5pt>
 File: figures/ramberg_osgood_temperature_family.png Graphic file (type png)
 <use figures/ramberg_osgood_temperature_family.png>
 Package pdftex.def Info: figures/ramberg_osgood_temperature_family.png  used on
- input line 1242.
+ input line 1251.
 (pdftex.def)             Requested size: 193.47578pt x 134.84442pt.
-<figures/ramberg_osgood_550c_sensitivity.png, id=388, 1719.42375pt x 1141.26375
+<figures/ramberg_osgood_550c_sensitivity.png, id=393, 1719.42375pt x 1141.26375
 pt>
 File: figures/ramberg_osgood_550c_sensitivity.png Graphic file (type png)
 <use figures/ramberg_osgood_550c_sensitivity.png>
 Package pdftex.def Info: figures/ramberg_osgood_550c_sensitivity.png  used on i
-nput line 1244.
+nput line 1253.
 (pdftex.def)             Requested size: 193.47578pt x 128.41275pt.
-[22
+[23
 
  <./figures/ramberg_osgood_temperature_family.png (PNG copy)> <./figures/ramber
-g_osgood_550c_sensitivity.png (PNG copy)>] [23
+g_osgood_550c_sensitivity.png (PNG copy)>] [24
 
 ]
-<figures/FirstApproach.png, id=414, 509.65407pt x 175.40532pt>
+<figures/FirstApproach.png, id=419, 509.65407pt x 175.40532pt>
 File: figures/FirstApproach.png Graphic file (type png)
 <use figures/FirstApproach.png>
-Package pdftex.def Info: figures/FirstApproach.png  used on input line 1326.
+Package pdftex.def Info: figures/FirstApproach.png  used on input line 1335.
 (pdftex.def)             Requested size: 241.84843pt x 83.23541pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 1343--1344
+Underfull \hbox (badness 10000) in paragraph at lines 1352--1353
 
  []
 
-[24
+[25
 
- <./figures/FirstApproach.png>] [25]
-<figures/energy_balance_equivalent_stress_scheme.png, id=458, 969.6225pt x 438.
+ <./figures/FirstApproach.png>] [26]
+<figures/energy_balance_equivalent_stress_scheme.png, id=463, 969.6225pt x 438.
 63875pt>
 File: figures/energy_balance_equivalent_stress_scheme.png Graphic file (type pn
 g)
 <use figures/energy_balance_equivalent_stress_scheme.png>
 Package pdftex.def Info: figures/energy_balance_equivalent_stress_scheme.png  u
-sed on input line 1484.
+sed on input line 1493.
 (pdftex.def)             Requested size: 241.84843pt x 109.40508pt.
- [26] [27 <./figures/energy_balance_equivalent_stress_scheme.png (PNG copy)>] [
-28]
-Underfull \hbox (badness 10000) in paragraph at lines 1601--1602
+ [27] [28 <./figures/energy_balance_equivalent_stress_scheme.png (PNG copy)>] [
+29]
+Underfull \hbox (badness 10000) in paragraph at lines 1610--1611
 
  []
 
-[29] [30]
-Underfull \hbox (badness 10000) in paragraph at lines 1914--1915
+[30] [31]
+Underfull \hbox (badness 10000) in paragraph at lines 1923--1924
 
  []
 
-<figures/AppendixC.png, id=551, 754.31813pt x 410.2828pt>
+<figures/AppendixC.png, id=558, 754.31813pt x 410.2828pt>
 File: figures/AppendixC.png Graphic file (type png)
 <use figures/AppendixC.png>
-Package pdftex.def Info: figures/AppendixC.png  used on input line 1920.
+Package pdftex.def Info: figures/AppendixC.png  used on input line 1931.
 (pdftex.def)             Requested size: 266.03474pt x 144.6967pt.
-[31
+[32
 
- <./figures/AppendixC.png (PNG copy)>]
-Underfull \hbox (badness 10000) in paragraph at lines 1987--1988
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1997--1998
-
- []
-
-[32]
-Underfull \hbox (badness 10000) in paragraph at lines 2038--2039
+ <./figures/AppendixC.png (PNG copy)>] [33]
+Underfull \hbox (badness 10000) in paragraph at lines 1998--1999
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2048--2049
+Underfull \hbox (badness 10000) in paragraph at lines 2008--2009
 
  []
 
-[33]
-<figures/rm_graphical_definition_slide.png, id=566, 474.77374pt x 278.03876pt>
+[34]
+Underfull \hbox (badness 10000) in paragraph at lines 2049--2050
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2059--2060
+
+ []
+
+[35]
+<figures/rm_graphical_definition_slide.png, id=576, 474.77374pt x 278.03876pt>
 File: figures/rm_graphical_definition_slide.png Graphic file (type png)
 <use figures/rm_graphical_definition_slide.png>
 Package pdftex.def Info: figures/rm_graphical_definition_slide.png  used on inp
-ut line 2096.
+ut line 2107.
 (pdftex.def)             Requested size: 266.03474pt x 155.80246pt.
-<figures/roche_spring_stiffness_parametric_sweep.png, id=567, 1284.8pt x 722.7p
+<figures/roche_spring_stiffness_parametric_sweep.png, id=577, 1284.8pt x 722.7p
 t>
 File: figures/roche_spring_stiffness_parametric_sweep.png Graphic file (type pn
 g)
 <use figures/roche_spring_stiffness_parametric_sweep.png>
 Package pdftex.def Info: figures/roche_spring_stiffness_parametric_sweep.png  u
-sed on input line 2108.
+sed on input line 2119.
 (pdftex.def)             Requested size: 241.84843pt x 136.03523pt.
- [34 <./figures/rm_graphical_definition_slide.png (PNG copy)> <./figures/roche_
+ [36 <./figures/rm_graphical_definition_slide.png (PNG copy)> <./figures/roche_
 spring_stiffness_parametric_sweep.png (PNG copy)>]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [35
+ [37
 
 ]
 (./Octave_PlasticityDisplacementControlledLoads_paper.aux)
  ***********
-LaTeX2e <2025-11-01>
-L3 programming layer <2026-03-20>
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-05-26>
  ***********
 
 
@@ -1322,11 +1322,11 @@ _paper.out' has not changed.
 (rerunfilecheck)             Checksum: 19BD626248DC361EA332C031E362965F;5444.
  ) 
 Here is how much of TeX's memory you used:
- 40313 strings out of 467349
- 952180 string characters out of 5419862
- 3005865 words of memory out of 5000000
- 68419 multiletter control sequences out of 15000+600000
- 656974 words of font info for 224 fonts, out of 8000000 for 9000
+ 40323 strings out of 467167
+ 952431 string characters out of 5413691
+ 3010088 words of memory out of 5000000
+ 68603 multiletter control sequences out of 15000+600000
+ 657034 words of font info for 225 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,19n,118p,1365b,2241s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/tex
@@ -1354,11 +1354,11 @@ c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb><c:/texlive
 /2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb><c:/texlive/2026/texm
 f-dist/fonts/type1/public/cm-super/sfti1000.pfb><c:/texlive/2026/texmf-dist/fon
 ts/type1/public/cm-super/sftt1000.pfb>
-Output written on Octave_PlasticityDisplacementControlledLoads_paper.pdf (35 pa
-ges, 3039380 bytes).
+Output written on Octave_PlasticityDisplacementControlledLoads_paper.pdf (37 pa
+ges, 3043047 bytes).
 PDF statistics:
- 740 PDF objects out of 1000 (max. 8388607)
- 563 compressed objects within 6 object streams
- 157 named destinations out of 1000 (max. 500000)
+ 753 PDF objects out of 1000 (max. 8388607)
+ 574 compressed objects within 6 object streams
+ 160 named destinations out of 1000 (max. 500000)
  49952 words of extra memory for PDF output out of 51595 (max. 10000000)
 

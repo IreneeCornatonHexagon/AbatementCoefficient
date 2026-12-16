@@ -67,7 +67,7 @@
 \begin{abstract}
 Piping is commonly assessed using linear-elastic calculations. Because these calculations do not directly describe the local redistribution of stress and strain after yielding, their results require a posteriori interpretation, including stress classification and consideration of elastic follow-up. This effect can be important at elevated temperature: when inelastic deformation is concentrated in a limited region while most of the structure remains elastic, the surrounding structure acts as a spring and can drive substantial local deformation, even when the applied loading would otherwise be considered self-limiting. This paper examines the physical meaning of elastic follow-up and its treatment in the RCC-MRx rules, focusing on the monotonic elastic follow-up factor $r_M$ and the abatement coefficient $g$ applied to displacement-controlled moments in type-P assessment against immediate excessive deformation and plastic instability.
 
-The code methodology is compared with elastic and elasto-plastic analyses of a stainless-steel piping configuration with an elbow subjected to restrained thermal expansion. A beam-based piping model, using a bend flexibility factor, is first compared with a shell finite-element model; the elastic anchor moments agree closely when the flexibility factor is included. For the investigated case, the RCC-MRx coefficient is approximately $0.324$, while the ratio of elasto-plastic to elastic anchor reaction moments is approximately $0.442$ at the benchmark loading. The latter is a preliminary result obtained with different geometric options in the elastic and elasto-plastic analyses. These values are obtained by different procedures and their comparison alone does not establish whether the code rule is conservative. The study is limited to monotonic loading without pressure or creep.
+The code methodology is compared with elastic and elasto-plastic analyses of a stainless-steel piping configuration with an elbow subjected to restrained thermal expansion. A beam-based piping model, using a bend flexibility factor, is first compared with a shell finite-element model; the elastic anchor moments agree closely when the flexibility factor is included. For the investigated case, the RCC-MRx coefficient is approximately $0.324$, while the ratio of elasto-plastic to elastic anchor reaction moments is approximately $0.442$ at the benchmark loading. The latter is a preliminary result obtained with different geometric options in the elastic and elasto-plastic analyses. The study is limited to monotonic loading without pressure or creep.
 \end{abstract}
 
 \vspace{2\baselineskip}
@@ -161,7 +161,7 @@ Piping systems may extend over kilometres, making a detailed three-dimensional f
 
 In the Timoshenko beam formulation used in this work, a two-node spatial element has six degrees of freedom at each node: three translations and three rotations, for a total of twelve. In addition to axial deformation, bending and torsion, Timoshenko beam theory accounts for transverse shear deformation. This model provides an efficient way to calculate displacements and sectional forces and moments throughout the piping system.
 
-A conventional beam element does not explicitly represent deformation of the pipe cross-section. This limitation is particularly important for bends: under bending, the initially circular section tends to ovalise, making the bend more flexible than a model that retains an undeformed cross-section. \textcolor{myGreen}{Figure~\ref{fig:vonmises} illustrates the effect in a shell model.} To account for this additional flexibility in beam-based piping analysis, design codes provide bend flexibility factors.
+A conventional beam element does not explicitly represent deformation of the pipe cross-section. This limitation is particularly important for bends: under bending, the initially circular section tends to ovalise, making the bend more flexible than a model that retains an undeformed cross-section. Figure~\ref{fig:vonmises} illustrates the effect in a shell model. To account for this additional flexibility in beam-based piping analysis, design codes provide bend flexibility factors.
 
 Early work by von K\'arm\'an and Hovgaard addressed bend flexibility, and simplified approximations were subsequently developed by Beskin. For the smooth, unpressurised elbow considered in the benchmark, the flexibility factor $k$ is expressed in terms of the non-dimensional flexibility characteristic $h$ as
 \begin{equation}
@@ -350,7 +350,9 @@ Figure~\ref{fig:RO-n0-parametric} compares the benchmark curve with lower values
 \subsection{Elastic follow-up: physical interpretation}
 \label{sec:EFF}
 
-In order to illustrate elastic follow-up, Roland L. Roche \cite{Roche1987} proposed a test involving three bars of identical geometry. Bar 1 is subjected to a primary load, while Bar 2 is subjected to a secondary load. Bar 3 is identical to the other two bars but is connected to an additional spring and is also subjected to a secondary load. In his conclusions, Roland L. Roche showed that Bar 3, although subjected only to a secondary load, exhibits an intermediate behavior between those associated with purely primary and purely secondary loading. With our own selected beam geometry and material, the test is reproduced and shown in figure \ref{fig:3beams}.
+\subsubsection{Three beams illustration}
+
+In order to illustrate elastic follow-up, Roland L. Roche \cite{Roche1987} proposed a test involving three bars of identical geometry. Bar 1 is subjected to a primary load, while Bar 2 is subjected to a secondary load. Bar 3 is identical to the other two bars but is connected to an additional spring and is also subjected to a secondary load. In his conclusions, Roland L. Roche showed that Bar 3, although subjected only to a secondary load, exhibits an intermediate behavior between those associated with purely primary and purely secondary loading. With our own selected beam geometry and material, the test is reproduced and shown in figure \ref{fig:3beams}; detailed calculations are given in Appendix~\ref{application_roche}.
 
  \begin{figure}[htbp] 
 \centering 
@@ -453,10 +455,16 @@ When the Ramberg--Osgood plasticity law described in Section~\ref{sec:RO} is int
 
 Beam 3 in the above example might be understood as a symbolic representation of a piping structure. The common section acts as the source of plasticity due to stress concentrations occurring at specific weak points within the structure. In reality, these vulnerable locations are not only subjected to direct local loading, but are also influenced by loads transfer through the surrounding parts of the piping system. These less vulnerable regions experience lower stress levels and therefore remain entirely within the elastic regime. In this context, the behavior of the weak links responding to the imposed-secondary loads might be deviated compared to the case when no intermediate structure is present, based on how the intermediate structure (spring) elastically responds to the secondary loads. \\
 
-In the example shown in figure \ref{fig:deviation}, the spring section has a relatively small stiffness compared with the one of the common section, i.e., $k_{spring}=\frac{1}{4}k_{section}$. This stiffness $k_{spring}$ might be viewed as representing a long adjacent piping segment containing several loops, which significantly reduces its overall stiffness. It is also worth noting that the spring section imposes a boundary condition for the common section. Thanks to the surrounding pipings' flexibility, plastic deformation is more likely to develop in the weak zone (the common section). As a result, the position of point \textbf{SP} deviates from its initially predicted location (point \textbf{S}) under the applied secondary load. The displacement remains imposed at the boundary, but the deformation of the weak section is not fixed independently of the surrounding spring. \\
+In the example shown in figure \ref{fig:deviation}, the spring section has a relatively small stiffness compared with the one of the common section, i.e., $k_{spring}=\frac{1}{4}k_{section}$ (see Appendix~\ref{application_roche}). This stiffness $k_{spring}$ might be viewed as representing a long adjacent piping segment containing several loops, which significantly reduces its overall stiffness. It is also worth noting that the spring section imposes a boundary condition for the common section. Thanks to the surrounding pipings' flexibility, plastic deformation is more likely to develop in the weak zone (the common section). As a result, the position of point \textbf{SP} deviates from its initially predicted location (point \textbf{S}) under the applied secondary load. The displacement remains imposed at the boundary, but the deformation of the weak section is not fixed independently of the surrounding spring. \\
 Moreover, if the spring stiffness is almost zero, plastic deformation can develop almost freely in the weak zone. As a result, point \textbf{SP} converges toward the position of point \textbf{P} (the purely primary-load case), and Beam~3 exhibits essentially the same response as Beam~1. Conversely, if the surrounding structure is very stiff (with an almost infinite stiffness), the weak zone is strongly constrained and plasticity develops in a more controlled manner. In this case, point \textbf{SP} approaches the position of point \textbf{S} (the purely secondary-load case) on the elastoplastic curve, and Beam~3 exhibits essentially the same response as Beam~2. \\
 
-The above remarks are illustrated by points B and D in Figure~\ref{fig:parametric-EFU}. For point B, the spring stiffness is increased to \(k/2\), where \(k\) is the stiffness of the common section. The imposed displacement is decreased to 4.869\,mm to achieve the same elastic solution as that predicted for point E. As expected, compared with point SP, the higher spring stiffness causes point B to move closer to the secondary-behavior limit (point S), yielding \(\sigma_B = 90.3\,\text{MPa}\) and \(\varepsilon_B = 0.13\%\). Similarly, for point D, the initial spring stiffness is reduced to \(k/16\), and the imposed displacement is adjusted to 27.591\,mm. As expected, point D moves closer to the primary-behavior limit (point P), yielding \(\sigma_D = 106.7\,\text{MPa}\) and \(\varepsilon_D = 0.283\%\). This parametric study also shows that purely primary behavior is approached as the spring stiffness tends to zero, whereas purely secondary behavior is approached in the limit of infinitely stiff springs.
+\subsubsection{Additional parametric investigations}
+
+The above remarks are illustrated by points B and D in Figure~\ref{fig:parametric-EFU}; the corresponding calculations are given in Appendix~\ref{application_roche}.
+
+For point B, the spring stiffness is increased to \(k/2\), where \(k\) is the stiffness of the common section. The imposed displacement is decreased to 4.869\,mm to achieve the same elastic solution as that predicted for point E. As expected, compared with point SP, the higher spring stiffness causes point B to move closer to the secondary-behavior limit (point S), yielding \(\sigma_B = 90.3\,\text{MPa}\) and \(\varepsilon_B = 0.13\%\).
+
+Similarly, for point D, the initial spring stiffness is reduced to \(k/16\), and the imposed displacement is adjusted to 27.591\,mm. As expected, point D moves closer to the primary-behavior limit (point P), yielding \(\sigma_D = 106.7\,\text{MPa}\) and \(\varepsilon_D = 0.283\%\). This parametric study also shows that purely primary behavior is approached as the spring stiffness tends to zero, whereas purely secondary behavior is approached in the limit of infinitely stiff springs.
 
 \begin{figure}[htbp]
 \centering
@@ -509,10 +517,10 @@ The above remarks are illustrated by points B and D in Figure~\ref{fig:parametri
 				\node at (axis cs:0.21,130) {$ ( \varepsilon_E,\sigma_E)$};
 
 				\node at (axis cs:0.083,77) {\textbf{S}};
-				\node[fill=white, inner sep=1pt] at (axis cs:0.13,25) {\textcolor{red}{$k_{\mathrm{spring}}\to\infty$}};
+				\node[fill=white, inner sep=1pt] at (axis cs:0.13,25) {\textcolor{red}{$k_{\mathrm{spring}}=\infty$}};
 
 				\node at (axis cs:1,118) {\textbf{P}};
-				\node[fill=white, inner sep=1pt] at (axis cs:0.7,126){\textcolor{red}{$k_{\mathrm{spring}}\to0$}};
+				\node[fill=white, inner sep=1pt] at (axis cs:0.7,126){\textcolor{red}{$k_{\mathrm{spring}}=0$}};
 
 				\node at (axis cs:0.12,83) {\textbf{B}};
 				\node at (axis cs:0.16,40) {\textcolor{red}{$k/2$}};
@@ -542,7 +550,9 @@ The above remarks are illustrated by points B and D in Figure~\ref{fig:parametri
 \label{fig:parametric-EFU}
 \end{figure}
 
-The three-beam example (Figures~\ref{fig:deviation} and \ref{fig:parametric-EFU}) illustrates the limitations of the conventional secondary-stress concept in the presence of elastic follow-up effects. The spring stiffness, represented in Figure~\ref{fig:parametric-EFU}, significantly influences the elastoplastic response of the weak links. However, spring stiffness itself is not a general parameter for quantifying elastic follow-up in complex piping systems. A more fundamental measure is required to characterize the phenomenon independently of a particular mechanical idealization. In the next section, the concept of elastic follow-up is revisited from a more general perspective, and a suitable quantification method is introduced.
+\subsubsection{How to quantify the primary and secondary parts?}
+
+The three-beam example and additional parametric investigations (Figures~\ref{fig:deviation} and \ref{fig:parametric-EFU}) illustrates the limitations of the conventional secondary-stress concept in the presence of elastic follow-up effects. The spring stiffness, represented in Figure~\ref{fig:parametric-EFU}, significantly influences the elastoplastic response of the weak links. However, spring stiffness itself is not a general parameter for quantifying elastic follow-up in complex piping systems. A more fundamental measure is required to characterize the phenomenon independently of a particular mechanical idealization. In the next section, the concept of elastic follow-up is revisited from a more general perspective, and a suitable quantification method is introduced.
 
 \FloatBarrier
 
@@ -560,7 +570,7 @@ The three-beam example (Figures~\ref{fig:deviation} and \ref{fig:parametric-EFU}
 \label{sec:rccmrx}
 % =============================================================================
 
-The RCC-MRx monotonic elastic follow-up factor relates the local response to the behaviour of the whole piping system. The simplified derivations and their assumptions are retained for review in Appendix~\ref{app:derivation-overview}.
+The RCC-MRx monotonic elastic follow-up factor relates the local response to the behaviour of the whole piping system. The simplified derivations and their assumptions are retained for review in Appendix~\ref{ApdxA}.
 
 RB~3643.31 characterises the monotonic elastic follow-up factor at a section using the elastic state $(\sigma_{\mathrm{el}},\varepsilon_{\mathrm{el}})$ and the corresponding monotonic stress and strain $(\sigma,\varepsilon)$:
 \begin{equation}
@@ -584,7 +594,25 @@ T = \frac{\int \sigma_{\mathrm{ref}}^2 A\, ds}{\displaystyle\int \frac{\sigma_{\
 \sigma_{\mathrm{ref}}^2 = \left[0.79\,B_2\,\frac{(m)'_R}{Z}\right]^2 + \left[0.87\,\frac{m_1}{Z}\right]^2,
 \label{eq:Tglobal}
 \end{equation}
-Here $\varepsilon_{M,p}$ is the plastic part of the monotonic tensile curve, $A$ is the cross-sectional area, $s$ the curvilinear abscissa along the system, and $Z$ the section modulus. Both moments arise from imposed displacements: $(m)'_R$ is the resultant bending moment and $m_1$ the torsional moment. The stress factor $B_2$ is given by RB~3680; for tees and branch connections the code specifies $B_2=1$ in this calculation.
+Here $\varepsilon_{M,p}$ is the plastic part of the monotonic tensile curve, $A$ is the cross-sectional area, $s$ the curvilinear abscissa along the system, and $Z$ the section modulus.
+
+Both moments arise from imposed displacements: $(m)'_R$ is the resultant bending moment and $m_1$ the torsional moment.
+
+The stress factor $B_2$ is given by RB~3680; for tees and branch connections the code specifies $B_2=1$ in this calculation.
+
+The reference stress is a scalar used with the uniaxial material curve, not necessarily a local peak von Mises stress. The coefficients 0.79 and 0.87 can be interpreted as follows.
+
+In the thin-wall limit, Roark's \emph{Formulas for Stress and Strain} \cite[Table~A.1, case~17, p.~807]{YoungBudynas2002} gives the bending shape factor $Z_{\mathrm{pl}}/Z_{\mathrm{el}}=4/\pi$, where $Z_{\mathrm{pl}}$ and $Z_{\mathrm{el}}$ are the plastic and elastic section moduli. Its reciprocal therefore gives the coefficient in the limit-load reference stress:
+\begin{equation*}
+\sigma_{\mathrm{ref}}
+=\frac{M_b}{Z_{\mathrm{pl}}}
+=\frac{Z_{\mathrm{el}}}{Z_{\mathrm{pl}}}\frac{M_b}{Z_{\mathrm{el}}}
+=\frac{\pi}{4}\frac{M_b}{Z_{\mathrm{el}}}
+\simeq 0.79\,\frac{M_b}{Z_{\mathrm{el}}}.
+\end{equation*}
+For a circular tube, $0.87\approx\sqrt{3}/2$ is consistent with the von Mises conversion of the torsional shear stress.
+
+\vspace{0.5\baselineskip}
 
 Figure~\ref{fig:roche-graphical} illustrates this construction for a uniaxial reference stress $\sigma_0=\sigma_{\mathrm{ref}}$ and its elastic strain $\varepsilon_0=\sigma_0/E$. The horizontal segments give $t=OM/MN$, while the default value $r_M=T/t-1$ determines the slope of the elastic-follow-up line. Its intersection with the monotonic curve represents the corresponding elasto-plastic state. Writing $\varphi=\sigma/\sigma_0$, $\varepsilon_0^p=\varepsilon_{M,p}(\sigma_0)>0$ and $\Phi(\varphi)=\varepsilon_{M,p}(\varphi\sigma_0)/\varepsilon_0^p$, the strain at that point is $\varepsilon=\varphi\varepsilon_0+\Phi(\varphi)\varepsilon_0^p$. This schematic interpretation is not a general derivation of the default method.
 
@@ -629,19 +657,6 @@ Figure~\ref{fig:roche-graphical} illustrates this construction for a uniaxial re
 \label{fig:roche-graphical}
 \end{figure}
 
-The reference stress is a scalar used with the uniaxial material curve, not necessarily a local peak von Mises stress. Roche connects $\pi B_2/4$ to reference-stress and limit-moment considerations and discusses the combination of bending and torsion \cite{Roche1985}.
-
-For a very thin annulus, Roark's \emph{Formulas for Stress and Strain} \cite[Table~A.1, case~17, p.~807]{YoungBudynas2002} gives the bending shape factor $Z_{\mathrm{pl}}/Z_{\mathrm{el}}=4/\pi$. Its reciprocal therefore gives the coefficient in the limit-load reference stress:
-\begin{equation*}
-\sigma_{\mathrm{ref}}
-=\frac{M_b}{Z_{\mathrm{pl}}}
-=\frac{Z_{\mathrm{el}}}{Z_{\mathrm{pl}}}\frac{M_b}{Z_{\mathrm{el}}}
-\simeq\frac{\pi}{4}\frac{M_b}{Z_{\mathrm{el}}}.
-\end{equation*}
-Thus $\pi/4\simeq0.785$ explains the coefficient $0.79$ in Eq.~\eqref{eq:Tglobal} for thin-tube bending. Here $Z_{\mathrm{el}}$ is the elastic section modulus denoted by $Z$ in that equation; Roark's table instead uses $Z$ for the plastic section modulus. This section-property argument does not by itself establish the component factor $B_2$ or the full rule for elbows.
-
-For a circular tube, $0.87\approx\sqrt{3}/2$ is consistent with the von Mises conversion of the torsional shear stress. These observations illuminate the code coefficients; they do not establish the full historical derivation of the current rule. The separate factor $2(1+\nu)/3$, which appears in some equivalent-strain definitions, has a different origin (Section~\ref{sec:equivalent_sigma_epsilon_eq}).
-
 \FloatBarrier
 
 \newpage
@@ -661,12 +676,21 @@ Up to this point, we have reviewed how standard piping codes address complex str
 This observation raises an important question, particularly in light of the results presented in Figure \ref{fig:deviation}. Due to the presence of elastic follow-up, loads traditionally classified as secondary exhibit a deviation from the expected secondary-stress behavior and partially resemble the behavior of primary loads. This observation highlights the need to account for the contribution of secondary loads when assessing the acceptability of primary stresses.
 
 
-The RCC-MRx RB~3651.1131 type-P \(s_m+s_b\) assessment is intended to prevent excessive deformation and plastic instability. It checks the combined stress against the relatively low allowable \(S^*\), rather than using a shakedown limit that may permit stresses approaching twice the yield strength. The Code nevertheless credits the reduction in displacement-controlled moment that plasticity can produce: the elastic-analysis moment \(m\) is multiplied by \(g\), which accounts for plasticity and elastic follow-up, while the load-controlled moment \(M\) remains unattenuated. Thus, the bending term is \(M+g\,m\) before the combined stress is checked against \(S^*\). The graphical interpretation of \(g\) is shown in Figure~\ref{fig:rccmrx-official}. RB~3651.1132 defines the coefficient as
+\subsubsection{Stress evaluation}
+
+The RCC-MRx RB~3651.1131 type-P \(s_m+s_b\) assessment is intended to prevent excessive deformation and plastic instability:
+\begin{equation}
+s_m+s_b= \left(\left[ D_1 \left[ \frac{P D_i}{2 h_c} \right]\right)^2 + \left\langle \frac{D_2}{Z},M + g \cdot m \right\rangle^2 \right]^{0.5} \leq S^{*}
+\label{eq:sm+sb}
+\end{equation}
+It checks the combined stress against the relatively low allowable \(S^*\), rather than using a shakedown limit that may permit stresses approaching twice the yield strength. The Code nevertheless credits the reduction in displacement-controlled moment that plasticity can produce: the elastic-analysis moment \(m\) is multiplied by \(g\), which accounts for plasticity and elastic follow-up, while the load-controlled moment \(M\) remains unattenuated. Thus, the bending term is \(M+g\,m\) before the combined stress is checked against \(S^*\). The graphical interpretation of \(g\) is shown in Figure~\ref{fig:rccmrx-official}. RB~3651.1132 defines the coefficient as
 \begin{equation} 
 g \;=\; \frac{(\sigma-\sigma_P)(1+r_M)} {E\left[\varepsilon_{M,p}(\sigma)-\varepsilon_{M,p}(\sigma_P)\right] + (\sigma-\sigma_P)(1+r_M)} . 
 \label{eq:gfull}
 \end{equation} 
-Here, \(\varepsilon_{M,p}\) denotes the plastic strain on the mean monotonic tensile curve, represented here by the Ramberg--Osgood relation. The code defines the primary pressure stress as \(\sigma_P = 0.87\,\dfrac{P D_i}{2h_c}\), which must be lower than \(\sigma\). Equation~\eqref{eq:gfull} uses both the stress difference \(\sigma-\sigma_P\) and the corresponding difference in plastic strain.
+Here, \(\varepsilon_{M,p}\) denotes the plastic strain on the mean monotonic tensile curve, represented here by the Ramberg--Osgood relation.
+
+The code defines the primary pressure stress as \(\sigma_P = 0.87\,\dfrac{P D_i}{2h_c}\), which must be lower than \(\sigma\). Equation~\eqref{eq:gfull} uses both the stress difference \(\sigma-\sigma_P\) and the corresponding difference in plastic strain.
 
 The coefficient \(0.87\) is consistent with the von Mises equivalent stress for a thin-walled, closed-end pipe under internal pressure. Neglecting radial stress, the hoop and axial membrane stresses are approximately \(\sigma_\theta=PD_i/(2h_c)\) and \(\sigma_z=\sigma_\theta/2\), respectively. Thus,
 \begin{equation}
@@ -674,66 +698,9 @@ The coefficient \(0.87\) is consistent with the von Mises equivalent stress for 
 =\frac{\sqrt{3}}{2}\,\sigma_\theta
 \simeq 0.87\,\frac{P D_i}{2h_c}.
 \end{equation}
-This idealised stress state explains the numerical factor but does not establish its historical derivation in the code; other boundary conditions or significant radial stresses can alter the equivalent stress.
+\subsubsection{Derivation from the graphical construction}
 
-For this calculation, RB~3651.1132 specifies the maximum monotonic elastic follow-up factor of the piping line.
-
-\paragraph{Derivation from the graphical construction.}
-Equation~\eqref{eq:gfull} follows directly from the two prescribed slopes in Figure~\ref{fig:rccmrx-official}. Let $A=(\varepsilon_A,\sigma_P)$ and $B=(\varepsilon_B,\sigma)$ be the two points on the mean monotonic tensile curve. Let $C=(\varepsilon_C,\sigma_C)$ be the intersection of the line through $A$ of slope $E$ with the line through $B$ of slope $-E/r_M$. The upper stress level shown in the figure is
-\begin{equation*}
-\sigma_C=\sigma_P+\frac{\sigma-\sigma_P}{g},
-\qquad\text{hence}\qquad
-g=\frac{\sigma-\sigma_P}{\sigma_C-\sigma_P}.
-\end{equation*}
-The line $AC$ has slope $E$, while the slope of $CB$ gives, for distinct points $B$ and $C$,
-\begin{equation*}
-r_M=-\frac{E(\varepsilon_B-\varepsilon_C)}{\sigma-\sigma_C},
-\qquad
-1+r_M=
-\frac{-E(\varepsilon_B-\varepsilon_C)+\sigma-\sigma_C}
-{\sigma-\sigma_C}.
-\end{equation*}
-The strain at $B$ follows the mean tensile curve. Because $AC$ starts at $A$, the strain at $C$ includes the plastic strain already present at $\sigma_P$:
-\begin{equation*}
-\varepsilon_B=\frac{\sigma}{E}+\varepsilon_{M,p}(\sigma),
-\qquad
-\varepsilon_C=\frac{\sigma_C}{E}+\varepsilon_{M,p}(\sigma_P).
-\end{equation*}
-Substituting these strains and cancelling the elastic terms yields
-\begin{align*}
-1+r_M
-&=\frac{-\sigma-E\varepsilon_{M,p}(\sigma)+\sigma_C
-+E\varepsilon_{M,p}(\sigma_P)+\sigma-\sigma_C}{\sigma-\sigma_C}\\
-&=\frac{E[\varepsilon_{M,p}(\sigma)-\varepsilon_{M,p}(\sigma_P)]}
-{\sigma_C-\sigma}.
-\end{align*}
-Multiplying the numerator and denominator of the stress-increment ratio by $1+r_M$, and separating $\sigma_C-\sigma_P$ into $(\sigma_C-\sigma)+(\sigma-\sigma_P)$, gives
-\begin{align*}
-g
-&=\frac{\sigma-\sigma_P}{\sigma_C-\sigma_P}
-=\frac{(\sigma-\sigma_P)(1+r_M)}
-{(\sigma_C-\sigma)(1+r_M)+(\sigma-\sigma_P)(1+r_M)}\\
-&=\frac{(\sigma-\sigma_P)(1+r_M)}
-{E[\varepsilon_{M,p}(\sigma)-\varepsilon_{M,p}(\sigma_P)]
-+(\sigma-\sigma_P)(1+r_M)},
-\end{align*}
-which is Eq.~\eqref{eq:gfull}. The limiting cases where $B$ and $C$ coincide, including the $r_M=0$ case with $CB$ vertical, are recovered by continuity. The term $\varepsilon_{M,p}(\sigma_P)$ appears because $AC$ starts at $A$ on the material curve, not at the undeformed origin. Thus $\sigma_C$ is an auxiliary stress of the graphical construction, not automatically the original elastic-analysis stress. This derivation establishes the equivalence of the Code's scalar graphical and algebraic constructions; it does not independently derive the prescribed maximum line factor or the multiaxial piping assessment. Without pressure, $\sigma_P=0$ and $\varepsilon_{M,p}(0)=0$, point $A$ is the origin and $g=\sigma/\sigma_C$.
-
-The code evaluates \(g\) at a prescribed stress level rather than requiring an elastoplastic analysis. RB~3651.1132 specifies:
-\begin{equation} 
-\sigma = \min\left(2\,S^{*}\,\frac{(R_{p0.2})_{moy}}{(R_{p0.2})_{\min}},\, (R_m)_{\min}\right)
-\label{eq:sigma_target}
-\end{equation}
-with
-\begin{equation} 
-S^{*} = \alpha \left[ 0.426\,(R_{p0.2})_{\min}(\theta_m) + 0.032\,(R_m)_{\min}(\theta_m) \right]
-\label{eq:S_star}
-\end{equation}
-The ratio of mean to minimum proof stress is taken as 1.25 unless another value is justified by the designer. The code also requires $\sigma_P<\sigma$ and specifies the applicable temperature and material-curve conditions.
-
-
-The complete abatement procedure defined in RCC-MRx, for monotonic loads, is summarized in Figure~RB~3651.1132.
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \resizebox{0.8\textwidth}{!}{%
 \begin{tikzpicture}[x=1cm,y=1cm]
@@ -785,22 +752,66 @@ The complete abatement procedure defined in RCC-MRx, for monotonic loads, is sum
 \label{fig:rccmrx-official}
 \end{figure}
 
+Equation~\eqref{eq:gfull} follows directly from the two prescribed slopes in Figure~\ref{fig:rccmrx-official}. Let $A=(\varepsilon_A,\sigma_P)$ and $B=(\varepsilon_B,\sigma)$ be the two points on the mean monotonic tensile curve. Let $C=(\varepsilon_C,\sigma_C)$ be the intersection of the line through $A$ of slope $E$ with the line through $B$ of slope $-E/r_M$. The upper stress level shown in the figure is
+\begin{equation*}
+\sigma_C=\sigma_P+\frac{\sigma-\sigma_P}{g},
+\qquad\text{hence}\qquad
+g=\frac{\sigma-\sigma_P}{\sigma_C-\sigma_P}.
+\end{equation*}
+The line $AC$ has slope $E$, while the slope of $CB$ gives, for distinct points $B$ and $C$,
+\begin{equation*}
+r_M=-\frac{E(\varepsilon_B-\varepsilon_C)}{\sigma-\sigma_C},
+\qquad
+1+r_M=
+\frac{-E(\varepsilon_B-\varepsilon_C)+\sigma-\sigma_C}
+{\sigma-\sigma_C}.
+\end{equation*}
+The strain at $B$ follows the mean tensile curve. Because $AC$ starts at $A$, the strain at $C$ includes the plastic strain already present at $\sigma_P$:
+\begin{equation*}
+\varepsilon_B=\frac{\sigma}{E}+\varepsilon_{M,p}(\sigma),
+\qquad
+\varepsilon_C=\frac{\sigma_C}{E}+\varepsilon_{M,p}(\sigma_P).
+\end{equation*}
+Substituting these strains and cancelling the elastic terms yields
+\begin{align*}
+1+r_M
+&=\frac{-\sigma-E\varepsilon_{M,p}(\sigma)+\sigma_C
++E\varepsilon_{M,p}(\sigma_P)+\sigma-\sigma_C}{\sigma-\sigma_C}\\
+&=\frac{E[\varepsilon_{M,p}(\sigma)-\varepsilon_{M,p}(\sigma_P)]}
+{\sigma_C-\sigma}.
+\end{align*}
+Multiplying the numerator and denominator of the stress-increment ratio by $1+r_M$, and separating $\sigma_C-\sigma_P$ into $(\sigma_C-\sigma)+(\sigma-\sigma_P)$, gives
+\begin{align*}
+g
+&=\frac{\sigma-\sigma_P}{\sigma_C-\sigma_P}
+=\frac{(\sigma-\sigma_P)(1+r_M)}
+{(\sigma_C-\sigma)(1+r_M)+(\sigma-\sigma_P)(1+r_M)}\\
+&=\frac{(\sigma-\sigma_P)(1+r_M)}
+{E[\varepsilon_{M,p}(\sigma)-\varepsilon_{M,p}(\sigma_P)]
++(\sigma-\sigma_P)(1+r_M)},
+\end{align*}
+which is Eq.~\eqref{eq:gfull}. The limiting cases where $B$ and $C$ coincide, including the $r_M=0$ case with $CB$ vertical, are recovered by continuity. The term $\varepsilon_{M,p}(\sigma_P)$ appears because $AC$ starts at $A$ on the material curve, not at the undeformed origin. Thus $\sigma_C$ is an auxiliary stress of the graphical construction, not automatically the original elastic-analysis stress. This derivation establishes the equivalence of the Code's scalar graphical and algebraic constructions; it does not independently derive the prescribed maximum line factor or the multiaxial piping assessment. Without pressure, $\sigma_P=0$ and $\varepsilon_{M,p}(0)=0$, point $A$ is the origin and $g=\sigma/\sigma_C$.
+
+\subsubsection{Final evaluation of \texorpdfstring{$g$}{g}}
+
+The code evaluates \(g\) at a prescribed stress level rather than requiring an elastoplastic analysis. RB~3651.1132 specifies:
+\begin{equation} 
+\sigma = \min\left(2\,S^{*}\,\frac{(R_{p0.2})_{moy}}{(R_{p0.2})_{\min}},\, (R_m)_{\min}\right)
+\label{eq:sigma_target}
+\end{equation}
+with
+\begin{equation} 
+S^{*} = \alpha \left[ 0.426\,(R_{p0.2})_{\min}(\theta_m) + 0.032\,(R_m)_{\min}(\theta_m) \right]
+\label{eq:S_star}
+\end{equation}
+The ratio of mean to minimum proof stress is taken as 1.25 unless another value is justified by the designer. The code also requires $\sigma_P<\sigma$ and specifies the applicable temperature and material-curve conditions.
+
+
 With this calculation procedure, only elastic analyses are required to evaluate both the elastic follow-up factor \(r_M\) and the abatement coefficient \(g\).
 
 In Figure \ref{fig:rccmrx-official}, for a given material at a given temperature, points A and B are fixed. The position of point C is a function of \(g\). RCC-MRx requires the use of the maximum elastic follow-up factor \(r_M\). Consequently, \(\sigma_C\) is minimized, leading to the maximum value of \[ g=\frac{\sigma-\sigma_P}{\sigma_C-\sigma_P}. \] The coefficient \(g\) is subsequently applied to the displacement-controlled moments when assessing the \(s_m+s_b\) stress limits.
 This procedure is consistent with the Kachanov hypothesis adopted by Roland L. Roche (see Appendix \ref{ApdxA}), which relates elastic stresses to elastoplastic stresses through a homogeneous coefficient assumed to be constant throughout the structure. The assessment of excessive deformation and plastic instability, which are global failure modes, is therefore consistent with this global stress assumption.
 
-
-
-The nomenclature provides a quick-reference summary of the notation used throughout the paper.
-
-
-\textcolor{red}{we need to add the formula of sm+sb here}
-
-\begin{equation} 
-\mathcolor{myGreen}{s_m+s_b= \left(\left[ D_1 \left[ \frac{P D_i}{2 h_c} \right]\right)^2 + \left\langle \frac{D_2}{Z},M + g \cdot m \right\rangle^2 \right]^{0.5} \leq S^{*}}
-\label{eq:sm+sb}
-\end{equation}
 
 
 \newpage
@@ -1274,6 +1285,177 @@ The authors thank Cadence for providing the MSC Marc software (\href{http://www.
 \newpage
 \appendix
 
+
+\section{\texorpdfstring{}{Appendix \thesection: }Applications of Roche's method}
+\label{application_roche}
+
+\textbf{Review required.} The numerical examples below are retained for traceability. Their tabulated inputs, resilience expressions and units require reconciliation before the results are used.
+
+In this section, the parametric analysis of spring stiffness (Figure~\ref{fig:parametric-EFU}) is revisited, but this time the elastic follow-up is quantified using the factor \(r_M\). Because Beam~3 behaves primarily in axial loading, the first approach proposed by Roland L. Roche, presented in §\ref{sec:firstApproach}, is used here. \\
+
+The spring has a different effective Young's modulus from the common section. The calculations therefore use the general energy-weighted definition \(T=\int \sigma_0\varepsilon_0 A\,ds/\int \sigma_0\varepsilon_0^p A\,ds\), with \(\varepsilon_0=\sigma_0/E_{\mathrm{local}}\), rather than the homogeneous-modulus form of Eq.~\eqref{eq:Tglobal}.
+
+\begin{figure}[htbp] 
+\centering
+\setlength{\fboxsep}{5pt} % spacing between image and frame 
+\setlength{\fboxrule}{0.8pt} % frame thickness 
+\fbox{\includegraphics[width=0.55\textwidth]{figures/AppendixC.png}} 
+\caption{Parametric analysis on beam 3}
+\label{fig:rm-graphical-overview}
+\end{figure}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\textbf{Point SP:} \\
+For point SP, we considered:
+\begin{equation*}
+u=8.115mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{16}=9.688 ~\mathrm{GPa}.
+\end{equation*}
+\begin{equation*}
+k_{spring}=\frac{E_{spring} \times S_{spring}}{L_{spring}}=49.277 \frac{kN}{mm} \ \ \ \ \ \ \text{;} \ \ \ \ k_{total}=\frac{1}{\frac{1}{k_{spring}}+\frac{1}{k_{section}}}=39.422 \frac{kN}{mm}.
+\end{equation*}
+
+\underline{Common section:}
+\begin{equation*}
+\sigma_{0,section} = \frac{k_{total} \times u}{S} = \frac{39.422 kN/mm  \times  8.115mm}{2543.3 mm^2}=126~\mathrm{MPa}
+\end{equation*}
+\begin{equation*}
+t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\varepsilon_0^p(\sigma_0)}=\frac{\frac{126\mathrm{MPa}}{155\mathrm{GPa}}}{0.01\left( \frac{126\mathrm{MPa}}{1.198 \times 106\mathrm{MPa}} \right)^{\frac{1}{0.1125}}}=0.087
+\end{equation*}
+
+
+
+\underline{Spring:} 
+\begin{equation*}
+\sigma_{0,spring} = \frac{k_{total} \times u}{S_{spring}} = \frac{39.422 kN/mm  \times  8.115mm}{5086.66 mm^2}=63~\mathrm{MPa}
+\end{equation*}
+\begin{equation*}
+1/t = 0
+\end{equation*}
+
+
+Global resilience and the elastic follow-up factor:
+\begin{equation*}
+T=\frac{\frac{\sigma_{0,section}^2}{E} \times S \times L+\frac{\sigma_{0,spring}^2}{E/16} \times S_{spring} \times L_{spring}}{\sigma_{0,section} \times \varepsilon_M^p(\sigma_{0,section}) \times L \times S}=0.436
+\end{equation*}
+\begin{equation*}
+r_M=\frac{T}{t}-1=4 
+\end{equation*}
+
+
+Now, to estimate the elastoplastic solution, we resolve a system of two equations:
+\begin{equation*} 
+\left\{ \begin{aligned} 
+\varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]
+\frac{\dfrac{\sigma_0}{E}-\varepsilon} {\sigma_0-\sigma} &= -\frac{r_M}{E} 
+\end{aligned} \right.
+\end{equation*}
+The elastoplastic solution found is :  $\sigma=97.2\mathrm{MPa}$ and $\varepsilon=0.156 \%$. \\
+The elastoplastic solution found by MSC Marc: $\sigma_{Marc}=95.85\mathrm{MPa}$ and $\varepsilon_{Marc}=0.16 \%$.
+
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\textbf{Point D:} \\
+For point D, we considered:
+\begin{equation*}
+u=27.591mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{64}=2.421875 ~\mathrm{GPa}.
+\end{equation*}
+\begin{equation*}
+k_{spring}=\frac{E_{spring} \times S_{spring}}{L_{spring}}=12.319 \frac{kN}{mm} \ \ \ \ \ \ \text{;} \ \ \ \ k_{total}=\frac{1}{\frac{1}{k_{spring}}+\frac{1}{k_{section}}}=11.595 \frac{kN}{mm}.
+\end{equation*}
+
+\underline{Common section:} \\
+\begin{equation*}
+\sigma_{0,section} = \frac{k_{total} \times u}{S} = \frac{11.595 kN/mm  \times  27.591mm}{2543.3 mm^2}=126~\mathrm{MPa}
+\end{equation*}
+\begin{equation*}
+t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\varepsilon_0^p(\sigma_0)}=\frac{\frac{126\mathrm{MPa}}{155\mathrm{GPa}}}{0.01\left( \frac{126\mathrm{MPa}}{1.198 \times 106\mathrm{MPa}} \right)^{\frac{1}{0.1125}}}=0.087
+\end{equation*}
+
+
+
+\underline{Spring:} \\
+\begin{equation*}
+\sigma_{0,spring} = \frac{k_{total} \times u}{S_{spring}} = \frac{11.595 kN/mm  \times  27.591mm}{5086.66 mm^2}=63~\mathrm{MPa}
+\end{equation*}
+\begin{equation*}
+1/t = 0
+\end{equation*}
+
+
+Global resilience and the elastic follow-up factor:
+\begin{equation*}
+T=\frac{\frac{\sigma_{0,section}^2}{E} \times S \times L+\frac{\sigma_{0,spring}^2}{E/64} \times S_{spring} \times L_{spring}}{\sigma_{0,section} \times \varepsilon_M^p(\sigma_{0,section}) \times L \times S}=1.481
+\end{equation*}
+\begin{equation*}
+r_M=\frac{T}{t}-1=16 
+\end{equation*}
+
+
+Now, to estimate the elastoplastic solution, we resolve a system of two equations:
+\begin{equation*} 
+\left\{ \begin{aligned} 
+\varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]
+\frac{\dfrac{\sigma_0}{E}-\varepsilon} {\sigma_0-\sigma} &= -\frac{r_M}{E} 
+\end{aligned} \right.
+\end{equation*}
+The elastoplastic solution found is :  $\sigma=106.66\mathrm{MPa}$ and $\varepsilon=0.281 \%$. \\
+The elastoplastic solution found by MSC Marc: $\sigma_{Marc}=106.7\mathrm{MPa}$ and $\varepsilon_{Marc}=0.283 \%$.
+
+
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\textbf{Point B:} \\
+For point B, we considered:
+\begin{equation*}
+u=4.869mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{8}=19.375 ~\mathrm{GPa}.
+\end{equation*}
+\begin{equation*}
+k_{spring}=\frac{E_{spring} \times S_{spring}}{L_{spring}}=98.554 \frac{kN}{mm} \ \ \ \ \ \ \text{;} \ \ \ \ k_{total}=\frac{1}{\frac{1}{k_{spring}}+\frac{1}{k_{section}}}=65.703 \frac{kN}{mm}.
+\end{equation*}
+
+\underline{Common section:} \\
+\begin{equation*}
+\sigma_{0,section} = \frac{k_{total} \times u}{S} = \frac{65.703 kN/mm  \times  4.869mm}{2543.3 mm^2}=126~\mathrm{MPa}
+\end{equation*}
+\begin{equation*}
+t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\varepsilon_0^p(\sigma_0)}=\frac{\frac{126\mathrm{MPa}}{155\mathrm{GPa}}}{0.01\left( \frac{126\mathrm{MPa}}{1.198 \times 106\mathrm{MPa}} \right)^{\frac{1}{0.1125}}}=0.087
+\end{equation*}
+
+
+
+\underline{Spring:} \\
+\begin{equation*}
+\sigma_{0,spring} = \frac{k_{total} \times u}{S_{spring}} = \frac{65.703 kN/mm  \times  4.869mm}{5086.66 mm^2}=63~\mathrm{MPa}
+\end{equation*}
+\begin{equation*}
+1/t = 0
+\end{equation*}
+
+
+Global resilience and the elastic follow-up factor:
+\begin{equation*}
+T=\frac{\frac{\sigma_{0,section}^2}{E} \times S \times L+\frac{\sigma_{0,spring}^2}{E/8} \times S_{spring} \times L_{spring}}{\sigma_{0,section} \times \varepsilon_M^p(\sigma_{0,section}) \times L \times S}=0.261
+\end{equation*}
+\begin{equation*}
+r_M=\frac{T}{t}-1=2
+\end{equation*}
+
+
+Now, to estimate the elastoplastic solution, we resolve a system of two equations:
+\begin{equation*} 
+\left\{ \begin{aligned} 
+\varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]
+\frac{\dfrac{\sigma_0}{E}-\varepsilon} {\sigma_0-\sigma} &= -\frac{r_M}{E} 
+\end{aligned} \right.
+\end{equation*}
+The elastoplastic solution found is :  $\sigma=93.143\mathrm{MPa}$ and $\varepsilon=0.124 \%$. \\
+The elastoplastic solution found by MSC Marc: $\sigma_{Marc}=90.3\mathrm{MPa}$ and $\varepsilon_{Marc}=0.13 \%$.
+
+\newpage
 
 \section{\texorpdfstring{}{Appendix \thesection: }Definition of elastic follow-up factor}
 \label{ApdxA}
@@ -1912,216 +2094,6 @@ or
 %
 %
 %\vspace{1cm}
-
-\newpage
-
-\section{\texorpdfstring{}{Appendix \thesection: }Applications of Roche's method}
-\label{application_roche}
-
-\textbf{Review required.} The numerical examples below are retained for traceability. Their tabulated inputs, resilience expressions and units require reconciliation before the results are used.
-
-In this section, the parametric analysis of spring stiffness (Figure~\ref{fig:parametric-EFU}) is revisited, but this time the elastic follow-up is quantified using the factor \(r_M\). Because Beam~3 behaves primarily in axial loading, the first approach proposed by Roland L. Roche, presented in §\ref{sec:firstApproach}, is used here. \\
-
-The spring has a different effective Young's modulus from the common section. The calculations therefore use the general energy-weighted definition \(T=\int \sigma_0\varepsilon_0 A\,ds/\int \sigma_0\varepsilon_0^p A\,ds\), with \(\varepsilon_0=\sigma_0/E_{\mathrm{local}}\), rather than the homogeneous-modulus form of Eq.~\eqref{eq:Tglobal}.
-
-\begin{figure}[htbp] 
-\centering
-\setlength{\fboxsep}{5pt} % spacing between image and frame 
-\setlength{\fboxrule}{0.8pt} % frame thickness 
-\fbox{\includegraphics[width=0.55\textwidth]{figures/AppendixC.png}} 
-\caption{Parametric analysis on beam 3}
-\label{fig:rm-graphical-overview}
-\end{figure}
-
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\textbf{Point SP:} \\
-For point SP, we considered:
-\begin{equation*}
-u=8.115mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{16}=9.688 ~\mathrm{GPa}.
-\end{equation*}
-\begin{equation*}
-k_{spring}=\frac{E_{spring}*S_{spring}}{L_{spring}}=49.277 \frac{kN}{mm} \ \ \ \ \ \ \text{;} \ \ \ \ k_{total}=\frac{1}{\frac{1}{k_{spring}}+\frac{1}{k_{section}}}=39.422 \frac{kN}{mm}.
-\end{equation*}
-
-\underline{Common section:}
-\begin{equation*}
-\sigma_{0,section} = \frac{k_{total}*u}{S} = \frac{39.422 kN/mm * 8.115mm}{2543.3 mm^2}=126~\mathrm{MPa}
-\end{equation*}
-\begin{equation*}
-t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\varepsilon_0^p(\sigma_0)}=\frac{\frac{126\mathrm{MPa}}{155\mathrm{GPa}}}{0.01\left( \frac{126\mathrm{MPa}}{1.198*106\mathrm{MPa}} \right)^{\frac{1}{0.1125}}}=0.087
-\end{equation*}
-
-
-
-\underline{Spring:} 
-\begin{equation*}
-\sigma_{0,spring} = \frac{k_{total}*u}{S_{spring}} = \frac{39.422 kN/mm * 8.115mm}{5086.66 mm^2}=63~\mathrm{MPa}
-\end{equation*}
-\begin{equation*}
-1/t = 0
-\end{equation*}
-
-
-Global resilience and the elastic follow-up factor:
-\begin{equation*}
-T=\frac{\frac{\sigma_{0,section}^2}{E}*S*L+\frac{\sigma_{0,spring}^2}{E/16}*S_{spring}*L_{spring}}{\sigma_{0,section}*\varepsilon_M^p(\sigma_{0,section})*L*S}=0.436
-\end{equation*}
-\begin{equation*}
-r_M=\frac{T}{t}-1=4 
-\end{equation*}
-
-
-Now, to estimate the elastoplastic solution, we resolve a system of two equations:
-\begin{equation*} 
-\left\{ \begin{aligned} 
-\varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]
-\frac{\dfrac{\sigma_0}{E}-\varepsilon} {\sigma_0-\sigma} &= -\frac{r_M}{E} 
-\end{aligned} \right.
-\end{equation*}
-The elastoplastic solution found is :  $\sigma=97.2\mathrm{MPa}$ and $\varepsilon=0.156 \%$. \\
-The elastoplastic solution found by MSC Marc: $\sigma_{Marc}=95.85\mathrm{MPa}$ and $\varepsilon_{Marc}=0.16 \%$.
-
-
-\newpage
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\textbf{Point D:} \\
-For point D, we considered:
-\begin{equation*}
-u=27.591mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{64}=2.421875 ~\mathrm{GPa}.
-\end{equation*}
-\begin{equation*}
-k_{spring}=\frac{E_{spring}*S_{spring}}{L_{spring}}=12.319 \frac{kN}{mm} \ \ \ \ \ \ \text{;} \ \ \ \ k_{total}=\frac{1}{\frac{1}{k_{spring}}+\frac{1}{k_{section}}}=11.595 \frac{kN}{mm}.
-\end{equation*}
-
-\underline{Common section:} \\
-\begin{equation*}
-\sigma_{0,section} = \frac{k_{total}*u}{S} = \frac{11.595 kN/mm * 27.591mm}{2543.3 mm^2}=126~\mathrm{MPa}
-\end{equation*}
-\begin{equation*}
-t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\varepsilon_0^p(\sigma_0)}=\frac{\frac{126\mathrm{MPa}}{155\mathrm{GPa}}}{0.01\left( \frac{126\mathrm{MPa}}{1.198*106\mathrm{MPa}} \right)^{\frac{1}{0.1125}}}=0.087
-\end{equation*}
-
-
-
-\underline{Spring:} \\
-\begin{equation*}
-\sigma_{0,spring} = \frac{k_{total}*u}{S_{spring}} = \frac{11.595 kN/mm * 27.591mm}{5086.66 mm^2}=63~\mathrm{MPa}
-\end{equation*}
-\begin{equation*}
-1/t = 0
-\end{equation*}
-
-
-Global resilience and the elastic follow-up factor:
-\begin{equation*}
-T=\frac{\frac{\sigma_{0,section}^2}{E}*S*L+\frac{\sigma_{0,spring}^2}{E/64}*S_{spring}*L_{spring}}{\sigma_{0,section}*\varepsilon_M^p(\sigma_{0,section})*L*S}=1.481
-\end{equation*}
-\begin{equation*}
-r_M=\frac{T}{t}-1=16 
-\end{equation*}
-
-
-Now, to estimate the elastoplastic solution, we resolve a system of two equations:
-\begin{equation*} 
-\left\{ \begin{aligned} 
-\varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]
-\frac{\dfrac{\sigma_0}{E}-\varepsilon} {\sigma_0-\sigma} &= -\frac{r_M}{E} 
-\end{aligned} \right.
-\end{equation*}
-The elastoplastic solution found is :  $\sigma=106.66\mathrm{MPa}$ and $\varepsilon=0.281 \%$. \\
-The elastoplastic solution found by MSC Marc: $\sigma_{Marc}=106.7\mathrm{MPa}$ and $\varepsilon_{Marc}=0.283 \%$.
-
-
-
-\newpage
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\textbf{Point B:} \\
-For point B, we considered:
-\begin{equation*}
-u=4.869mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{8}=19.375 ~\mathrm{GPa}.
-\end{equation*}
-\begin{equation*}
-k_{spring}=\frac{E_{spring}*S_{spring}}{L_{spring}}=98.554 \frac{kN}{mm} \ \ \ \ \ \ \text{;} \ \ \ \ k_{total}=\frac{1}{\frac{1}{k_{spring}}+\frac{1}{k_{section}}}=65.703 \frac{kN}{mm}.
-\end{equation*}
-
-\underline{Common section:} \\
-\begin{equation*}
-\sigma_{0,section} = \frac{k_{total}*u}{S} = \frac{65.703 kN/mm * 4.869mm}{2543.3 mm^2}=126~\mathrm{MPa}
-\end{equation*}
-\begin{equation*}
-t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\varepsilon_0^p(\sigma_0)}=\frac{\frac{126\mathrm{MPa}}{155\mathrm{GPa}}}{0.01\left( \frac{126\mathrm{MPa}}{1.198*106\mathrm{MPa}} \right)^{\frac{1}{0.1125}}}=0.087
-\end{equation*}
-
-
-
-\underline{Spring:} \\
-\begin{equation*}
-\sigma_{0,spring} = \frac{k_{total}*u}{S_{spring}} = \frac{65.703 kN/mm * 4.869mm}{5086.66 mm^2}=63~\mathrm{MPa}
-\end{equation*}
-\begin{equation*}
-1/t = 0
-\end{equation*}
-
-
-Global resilience and the elastic follow-up factor:
-\begin{equation*}
-T=\frac{\frac{\sigma_{0,section}^2}{E}*S*L+\frac{\sigma_{0,spring}^2}{E/8}*S_{spring}*L_{spring}}{\sigma_{0,section}*\varepsilon_M^p(\sigma_{0,section})*L*S}=0.261
-\end{equation*}
-\begin{equation*}
-r_M=\frac{T}{t}-1=2
-\end{equation*}
-
-
-Now, to estimate the elastoplastic solution, we resolve a system of two equations:
-\begin{equation*} 
-\left\{ \begin{aligned} 
-\varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]
-\frac{\dfrac{\sigma_0}{E}-\varepsilon} {\sigma_0-\sigma} &= -\frac{r_M}{E} 
-\end{aligned} \right.
-\end{equation*}
-The elastoplastic solution found is :  $\sigma=93.143\mathrm{MPa}$ and $\varepsilon=0.124 \%$. \\
-The elastoplastic solution found by MSC Marc: $\sigma_{Marc}=90.3\mathrm{MPa}$ and $\varepsilon_{Marc}=0.13 \%$.
-
-
-
-
-
-\newpage
-\textcolor{red}{to redo these contents}
-
-
-The factor $r_M$ has the following limiting behaviour:
-\begin{itemize}
-    \item $r_M = 0$ ($T=t$): no elastic follow-up; the stress is purely secondary (fully self-limiting).
-    \item $r_M \to \infty$ ($T \gg t$): very significant elastic follow-up; the stress behaves as purely primary.
-\end{itemize}
-Note that a \emph{higher} $r_M$ is treated by the code as a \emph{more conservative}, more primary-like, assumption; taking $r_M(\mathrm{coeff}=1) > r_M(\mathrm{coeff}=0.867)$ is therefore itself a conservative simplification.
-
-In the Roche three-bar analogy, Bar 2 (no spring) corresponds to $r_M=0$, Bar 1 (rigid connection) corresponds to $r_M\to\infty$, and Bar 3 (elastic spring) lies at an intermediate, finite value of $r_M$ that depends on the spring stiffness $k_2$.
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.55\textwidth]{figures/rm_graphical_definition_slide.png}
-\caption{Graphical construction of $r_M$}
-\label{fig:rm-graphical-overview}
-\end{figure}
-
-
-
-
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.5\textwidth]{figures/roche_spring_stiffness_parametric_sweep.png}
-\caption{Parametric}
-\label{fig:roche-spring-sweep}
-\end{figure}
-
-\vspace{30mm}
 
 
 
