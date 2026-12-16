@@ -251,7 +251,85 @@ For the idealised uniaxial, force-controlled case shown in Figure~\ref{fig:P_S},
 \label{fig:P_S}
 \end{figure}
 
-For the idealised displacement-controlled case in Figure~\ref{fig:P_S}, the total strain is prescribed, so that $\varepsilon_S=\varepsilon_E$. Plasticity can then reduce the stress below the elastic prediction: $\sigma_S\leq\sigma_E$. Restrained thermal expansion, anchor movements and differential settlement can generate secondary stresses; their cyclic variation may contribute to fatigue or progressive deformation. In an actual piping system, however, an imposed displacement at the boundary does not necessarily prescribe the strain at each section: elastic follow-up can allow local plastic strains to increase, as discussed in Section~\ref{sec:EFF}.
+For the idealised displacement-controlled case in Figure~\ref{fig:P_S}, the total strain is prescribed, so that $\varepsilon_S=\varepsilon_E$. Plasticity can then reduce the stress below the elastic prediction: $\sigma_S\leq\sigma_E$. Part of the imposed strain is accommodated by plastic deformation, reducing the elastic strain and therefore the stress~\cite{Roche1981EFU}. Restrained thermal expansion, anchor movements and differential settlement can generate secondary stresses; their cyclic variation may contribute to fatigue or progressive deformation. In an actual piping system, however, an imposed displacement at the boundary does not necessarily prescribe the strain at each section: elastic follow-up can allow local plastic strains to increase, as discussed in Section~\ref{sec:EFF}.
+
+Figures~\ref{fig:imposed-force-beam} and~\ref{fig:imposed-displacement-hinge} compare two loading modes for a fixed-ended beam with a weakened midspan section. With an imposed force, the beam deflects, but plastic deformation cannot remove the applied force: the latter must still be balanced by the support reactions.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,7} {
+  \begin{scope}[xshift=\x cm]
+    \draw[thick] (0,-0.4) -- (0,0.4);
+    \draw[thick] (5,-0.4) -- (5,0.4);
+    \foreach \y in {-0.3,-0.1,0.1,0.3} {
+      \draw[thin] (0,\y) -- (-0.2,\y+0.16);
+      \draw[thin] (5,\y) -- (5.2,\y+0.16);
+    }
+  \end{scope}
+}
+\draw[very thick] (0,0) -- (5,0);
+\draw[dashed,gray] (7,0) -- (12,0);
+\draw[very thick] (7,0) .. controls (8,0) and (8.5,-0.65) .. (9.5,-0.65)
+  .. controls (10.5,-0.65) and (11,0) .. (12,0);
+\draw[->,thick] (2.5,1.05) -- (2.5,0.12);
+\draw[->,thick] (9.5,1.05) -- (9.5,-0.53);
+\node[above] at (2.5,1.05) {Imposed force $F$};
+\node[above] at (9.5,1.05) {Same force $F$};
+\node[below] at (2.5,-0.55) {(a) Applied force};
+\node[below] at (9.5,-0.9) {(b) Elastic deflection};
+\end{tikzpicture}
+\caption{Force-controlled loading of a fixed-ended beam. The deflected shape is shown for a force below the onset of yielding; deflection is exaggerated.}
+\label{fig:imposed-force-beam}
+\end{figure}
+\FloatBarrier
+
+Now consider the same beam with an imposed midspan displacement $\delta=\delta_1+\delta_2$. In the idealised plastic-hinge model of Figure~\ref{fig:imposed-displacement-hinge}, $\delta_1$ brings the central section to its plastic moment, without a plastic hinge before that threshold. During the additional displacement $\delta_2$, plastic rotation at the hinge accommodates part of the imposed displacement. For an elastic--perfectly plastic hinge, the central moment remains at its plastic value rather than increasing as in the entirely elastic prediction.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y in {0,-2.7,-5.7} {
+  \begin{scope}[yshift=\y cm]
+    \draw[thick] (0,-0.35) -- (0,0.35);
+    \draw[thick] (8,-0.35) -- (8,0.35);
+    \foreach \h in {-0.25,-0.05,0.15} {
+      \draw[thin] (0,\h) -- (-0.2,\h+0.16);
+      \draw[thin] (8,\h) -- (8.2,\h+0.16);
+    }
+  \end{scope}
+}
+\draw[very thick] (0,0) -- (8,0);
+\draw[->,thick] (4,1.0) -- (4,0.1);
+\node[above] at (4,1.0) {Imposed displacement $\delta=\delta_1+\delta_2$};
+\node[anchor=west] at (8.45,0) {(a) Loading};
+
+\begin{scope}[yshift=-2.7cm]
+  \draw[dashed,gray] (0,0) -- (8,0);
+  \draw[very thick] (0,0) .. controls (1.6,0) and (2.5,-0.65) .. (4,-0.65)
+    .. controls (5.5,-0.65) and (6.4,0) .. (8,0);
+  \draw[<->] (8.5,0) -- (8.5,-0.65) node[midway,right] {$\delta_1$};
+  \node[anchor=west,align=left] at (9.3,-0.3) {(b) Threshold\\No plastic hinge yet};
+\end{scope}
+
+\begin{scope}[yshift=-5.7cm]
+  \draw[dashed,gray] (0,0) -- (8,0);
+  \draw[dashed,gray] (0,0) .. controls (1.6,0) and (2.5,-0.65) .. (4,-0.65)
+    .. controls (5.5,-0.65) and (6.4,0) .. (8,0);
+  \draw[very thick] (0,0) .. controls (1.6,0) and (2.9,-0.73) .. (4,-1.2)
+    .. controls (5.1,-0.73) and (6.4,0) .. (8,0);
+  \draw[fill=white,thick] (4,-1.2) circle (0.09);
+  \draw[<->] (8.5,0) -- (8.5,-0.65) node[midway,right] {$\delta_1$};
+  \draw[<->] (8.5,-0.65) -- (8.5,-1.2) node[midway,right] {$\delta_2$};
+  \node[anchor=west,align=left] at (9.3,-0.55) {(c) Additional displacement\\Plastic hinge at midspan};
+\end{scope}
+\end{tikzpicture}
+\caption{Displacement-controlled loading of the same beam. Dashed lines show the undeformed shape and, in (c), the shape at $\delta_1$. Deflections and hinge rotation are exaggerated.}
+\label{fig:imposed-displacement-hinge}
+\end{figure}
+\FloatBarrier
+
+The additional displacement is thus accommodated with a smaller increase in force than predicted by a fully elastic analysis. This illustrates why secondary stresses are described as self-limiting~\cite{Roche1981EFU}: plastic deformation can reduce the stress required to satisfy the imposed displacement. The surrounding beam still bends, however, and further yielding may occur elsewhere; the required force does not necessarily decrease as the imposed displacement increases. The abrupt hinge formation shown here is an idealisation of the more gradual spread of plasticity in a real section.
 
 Piping design codes use these categories and the associated failure modes to define assessment criteria for results obtained from elastic calculations. This provides a practical alternative to detailed nonlinear analysis within the scope of the applicable rules.
 
@@ -2199,6 +2277,11 @@ W.C.~Young, R.G.~Budynas,
 A.~Millard, R.~Roche,
 \emph{Propagation of Ovalization along Straight Pipes and Elbows},
 International Conference on Structural Mechanics in Reactor Technology (SMiRT), 1981.
+
+\bibitem{Roche1981EFU}
+R.L.~Roche,
+\emph{Appraisal of Elastic Follow Up},
+6th International Conference on Structural Mechanics in Reactor Technology (SMiRT), paper E~5/4, CEA-CONF-5961, Paris, 1981.
 
 \bibitem{Roche1985}
 R.L.~Roche,
