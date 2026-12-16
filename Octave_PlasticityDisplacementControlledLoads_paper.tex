@@ -543,26 +543,24 @@ When the Ramberg--Osgood plasticity law described in Section~\ref{sec:RO} is int
 			         width=10cm, height=8cm
 				]
 				
-				% Elastic Line (slope = 2 for simplicity, representing E)
 				\addplot[thick, blue, domain=0:0.1] {1550*x};
 				\addlegendentry{Elastic (code approach)}
 				
-				% Elastoplastic Curve (nonlinear, increasing)
-				\addplot[thick, black, smooth] coordinates {(0,0) (0.013,20) (0.026,40)(0.04,60) (0.068,80)(0.105,90) (0.184,100)(0.35,110)(0.682,120)(1,126)(1.083,127) };
+				\addplot[thick, black, domain=0:127.2, samples=250]
+				  ({100*(x/155000+0.01*pow(x/126.988,1/0.1125))},{x});
 				\addlegendentry{Elastoplastic ($\sim$reality)}
 
-				%EFF curve : y=-447.761x + 162.269, with x in % and y in MPa
-				\addplot[thick, red, domain=0.081:0.5] {-447.761*x+162.269};
+				\addplot[thick, red, domain=0.08115077:0.40575] {125.78369-387.5*(x-0.08115077)};
 				\addlegendentry{Elastic follow-up (spring effect)}
 				
 				% Primary
-				\draw[dashed] (axis cs:0.0813,126) -- (axis cs:1,126)  ;
+				\draw[dashed] (axis cs:0.08115077,125.78369) -- (axis cs:0.99994,125.78369);
 
 				% Secondary
-				\draw[dashed] (axis cs:0.0813,126) -- (axis cs:0.0813,84.5)  ;
+				\draw[dashed] (axis cs:0.08115077,125.78369) -- (axis cs:0.08115077,84.4634);
 				
-				% Points
-				\addplot[only marks, mark=*, mark size=2pt] coordinates {((0.0813,126)(1,126)(0.0813,84.5)(0.148,96)}; 
+				\addplot[only marks, mark=*, mark size=2pt, black, forget plot]
+				  coordinates {(0.08115077,125.78369) (0.99994,125.78369) (0.08115077,84.4634) (0.155069,97.1403)};
 								
 				% Annotations
 				\node at (axis cs:0.11,130) {$\textbf{E}$};
@@ -621,29 +619,27 @@ Similarly, for point D, the initial spring stiffness is reduced to \(k/16\), and
 			         width=10cm, height=8cm
 				]
 
-				% Elastic Line (slope = 2 for simplicity, representing E)
 				\addplot[thick, blue, domain=0:0.1] {1550*x};
 				\addlegendentry{Elastic (code approach)}
 
-				% Elastoplastic Curve (nonlinear, increasing)
-				\addplot[thick, black, smooth] coordinates {(0,0) (0.013,20) (0.026,40)(0.04,60) (0.068,80)(0.105,90) (0.184,100)(0.35,110)(0.682,120)(1,126)(1.083,127) };
+				\addplot[thick, black, domain=0:127.2, samples=250]
+				  ({100*(x/155000+0.01*pow(x/126.988,1/0.1125))},{x});
 				\addlegendentry{Elastoplastic ($\sim$reality)}
 
 				%EFF curves
-				\addplot[thick, red, domain=0.081:0.5] {-447.761*x+162.269};
-				\addplot[thick, red, domain=0.081:1] {-95.545*x+133.739};
-				\addplot[thick, red, domain=0.081:1] {-1231.034*x+225.714};
-
+				\addplot[thick, red, domain=0.08115077:0.40575] {125.78369-387.5*(x-0.08115077)};
 				\addlegendentry{Elastic follow-up (spring effect)}
+				\addplot[thick, red, domain=0.08115077:1.09, forget plot] {125.78369-96.875*(x-0.08115077)};
+				\addplot[thick, red, domain=0.08115077:0.24345, forget plot] {125.78369-775*(x-0.08115077)};
 
 				% Primary
-				\draw[dashed] (axis cs:0.0813,126) -- (axis cs:1,126)  ;
+				\draw[dashed] (axis cs:0.08115077,125.78369) -- (axis cs:0.99994,125.78369);
 
 				% Secondary
-				\draw[dashed] (axis cs:0.0813,126) -- (axis cs:0.0813,0)  ;
+				\draw[dashed] (axis cs:0.08115077,125.78369) -- (axis cs:0.08115077,0);
 
-				% Points
-				\addplot[only marks, mark=*, mark size=2pt] coordinates {((0.0813,126)(1,126)(0.0813,84.5)(0.148,96)(0.11,90.3)(0.283,106.7)};
+				\addplot[only marks, mark=*, mark size=2pt, black, forget plot]
+				  coordinates {(0.08115077,125.78369) (0.99994,125.78369) (0.08115077,84.4634) (0.123336,93.0901) (0.155069,97.1403) (0.279412,106.5771)};
 
 				% Annotations
 				\node at (axis cs:0.11,130) {\textbf{E}};
@@ -656,10 +652,10 @@ Similarly, for point D, the initial spring stiffness is reduced to \(k/16\), and
 				\node[fill=white, inner sep=1pt] at (axis cs:0.7,126){\textcolor{red}{$k_{\mathrm{spring}}=0$}};
 
 				\node at (axis cs:0.12,83) {\textbf{B}};
-				\node at (axis cs:0.16,40) {\textcolor{red}{$k/2$}};
+				\node at (axis cs:0.21,60) {\textcolor{red}{$k/2$}};
 
 				\node at (axis cs:0.165,90) {\textbf{SP}};
-				\node at (axis cs:0.26,47) {\textcolor{red}{$k/4$}};
+				\node at (axis cs:0.32,60) {\textcolor{red}{$k/4$}};
 
 				\node at (axis cs:0.283,100) {\textbf{D}};
 				\node at (axis cs:0.55,80) {\textcolor{red}{$k/16$}};
@@ -670,9 +666,9 @@ Similarly, for point D, the initial spring stiffness is reduced to \(k/16\), and
 
 				\node at (axis cs:0.7,115){\tiny $\mathcolor{myGreen}{r_M=\infty}$};
 
-				\node at (axis cs:0.16,32) {\tiny \textcolor{myGreen}{$r_M=2$}};
+				\node[fill=white, inner sep=0.5pt] at (axis cs:0.23,51) {\tiny \textcolor{myGreen}{$r_M=2$}};
 
-				\node at (axis cs:0.26,40) {\tiny \textcolor{myGreen}{$r_M=4$}};
+				\node[fill=white, inner sep=0.5pt] at (axis cs:0.35,51) {\tiny \textcolor{myGreen}{$r_M=4$}};
 
 				\node at (axis cs:0.55,70) {\tiny \textcolor{myGreen}{$r_M=16$}};
 
@@ -699,7 +695,7 @@ The three-beam example and additional parametric investigations (Figures~\ref{fi
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \clearpage
-\subsection{Elastic follow-up factor $r_M$ in RCC-MRx}
+\subsection{Evaluation of elastic follow-up factor $r_M$}
 \label{sec:rccmrx}
 % =============================================================================
 
@@ -729,13 +725,11 @@ T = \frac{\int \sigma_{\mathrm{ref}}^2 A\, ds}{\displaystyle\int \frac{\sigma_{\
 \end{equation}
 Here $\varepsilon_{M,p}$ is the plastic part of the monotonic tensile curve, $A$ is the cross-sectional area, $s$ the curvilinear abscissa along the system, and $Z$ the section modulus.
 
-Both moments arise from imposed displacements: $(m)'_R$ is the resultant bending moment and $m_1$ the torsional moment.
-
-The stress index $B_2$ is given by RB~3680; for tees and branch connections the code specifies $B_2=1$ in this calculation.
+Both moments arise from imposed displacements: $(m)'_R$ is the resultant bending moment and $m_1$ the torsional moment. The stress index $B_2$ is given by RB~3680; for tees and branch connections the code specifies $B_2=1$ in this calculation.
 
 The reference stress is a scalar used with the uniaxial material curve, not necessarily a local peak von Mises stress. The coefficients 0.79 and 0.87 can be interpreted as follows.
 
-In the thin-wall limit, Roark's \emph{Formulas for Stress and Strain} \cite[Table~A.1, case~17, p.~807]{YoungBudynas2002} gives the bending shape factor $Z_{\mathrm{pl}}/Z_{\mathrm{el}}=4/\pi$, where $Z_{\mathrm{pl}}$ and $Z_{\mathrm{el}}$ are the plastic and elastic section moduli. Its reciprocal therefore gives the coefficient in the limit-load reference stress:
+In the thin-wall limit, Roark's \emph{Formulas for Stress and Strain} \cite[Table~A.1, case~17, p.~807]{YoungBudynas2002} gives the bending shape factor $Z_{\mathrm{pl}}/Z_{\mathrm{el}}=4/\pi$, where $Z_{\mathrm{pl}}$ and $Z_{\mathrm{el}}$ are the plastic and elastic section moduli:
 \begin{equation*}
 \sigma_{\mathrm{ref}}
 =\frac{M_b}{Z_{\mathrm{pl}}}
@@ -743,7 +737,7 @@ In the thin-wall limit, Roark's \emph{Formulas for Stress and Strain} \cite[Tabl
 =\frac{\pi}{4}\frac{M_b}{Z_{\mathrm{el}}}
 \simeq 0.79\,\frac{M_b}{Z_{\mathrm{el}}}.
 \end{equation*}
-For a circular tube, $0.87\approx\sqrt{3}/2$ is consistent with the von Mises conversion of the torsional shear stress.
+For a circular tube, $0.87\approx\sqrt{3}/2$ is consistent with the von Mises conversion of the torsional shear stress. The factor $\sqrt{3}$ comes from the von Mises formula for pure shear, while the factor $2$ reflects the fact that the torsional section modulus is twice the elastic bending section modulus.
 
 \vspace{0.5\baselineskip}
 
@@ -1422,21 +1416,48 @@ The authors thank Cadence for providing the MSC Marc software (\href{http://www.
 \section{\texorpdfstring{}{Appendix \thesection: }Applications of Roche's method}
 \label{application_roche}
 
-\textbf{Review required.} The numerical examples below are retained for traceability. Their tabulated inputs, resilience expressions and units require reconciliation before the results are used.
+The numerical examples below are retained for traceability. Their tabulated inputs, resilience expressions and units require reconciliation before the results are used.
 
 In this section, the parametric analysis of spring stiffness (Figure~\ref{fig:parametric-EFU}) is revisited, but this time the elastic follow-up is quantified using the factor \(r_M\). Because Beam~3 behaves primarily in axial loading, the first approach proposed by Roland L. Roche, presented in §\ref{sec:firstApproach}, is used here. \\
 
 The spring has a different effective Young's modulus from the common section. The calculations therefore use the general energy-weighted definition \(T=\int \sigma_0\varepsilon_0 A\,ds/\int \sigma_0\varepsilon_0^p A\,ds\), with \(\varepsilon_0=\sigma_0/E_{\mathrm{local}}\), rather than the homogeneous-modulus form of Eq.~\eqref{eq:Tglobal}.
 
-\begin{figure}[htbp] 
+\begin{figure}[H]
 \centering
-\setlength{\fboxsep}{5pt} % spacing between image and frame 
-\setlength{\fboxrule}{0.8pt} % frame thickness 
-\fbox{\includegraphics[width=0.55\textwidth]{figures/AppendixC.png}} 
+\resizebox{0.65\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thick] (0,0) -- (0,1.4);
+\foreach \y in {0.1,0.3,...,1.3}
+  \draw[thin] (0,\y) -- (-0.25,\y-0.18);
+\draw[thick] (0,0.3) rectangle (4.4,1.1);
+\draw[thick] (4.4,0.1) rectangle (7,1.3);
+\node at (2.2,0.7) {Common section};
+\node at (5.7,0.7) {Spring};
+\draw[->,thick] (7,0.7) -- (8.8,0.7);
+\node[anchor=west] at (8.9,0.7) {$\mathbf{u}$};
+\node[anchor=north west] at (7.15,0.32) {\small (imposed displacement)};
+
+\node[align=center,anchor=north] at (2.2,-0.25) {%
+  $E=155\ \mathrm{GPa}$\\[5pt]
+  $S=2543.3\ \mathrm{mm^2}$\\[5pt]
+  $L=2\ \mathrm{m}$\\[5pt]
+  $k=\dfrac{ES}{L}=197\ \mathrm{kN/mm}$\\[9pt]
+  Ramberg--Osgood:\\[4pt]
+  $n_0=0.1125$\\[4pt]
+  $C_0=1.198$\\[4pt]
+  $R_{p0.2,\mathrm{mean}}=106\ \mathrm{MPa}$};
+\node[align=center,anchor=north] at (6.6,-0.25) {%
+  $E_{\mathrm{spring}}$ (variable parameter)\\[5pt]
+  $S_{\mathrm{spring}}=2S\simeq 5086.66\ \mathrm{mm^2}$\\[5pt]
+  $L_{\mathrm{spring}}=1\ \mathrm{m}$\\[5pt]
+  $k_{\mathrm{spring}}=
+    \dfrac{E_{\mathrm{spring}}S_{\mathrm{spring}}}{L_{\mathrm{spring}}}$\\[9pt]
+  Purely elastic};
+\end{tikzpicture}%
+}
 \caption{Parametric analysis on beam 3}
 \label{fig:rm-graphical-overview}
 \end{figure}
-
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
