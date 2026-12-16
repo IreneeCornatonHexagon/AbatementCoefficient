@@ -120,7 +120,7 @@ $s$ & Curvilinear abscissa along the piping system. \\
 $P$ & Pressure. \\
 $M,\ m$ & Load-controlled and displacement-controlled moments, respectively. \\
 $(m)'_R,\ m_1$ & Resultant bending and torsional moments due to imposed displacements, respectively. \\
-$B_2$ & Stress factor used for bending in the reference-stress calculation. \\
+$B_2$ & Stress index used for bending in the reference-stress calculation. \\
 $\sigma_P$ & Primary pressure stress in Eq.~\eqref{eq:gfull}; in the three-bar example, the same notation denotes the stress at the primary-load point P. \\
 $S^*$ & Stress limit used in the RCC-MRx $\overline{s_m+s_b}$ assessment. \\
 \end{longtable}
@@ -185,9 +185,91 @@ The resulting elastic stresses cannot, by themselves, establish the actual respo
 \subsection{Interpretation: primary and secondary stresses}
 \label{sec:standardApproach}
 
-Piping design codes distinguish between \emph{primary} and \emph{secondary} stresses. Primary stresses are associated with the equilibrium of applied loads, such as pressure or weight. Secondary stresses arise from compatibility constraints, for example those associated with restrained thermal expansion, and are commonly described as self-limiting. \\
+\subsubsection{Applied forces and displacements}
+
+Figures~\ref{fig:imposed-force-beam} and~\ref{fig:imposed-displacement-hinge} compare two loading modes for a fixed-ended beam with a weakened midspan section. With an imposed force, the beam deflects, but plastic deformation cannot remove the applied force: the latter must still be balanced by the support reactions.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,7} {
+  \begin{scope}[xshift=\x cm]
+    \draw[thick] (0,-0.4) -- (0,0.4);
+    \draw[thick] (5,-0.4) -- (5,0.4);
+    \foreach \y in {-0.3,-0.1,0.1,0.3} {
+      \draw[thin] (0,\y) -- (-0.2,\y+0.16);
+      \draw[thin] (5,\y) -- (5.2,\y+0.16);
+    }
+  \end{scope}
+}
+\draw[very thick] (0,0) -- (5,0);
+\draw[dashed,gray] (7,0) -- (12,0);
+\draw[very thick] (7,0) .. controls (8,0) and (8.5,-0.65) .. (9.5,-0.65)
+  .. controls (10.5,-0.65) and (11,0) .. (12,0);
+\draw[->,thick] (2.5,1.05) -- (2.5,0.12);
+\draw[->,thick] (9.5,1.05) -- (9.5,-0.53);
+\node[above] at (2.5,1.05) {Imposed force $F$};
+\node[above] at (9.5,1.05) {Same force $F$};
+\node[below] at (2.5,-0.55) {(a) Applied force};
+\node[below] at (9.5,-0.9) {(b) Elastic deflection};
+\end{tikzpicture}
+\caption{Force-controlled loading of a fixed-ended beam. The deflected shape is shown for a force below the onset of yielding; deflection is exaggerated.}
+\label{fig:imposed-force-beam}
+\end{figure}
+\FloatBarrier
+
+Now consider the same beam with an imposed midspan displacement $\delta=\delta_1+\delta_2$. In the idealised plastic-hinge model of Figure~\ref{fig:imposed-displacement-hinge}, $\delta_1$ brings the central section to its plastic moment, without a plastic hinge before that threshold. During the additional displacement $\delta_2$, plastic rotation at the hinge accommodates part of the imposed displacement. For an elastic--perfectly plastic hinge, the central moment remains at its plastic value rather than increasing as in the entirely elastic prediction.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,5.25,10.5} {
+  \begin{scope}[xshift=\x cm]
+    \draw[thick] (0,-0.35) -- (0,0.35);
+    \draw[thick] (3.6,-0.35) -- (3.6,0.35);
+    \foreach \h in {-0.25,-0.05,0.15} {
+      \draw[thin] (0,\h) -- (-0.2,\h+0.16);
+      \draw[thin] (3.6,\h) -- (3.8,\h+0.16);
+    }
+  \end{scope}
+}
+\draw[very thick] (0,0) -- (3.6,0);
+\draw[->,thick] (1.8,1.0) -- (1.8,0.1);
+\node[above] at (1.8,1.0) {Imposed displacement $\delta=\delta_1+\delta_2$};
+\node[anchor=north,align=center] at (1.8,-1.6) {(a) Loading};
+
+\begin{scope}[xshift=5.25cm]
+  \draw[dashed,gray] (0,0) -- (3.6,0);
+  \draw[very thick] (0,0) .. controls (0.72,0) and (1.13,-0.65) .. (1.8,-0.65)
+    .. controls (2.47,-0.65) and (2.88,0) .. (3.6,0);
+  \draw[<->] (4,0) -- (4,-0.65) node[midway,right] {$\delta_1$};
+  \node[anchor=north,align=center] at (1.8,-1.6) {(b) Threshold\\No plastic hinge yet};
+\end{scope}
+
+\begin{scope}[xshift=10.5cm]
+  \draw[dashed,gray] (0,0) -- (3.6,0);
+  \draw[dashed,gray] (0,0) .. controls (0.72,0) and (1.13,-0.65) .. (1.8,-0.65)
+    .. controls (2.47,-0.65) and (2.88,0) .. (3.6,0);
+  \draw[very thick] (0,0) .. controls (0.72,0) and (1.31,-0.73) .. (1.8,-1.2)
+    .. controls (2.29,-0.73) and (2.88,0) .. (3.6,0);
+  \draw[fill=white,thick] (1.8,-1.2) circle (0.09);
+  \draw[<->] (4,0) -- (4,-0.65) node[midway,right] {$\delta_1$};
+  \draw[<->] (4,-0.65) -- (4,-1.2) node[midway,right] {$\delta_2$};
+  \node[anchor=north,align=center] at (1.8,-1.6) {(c) Additional displacement\\Plastic hinge at midspan};
+\end{scope}
+\end{tikzpicture}
+\caption{Displacement-controlled loading of the same beam. Dashed lines show the undeformed shape and, in (c), the shape at $\delta_1$. Deflections and hinge rotation are exaggerated.}
+\label{fig:imposed-displacement-hinge}
+\end{figure}
+\FloatBarrier
+
+The additional displacement is thus accommodated with a smaller increase in force than predicted by a fully elastic analysis. This illustrates why secondary stresses are described as self-limiting~\cite{Roche1981EFU}: plastic deformation can reduce the stress required to satisfy the imposed displacement. The surrounding beam still bends, however, and further yielding may occur elsewhere; the required force does not necessarily decrease as the imposed displacement increases. The abrupt hinge formation shown here is an idealisation of the more gradual spread of plasticity in a real section.
+
+\subsubsection{Piping codes requirements}
+
+The preceding beam examples illustrate the different responses to applied forces and imposed displacements. To account for these differences in design, piping codes distinguish between \emph{primary} and \emph{secondary} stresses. Primary stresses are associated with the equilibrium of applied loads, such as pressure or weight. Secondary stresses arise from compatibility constraints, for example those associated with restrained thermal expansion, and are commonly described as self-limiting. \\
 Figure~\ref{fig:P_S} shows an example of the two stresses.  \textbf{E} presents the stress state of a material point predicted by an elastic approach.  \textbf{P} and \textbf{S} are stress states responding respectively to primary and secondary loads, considering the elastoplastic law.\\
-For the idealised uniaxial, force-controlled case shown in Figure~\ref{fig:P_S}, equilibrium requires $\sigma_P=\sigma_E$, while plasticity may cause the strain $\varepsilon_P$ to exceed the elastic prediction $\varepsilon_E$. In a structure, load-controlled stresses can contribute to excessive deformation and plastic collapse, as well as elastic or elastoplastic instability. The equality shown in the figure illustrates this simple case and is not a general statement that local stresses cannot redistribute after yielding.
+For the idealised uniaxial, force-controlled case shown in Figure~\ref{fig:P_S}, equilibrium requires $\sigma_P=\sigma_E$, while plasticity may cause the strain $\varepsilon_P$ to exceed the elastic prediction $\varepsilon_E$. In a structure, load-controlled stresses can contribute to excessive deformation and plastic collapse, as well as elastic or elastoplastic instability. The equality $\sigma_P=\sigma_E$ shown in the figure illustrates this simple case and is not a general statement that local stresses cannot redistribute after yielding.
 
 \begin{figure}[htbp]
 \centering
@@ -253,84 +335,6 @@ For the idealised uniaxial, force-controlled case shown in Figure~\ref{fig:P_S},
 
 For the idealised displacement-controlled case in Figure~\ref{fig:P_S}, the total strain is prescribed, so that $\varepsilon_S=\varepsilon_E$. Plasticity can then reduce the stress below the elastic prediction: $\sigma_S\leq\sigma_E$. Part of the imposed strain is accommodated by plastic deformation, reducing the elastic strain and therefore the stress~\cite{Roche1981EFU}. Restrained thermal expansion, anchor movements and differential settlement can generate secondary stresses; their cyclic variation may contribute to fatigue or progressive deformation. In an actual piping system, however, an imposed displacement at the boundary does not necessarily prescribe the strain at each section: elastic follow-up can allow local plastic strains to increase, as discussed in Section~\ref{sec:EFF}.
 
-Figures~\ref{fig:imposed-force-beam} and~\ref{fig:imposed-displacement-hinge} compare two loading modes for a fixed-ended beam with a weakened midspan section. With an imposed force, the beam deflects, but plastic deformation cannot remove the applied force: the latter must still be balanced by the support reactions.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-\foreach \x in {0,7} {
-  \begin{scope}[xshift=\x cm]
-    \draw[thick] (0,-0.4) -- (0,0.4);
-    \draw[thick] (5,-0.4) -- (5,0.4);
-    \foreach \y in {-0.3,-0.1,0.1,0.3} {
-      \draw[thin] (0,\y) -- (-0.2,\y+0.16);
-      \draw[thin] (5,\y) -- (5.2,\y+0.16);
-    }
-  \end{scope}
-}
-\draw[very thick] (0,0) -- (5,0);
-\draw[dashed,gray] (7,0) -- (12,0);
-\draw[very thick] (7,0) .. controls (8,0) and (8.5,-0.65) .. (9.5,-0.65)
-  .. controls (10.5,-0.65) and (11,0) .. (12,0);
-\draw[->,thick] (2.5,1.05) -- (2.5,0.12);
-\draw[->,thick] (9.5,1.05) -- (9.5,-0.53);
-\node[above] at (2.5,1.05) {Imposed force $F$};
-\node[above] at (9.5,1.05) {Same force $F$};
-\node[below] at (2.5,-0.55) {(a) Applied force};
-\node[below] at (9.5,-0.9) {(b) Elastic deflection};
-\end{tikzpicture}
-\caption{Force-controlled loading of a fixed-ended beam. The deflected shape is shown for a force below the onset of yielding; deflection is exaggerated.}
-\label{fig:imposed-force-beam}
-\end{figure}
-\FloatBarrier
-
-Now consider the same beam with an imposed midspan displacement $\delta=\delta_1+\delta_2$. In the idealised plastic-hinge model of Figure~\ref{fig:imposed-displacement-hinge}, $\delta_1$ brings the central section to its plastic moment, without a plastic hinge before that threshold. During the additional displacement $\delta_2$, plastic rotation at the hinge accommodates part of the imposed displacement. For an elastic--perfectly plastic hinge, the central moment remains at its plastic value rather than increasing as in the entirely elastic prediction.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-\foreach \y in {0,-2.7,-5.7} {
-  \begin{scope}[yshift=\y cm]
-    \draw[thick] (0,-0.35) -- (0,0.35);
-    \draw[thick] (8,-0.35) -- (8,0.35);
-    \foreach \h in {-0.25,-0.05,0.15} {
-      \draw[thin] (0,\h) -- (-0.2,\h+0.16);
-      \draw[thin] (8,\h) -- (8.2,\h+0.16);
-    }
-  \end{scope}
-}
-\draw[very thick] (0,0) -- (8,0);
-\draw[->,thick] (4,1.0) -- (4,0.1);
-\node[above] at (4,1.0) {Imposed displacement $\delta=\delta_1+\delta_2$};
-\node[anchor=west] at (8.45,0) {(a) Loading};
-
-\begin{scope}[yshift=-2.7cm]
-  \draw[dashed,gray] (0,0) -- (8,0);
-  \draw[very thick] (0,0) .. controls (1.6,0) and (2.5,-0.65) .. (4,-0.65)
-    .. controls (5.5,-0.65) and (6.4,0) .. (8,0);
-  \draw[<->] (8.5,0) -- (8.5,-0.65) node[midway,right] {$\delta_1$};
-  \node[anchor=west,align=left] at (9.3,-0.3) {(b) Threshold\\No plastic hinge yet};
-\end{scope}
-
-\begin{scope}[yshift=-5.7cm]
-  \draw[dashed,gray] (0,0) -- (8,0);
-  \draw[dashed,gray] (0,0) .. controls (1.6,0) and (2.5,-0.65) .. (4,-0.65)
-    .. controls (5.5,-0.65) and (6.4,0) .. (8,0);
-  \draw[very thick] (0,0) .. controls (1.6,0) and (2.9,-0.73) .. (4,-1.2)
-    .. controls (5.1,-0.73) and (6.4,0) .. (8,0);
-  \draw[fill=white,thick] (4,-1.2) circle (0.09);
-  \draw[<->] (8.5,0) -- (8.5,-0.65) node[midway,right] {$\delta_1$};
-  \draw[<->] (8.5,-0.65) -- (8.5,-1.2) node[midway,right] {$\delta_2$};
-  \node[anchor=west,align=left] at (9.3,-0.55) {(c) Additional displacement\\Plastic hinge at midspan};
-\end{scope}
-\end{tikzpicture}
-\caption{Displacement-controlled loading of the same beam. Dashed lines show the undeformed shape and, in (c), the shape at $\delta_1$. Deflections and hinge rotation are exaggerated.}
-\label{fig:imposed-displacement-hinge}
-\end{figure}
-\FloatBarrier
-
-The additional displacement is thus accommodated with a smaller increase in force than predicted by a fully elastic analysis. This illustrates why secondary stresses are described as self-limiting~\cite{Roche1981EFU}: plastic deformation can reduce the stress required to satisfy the imposed displacement. The surrounding beam still bends, however, and further yielding may occur elsewhere; the required force does not necessarily decrease as the imposed displacement increases. The abrupt hinge formation shown here is an idealisation of the more gradual spread of plasticity in a real section.
-
 Piping design codes use these categories and the associated failure modes to define assessment criteria for results obtained from elastic calculations. This provides a practical alternative to detailed nonlinear analysis within the scope of the applicable rules.
 
 
@@ -342,6 +346,57 @@ Piping design codes use these categories and the associated failure modes to def
 \section{Elastic follow-up}
 % =============================================================================
 As discussed in Section~\ref{sec:Intro}, piping design rules use elastic calculations and stress classification to assess structural behaviour. When inelastic deformation is concentrated in part of a piping system, the surrounding structure can continue to act as a spring on that region. This interaction, known as \emph{elastic follow-up}, makes the local response dependent on the behaviour of the system as a whole \cite{RCCMRx,ASMEIII5}.
+
+Figure~\ref{fig:clothespin-analogy} illustrates this interaction by analogy.
+\begin{figure}[H]
+\centering
+\begingroup
+\definecolor{clipwood}{RGB}{214,178,132}
+\definecolor{putty}{RGB}{231,125,40}
+\definecolor{springblue}{RGB}{38,84,137}
+
+\newcommand{\clothespin}[3]{%
+  \filldraw[fill=putty!85,draw=putty!60!black,thick]
+    (0.9,0) ellipse [x radius=#3cm, y radius=#1cm];
+  \foreach \sign in {1,-1} {
+    \begin{scope}[yscale=\sign]
+      \filldraw[fill=clipwood,draw=black!70,thick]
+        (0,#1) -- (1.5,#1) -- (2.75,0.25) -- (5.4,#2)
+        -- (5.4,{#2+0.22}) -- (2.75,0.5) -- (1.5,{#1+0.22})
+        -- (0,{#1+0.22}) -- cycle;
+    \end{scope}
+  }
+  \draw[springblue,very thick] (2.75,0) circle (0.25);
+  \draw[springblue,thick] (2.75,0) circle (0.16);
+  \draw[springblue,thick] (2.55,0.15) -- (1.95,-0.23);
+  \draw[springblue,thick] (2.55,-0.15) -- (1.95,0.23);
+}
+
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+  \clothespin{0.55}{0.75}{0.50}
+  \node[font=\bfseries] at (2.7,2.1) {(a) Initial compression};
+  \node[align=center] at (0.9,-1.65) {Deformable\\putty};
+  \draw[->,thin] (0.9,-1.25) -- (0.9,-0.56);
+  \node at (3.2,1.5) {Elastic spring};
+  \draw[->,thin] (3.2,1.25) -- (2.85,0.30);
+\end{scope}
+
+\begin{scope}[xshift=8cm]
+  \clothespin{0.30}{0.95}{0.92}
+  \node[font=\bfseries] at (2.7,2.1) {(b) Inelastic deformation};
+  \node[align=center] at (0.9,-1.65) {Deformed\\putty};
+  \draw[->,thin] (0.9,-1.25) -- (0.9,-0.31);
+  \node at (3.2,1.5) {Elastic spring};
+  \draw[->,thin] (3.2,1.25) -- (2.85,0.30);
+  \draw[->,thick] (0.65,1.15) -- (0.65,0.58);
+  \draw[->,thick] (0.65,-1.15) -- (0.65,-0.58);
+\end{scope}
+\end{tikzpicture}
+\endgroup
+\caption{A clothespin analogy for elastic follow-up. As the putty deforms, the spring relaxes and the jaws move closer while continuing to press on it. The force generally decreases as the spring relaxes.}
+\label{fig:clothespin-analogy}
+\end{figure}
 
 The present paper considers monotonic plasticity in the negligible-creep regime. Roche's report on elevated-temperature piping \cite{Roche1985} provides important background on the interaction between local and global behaviour, but addresses creep relaxation; its results are therefore distinguished here from the monotonic RCC-MRx rules. In RB~3643.31 and RB~3651.113, RCC-MRx provides a practical route to account for elastic follow-up and the effect of plasticity on displacement-controlled moments.
 
@@ -676,7 +731,7 @@ Here $\varepsilon_{M,p}$ is the plastic part of the monotonic tensile curve, $A$
 
 Both moments arise from imposed displacements: $(m)'_R$ is the resultant bending moment and $m_1$ the torsional moment.
 
-The stress factor $B_2$ is given by RB~3680; for tees and branch connections the code specifies $B_2=1$ in this calculation.
+The stress index $B_2$ is given by RB~3680; for tees and branch connections the code specifies $B_2=1$ in this calculation.
 
 The reference stress is a scalar used with the uniaxial material curve, not necessarily a local peak von Mises stress. The coefficients 0.79 and 0.87 can be interpreted as follows.
 
