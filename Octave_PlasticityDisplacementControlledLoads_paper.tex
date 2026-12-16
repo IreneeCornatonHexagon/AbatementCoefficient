@@ -956,7 +956,7 @@ The preceding theoretical discussions are illustrated through a case study invol
 \subsection{Elastic analysis}
 \label{sec:elastic-analysis}
 
-The structure consists of two 2000mm-length straight pipe segments (10-20 and 30-40), connected by an elbow (20-30) of radius of 500 mm, fully anchored at nodes 10 and 40. The pipe has an outer diameter of 219.07 mm, a wall thickness of 3.76 mm.
+The piping configuration and finite-element models are shown in Figure~\ref{fig:geometry_fea}. The geometry, boundary conditions and thermal loading are summarised in Table~\ref{tab:case-geometry-loading}.
  \begin{figure}[htbp] 
 \centering 
 	\begin{subfigure}{0.465\textwidth} 
@@ -975,10 +975,53 @@ The structure consists of two 2000mm-length straight pipe segments (10-20 and 30
 \caption{Geometry and finite element model.} 
 \label{fig:geometry_fea} 
 \end{figure}
+\FloatBarrier
+
+\begin{table}[htbp]
+\centering
+\caption{Case-study geometry, boundary conditions and loading.}
+\label{tab:case-geometry-loading}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Property} & \textbf{Value or description} \\
+\midrule
+Straight segments & 10--20 and 30--40, each \SI{2000}{mm} long \\
+Elbow & 20--30, radius \SI{500}{mm} \\
+Pipe outer diameter & \SI{219.07}{mm} \\
+Pipe wall thickness & \SI{3.76}{mm} \\
+Boundary conditions & Fully anchored at nodes 10 and 40 \\
+Temperature & Uniform heating from \SI{20}{\celsius} to \SI{550}{\celsius} \\
+Loading & Restrained thermal expansion; no pressure or creep \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 The piping is made of material A3.3S (RCC-MRx 2022 Edition), the group for solution-annealed austenitic stainless steels in the 316L family, including X2CrNiMo17-12-2, X2CrNiMo17-12-3 and X2CrNiMo18-14-3 (Section III, Tome 1, Subsection Z, Appendix A3.3S). The nonlinear constitutive curve used below is specifically parameterized from 316L(N) tensile data at \SI{550}{\celsius}; thus A3.3S is the code property-group designation, while 316L(N) identifies the material dataset used in the analysis. 
 
-The piping is uniformly heated from an ambient temperature of 20°C to an in-service temperature of 550°C. Only thermal expansion is considered in this analysis, and the material behavior is assumed to be linear elastic. At \SI{550}{\celsius}, the elastic material properties are $E=\SI{155}{GPa}$ and $\nu=0.3$; the thermal expansion coefficient used is $\alpha=\SI{18.5e-6}{\per\celsius}$. \\
+The properties used for the benchmark at \SI{550}{\celsius} are listed in Table~\ref{tab:case-material}. The elastic analysis uses only the elastic and thermal properties; the Ramberg--Osgood parameters apply to the subsequent elasto-plastic analysis.
+
+\begin{table}[htbp]
+\centering
+\caption{Case-study material properties at the benchmark temperature of \SI{550}{\celsius}.}
+\label{tab:case-material}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+RCC-MRx material group & A3.3S \\
+Nonlinear material dataset & 316L(N) \\
+Young's modulus, $E$ & \SI{155}{GPa} \\
+Poisson's ratio, $\nu$ & 0.3 \\
+Thermal expansion coefficient, $\alpha$ & \SI{18.5e-6}{\per\celsius} \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{Additional properties for the elasto-plastic analysis}} \\
+Mean 0.2\% proof stress, $R_{p0.2,\mathrm{mean}}$ & $\approx\SI{106}{MPa}$ \\
+Ramberg--Osgood coefficient, $C_0$ & 1.198 \\
+Ramberg--Osgood parameter, $n_0$ & 0.1125 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
 
 Two independent numerical models are used and cross-checked:
 \begin{itemize}
