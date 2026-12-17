@@ -1047,7 +1047,7 @@ Two independent numerical models are used and cross-checked:
 
 % =============================================================================
 
-
+\vspace{1.5\baselineskip}
 The critical region of this structure is located in the elbow. Under large thermal expansion loading, the initially circular cross-section becomes elongated and ovalized, resulting in changes to the moments of inertia that directly affect the elbow stiffness. Additionally, due to the ovalized shape, stress concentrations develop in the highly curved regions located at the ends of the ovalized cross-section.
 
 The two models are calibrated against one another on a purely elastic basis. Because the beam model represents elbow ovalisation only through the analytical flexibility factor $k$, which reduces the intertie moments Iy and Iz, whereas the shell model captures it directly through the finite-element discretisation, the anchor reaction moment (at the RBE2 master node) is used as the key comparison quantity, since it is highly sensitive to the overall flexibility of the system. 
@@ -1416,34 +1416,41 @@ Consequently, Roche's method consistently overestimates the stress reduction fac
 \section{Conclusions}
 % =============================================================================
 
-\textcolor{red}{to redo these contents}
+The RCC-MRx procedure presented in this paper accounts for plasticity indirectly when assessing displacement-controlled moments. The elastic follow-up factor $r_M$ and abatement coefficient $g$ are evaluated from elastic-analysis results together with a monotonic material curve. The resulting coefficient is applied to displacement-controlled moments in the code assessment. This provides a practical alternative to a direct elasto-plastic analysis, which can be considerably more time-consuming.
 
+The method was examined using a simple piping configuration subjected to restrained thermal expansion without internal pressure. The agreement between the elastic beam and shell models, and the comparison with the elasto-plastic shell analysis, provide encouraging results for this case. However, the comparison remains specific to the chosen geometry, loading, material law and boundary conditions; differences in geometric options between the elastic and elasto-plastic calculations also warrant further investigation before drawing general conclusions about conservatism.
 
-\begin{enumerate}
-\item The paper provides a consolidated route from the historical background and constitutive assumptions to the practical RCC-MRx definitions of $r_M$ and $g$, supported by the code provisions, figures and derivations presented here.
-\item The elastic benchmark shows that the beam-element piping model and the MSC~Marc shell model agree well in terms of global flexibility once the elbow flexibility factor is introduced consistently and the boundary conditions are treated carefully.
-\item For the benchmark elbow, the direct RCC-MRx output gives $r_M=2.638$ and $g=0.3237$, whereas the non-linear shell reference yields a higher effective abatement level when the comparison is made on a raw section-stress basis.
-\item This apparent discrepancy is resolved by two complementary observations: the code requires the abated secondary effect to be expressed in terms of primary stress, and the shell reference solution is also sensitive to mesh density in the elbow ovalisation zone (see also Appendix~\ref{app:mesh-sensitivity}).
-\item The additional wall-thickness variants and the cantilever validation case support the robustness of the implementation and show that the analytical elastic follow-up route can be checked independently of the main elbow benchmark.
-\item Modern numerical tools make such comparisons much faster to perform, but they also increase the importance of modelling choices and verification steps, especially those related to mesh density, shell formulation and boundary-condition idealisation.
-\item The present work remains limited by the adopted boundary conditions, shell formulation, temperature-invariant Ramberg--Osgood shape parameters, and the omission of creep, stress relaxation and pressure effects. Extending the study to include pressure loading, alternative hardening descriptions and further mesh-convergence work is a natural next step.
+Further work should consider non-zero internal pressure and additional piping configurations. Pressure can affect elbow ovalisation and flexibility, while the associated primary pressure stress also enters the calculation of $g$. Studying these combined effects, together with different geometries and boundary conditions, would provide a broader assessment of the method.
 
+The calculated abatement coefficient is also sensitive to the assumed work-hardening law. A NewSolver sensitivity study was performed on the same pressure-free thermal case at \SI{550}{\celsius}, varying the Ramberg--Osgood parameter $n_0$ with all other model inputs unchanged except $C_0$ where indicated. Table~\ref{tab:conclusion-hardening-sensitivity} compares two series: a fixed $C_0=1.198$, and a recalibrated $C_0=5^{n_0}$, which preserves the curve's \SI{0.2}{\percent} proof stress at \SI{106}{MPa} according to Eq.~\eqref{eq:RO}. The reported $r_M$ values are identical to the precision shown for both series.
 
-
-\item Several open questions regarding the domain of validity of this simplified, temperature-invariant hardening shape remain and are only partially addressed here: sensitivity to strain rate, monotonic versus cyclic hardening, number of cycles, and environment (air, PWR primary water, sodium, etc.). Figure~\ref{fig:ro-curves} shows the temperature family and parameter sensitivity. At $\SI{0.01}{}$ true strain, the candidate hardening curves differ by about \SI{4.0}{MPa} ($\sim$\SI{5}{\percent}) \cite{NASAn1930}.
-
-\begin{figure}[htbp]
+\begin{table}[htbp]
 \centering
-\includegraphics[width=0.4\textwidth]{figures/ramberg_osgood_temperature_family.png}
-\hfill
-\includegraphics[width=0.4\textwidth]{figures/ramberg_osgood_550c_sensitivity.png}
-\caption{Ramberg--Osgood material curves and parameter sensitivity. Left: family of 316L(N) stress--strain curves illustrating temperature-dependent scaling through $R_{p0.2}(T)$. Right: comparison at \SI{500}{\celsius} (distinct from the \SI{550}{\celsius} benchmark) between the reference parameters ($C_0=1.198$, $n_0=0.1125$, $C_0R_{p0.2}\approx\SI{131.8}{MPa}$) and the alternative fit ($C_0=1.233$, $n_0=0.130$, $C_0R_{p0.2}\approx\SI{135.6}{MPa}$).}
-\label{fig:ro-curves}
-\end{figure}
+\caption{NewSolver sensitivity to Ramberg--Osgood parameters for the pressure-free case at \SI{550}{\celsius}.}
+\label{tab:conclusion-hardening-sensitivity}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+& & \multicolumn{1}{c}{$C_0=1.198$} & \multicolumn{2}{c}{Fixed $R_{p0.2,\mathrm{mean}}=\SI{106}{MPa}$} \\
+\cmidrule(l){3-3} \cmidrule(l){4-5}
+$n_0$ & $r_M$ & $g$ & $C_0=5^{n_0}$ & $g$ \\
+\midrule
+0.01125 & 13.391 & 0.9957 & 1.0183 & 0.0001 \\
+0.03125 &  7.634 & 0.8197 & 1.0516 & 0.0656 \\
+0.05125 &  5.454 & 0.6163 & 1.0860 & 0.1913 \\
+0.11250 &  2.638 & 0.3237 & 1.1985 & 0.3245 \\
+0.21250 &  1.248 & 0.1870 & 1.4078 & 0.3296 \\
+0.31250 &  0.735 & 0.1396 & 1.6536 & 0.3127 \\
+0.41250 &  0.473 & 0.1162 & 1.9423 & 0.2979 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
 
+The contrasting trends show that the apparent sensitivity of $g$ to $n_0$ depends on whether the proof stress is preserved when the curve shape is changed. These are sensitivities of the code calculation, not direct measurements of the elasto-plastic moment reduction. Some calculations extrapolate the Ramberg--Osgood law beyond the \SI{1}{\percent} plastic-strain range specified for the RCC-MRx curve; in particular, very large strains are obtained at low $n_0$. These extrapolations should not be interpreted as validated material behaviour.
 
+The reference RCC-MRx curve uses fixed values of $n_0$ and $C_0$, while the proof stress depends on temperature. Experimental identification of Ramberg--Osgood parameters for 316LN has been reported at different temperatures~\cite{Pandey2024}, and other fitted parameters are available for tensile tests at \SI{288}{\celsius}~\cite{Cunto2017}. These results are not directly interchangeable with the RCC-MRx parameters because the material, strain measures and fitting ranges must be considered. Further work could identify curves representative of the material and operating temperature, then assess their effect on $r_M$ and $g$ against consistent elasto-plastic analyses. The present sensitivity study does not quantify that temperature effect or establish the applicability of alternative parameters in a code assessment.
 
-\end{enumerate}
+The evaluation of global resilience also merits investigation when elastic properties vary along the piping system, for example in multi-material configurations or under temperature gradients. An energy-based formulation may require weighting by local elastic compliance, rather than by stress squared alone. Under the appropriate assumptions, the two weightings coincide for a uniform Young's modulus. Further work should examine the assumptions involved in reducing the energy expression to a piping formulation, including the influence of Poisson's ratio, and assess the consequences for $r_M$ and $g$.
 
 % =============================================================================
 \section*{Acknowledgements}
@@ -2434,7 +2441,15 @@ NASA Technical Reports Server, \url{https://ntrs.nasa.gov/citations/19930081614}
 AFCEN, \emph{RCC-MRx: Design and Construction Rules for Mechanical Components of Nuclear Installations},
 Sections RB~3643, RB~3651 and RB~A3.3S.451.
 
+\bibitem{Pandey2024}
+S.K.~Pandey, M.K.~Samal, Sajish~S.D.,
+\emph{A new approach to evaluate Ramberg-Osgood parameters for SS316LN using different types of specimens},
+Procedia Structural Integrity, Vol.~60, pp.~3--12, 2024. \url{https://doi.org/10.1016/j.prostr.2024.05.026}.
 
+\bibitem{Cunto2017}
+G.~Giannini de Cunto, A.H.~Paes de Andrade, W.A.~Monteiro,
+\emph{Application of Leak-Before-Break concept in 316LN austenitic steel pipes welded using 316L},
+Frattura ed Integrit\`a Strutturale, Vol.~11, No.~41, pp.~332--338, 2017. \url{https://doi.org/10.3221/IGF-ESIS.41.44}.
 
 \bibitem{ASMEIII5} American Society of Mechanical Engineers (ASME), \textit{ASME Boiler and Pressure Vessel Code, Section III, Division 5: High Temperature Reactors}, 2021 Edition, ASME, New York, NY, USA, 2021.
 
