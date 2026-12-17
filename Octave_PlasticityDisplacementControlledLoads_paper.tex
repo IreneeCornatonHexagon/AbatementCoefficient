@@ -956,7 +956,12 @@ The preceding theoretical discussions are illustrated through a case study invol
 \subsection{Elastic analysis}
 \label{sec:elastic-analysis}
 
-The piping configuration and finite-element models are shown in Figure~\ref{fig:geometry_fea}. The geometry, boundary conditions and thermal loading are summarised in Table~\ref{tab:case-geometry-loading}.
+The piping configuration and finite-element models are shown in Figure~\ref{fig:geometry_fea}.
+
+The geometry, boundary conditions and thermal loading are summarised in Table~\ref{tab:case-geometry-loading}.
+
+The piping is made of material A3.3S (RCC-MRx 2022 Edition), the group for solution-annealed austenitic stainless steels in the 316L family, including X2CrNiMo17-12-2, X2CrNiMo17-12-3 and X2CrNiMo18-14-3 (Section III, Tome 1, Subsection Z, Appendix A3.3S). The nonlinear constitutive curve used below is specifically parameterized from 316L(N) tensile data at \SI{550}{\celsius}; thus A3.3S is the code property-group designation, while 316L(N) identifies the material dataset used in the analysis. The properties used for the benchmark at \SI{550}{\celsius} are listed in Table~\ref{tab:case-material}. The elastic analysis uses only the elastic and thermal properties; the Ramberg--Osgood parameters apply to the subsequent elasto-plastic analysis.
+
  \begin{figure}[htbp] 
 \centering 
 	\begin{subfigure}{0.465\textwidth} 
@@ -979,9 +984,12 @@ The piping configuration and finite-element models are shown in Figure~\ref{fig:
 
 \begin{table}[htbp]
 \centering
+\footnotesize
+\begin{minipage}[t]{0.49\textwidth}
+\centering
 \caption{Case-study geometry, boundary conditions and loading.}
 \label{tab:case-geometry-loading}
-\begin{tabular}{@{}ll@{}}
+\begin{tabularx}{\linewidth}{@{}X p{0.53\linewidth}@{}}
 \toprule
 \textbf{Property} & \textbf{Value or description} \\
 \midrule
@@ -993,18 +1001,13 @@ Boundary conditions & Fully anchored at nodes 10 and 40 \\
 Temperature & Uniform heating from \SI{20}{\celsius} to \SI{550}{\celsius} \\
 Loading & Restrained thermal expansion; no pressure or creep \\
 \bottomrule
-\end{tabular}
-\end{table}
-
-The piping is made of material A3.3S (RCC-MRx 2022 Edition), the group for solution-annealed austenitic stainless steels in the 316L family, including X2CrNiMo17-12-2, X2CrNiMo17-12-3 and X2CrNiMo18-14-3 (Section III, Tome 1, Subsection Z, Appendix A3.3S). The nonlinear constitutive curve used below is specifically parameterized from 316L(N) tensile data at \SI{550}{\celsius}; thus A3.3S is the code property-group designation, while 316L(N) identifies the material dataset used in the analysis. 
-
-The properties used for the benchmark at \SI{550}{\celsius} are listed in Table~\ref{tab:case-material}. The elastic analysis uses only the elastic and thermal properties; the Ramberg--Osgood parameters apply to the subsequent elasto-plastic analysis.
-
-\begin{table}[htbp]
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
 \centering
 \caption{Case-study material properties at the benchmark temperature of \SI{550}{\celsius}.}
 \label{tab:case-material}
-\begin{tabular}{@{}ll@{}}
+\begin{tabularx}{\linewidth}{@{}X p{0.31\linewidth}@{}}
 \toprule
 \textbf{Property} & \textbf{Value} \\
 \midrule
@@ -1014,15 +1017,17 @@ Young's modulus, $E$ & \SI{155}{GPa} \\
 Poisson's ratio, $\nu$ & 0.3 \\
 Thermal expansion coefficient, $\alpha$ & \SI{18.5e-6}{\per\celsius} \\
 \addlinespace
-\multicolumn{2}{@{}l}{\textit{Additional properties for the elasto-plastic analysis}} \\
+\multicolumn{2}{@{}p{\linewidth}@{}}{\textit{Additional properties for the elasto-plastic analysis}} \\
 Mean 0.2\% proof stress, $R_{p0.2,\mathrm{mean}}$ & $\approx\SI{106}{MPa}$ \\
 Ramberg--Osgood coefficient, $C_0$ & 1.198 \\
 Ramberg--Osgood parameter, $n_0$ & 0.1125 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
+\end{minipage}
 \end{table}
 \FloatBarrier
 
+\newpage
 Two independent numerical models are used and cross-checked:
 \begin{itemize}
     \item \textbf{MSC~Marc}, Figure \ref{fig:Marc}, a shell finite-element large strain model using bilinear thick-shell elements (four-node, Marc Element~75), in which elbow ovalisation is captured directly by the shell discretisation rather than through an analytical flexibility factor. This element uses bilinear interpolation of coordinates, displacements and rotations, with membrane strains from the displacement field and curvatures from the rotation field; transverse shear strains are evaluated at the mid-edges and interpolated to the Gauss integration points, giving an efficient element that remains accurate in the thin-shell limit while avoiding tying constraints at plate intersections. The two ends of the model are connected to the FE mesh through RBE2 rigid-body elements, as shown in Figure~\ref{fig:shell-mesh-views}. RBE2 links can locally generate spurious over-stiffening and stress concentrations; this is considered acceptable here because stresses are not examined at the anchor points themselves (only the elbow region is of interest for stress results), so that the simpler RBE2 connection is preferred over an RBE3 connection. 
@@ -1047,7 +1052,7 @@ The critical region of this structure is located in the elbow. Under large therm
 
 The two models are calibrated against one another on a purely elastic basis. Because the beam model represents elbow ovalisation only through the analytical flexibility factor $k$, which reduces the intertie moments Iy and Iz, whereas the shell model captures it directly through the finite-element discretisation, the anchor reaction moment (at the RBE2 master node) is used as the key comparison quantity, since it is highly sensitive to the overall flexibility of the system. 
 
-Without the moment of inertia correction ($k=1$), the PEPS beam model predicts a reaction moment of 56\,702~Nm. In contrast, by applying the flexibility factor $k=10.1717$ (Equation~\ref{eq:flexfactor}), the increased flexibility of the elbow is taken into account, reducing the reaction moment to 39\,632~Nm. On the other side, the MSC Marc shell model was analyzed using several mesh densities and was found to converge with 80 elements along the circumferential direction (see Figure~\ref{fig:shell-mesh-views}). The final MSC Marc model predicts a reaction moment of 40\,290~Nm, which is in good agreement with the PEPS beam model including the flexibility correction. All results are summarized in Table~\ref{tab:elastic-calib}.
+Without the moment of inertia correction ($k=1$), the PEPS beam model predicts a reaction moment of 56\,702~N.m. In contrast, by applying the flexibility factor $k=10.1717$ (Equation~\ref{eq:flexfactor}), the increased flexibility of the elbow is taken into account, reducing the reaction moment to 39\,632~N.m. On the other side, the MSC Marc shell model was analyzed using several mesh densities and was found to converge with 80 elements along the circumferential direction (see Figure~\ref{fig:shell-mesh-views}). The final MSC Marc model predicts a reaction moment of 40\,526~N.m with large displacements (40\,290~N.m with small displacements), which is in good agreement with the PEPS beam model including the flexibility correction. All results are summarized in Table~\ref{tab:elastic-calib}.
 
 
 \begin{table}[htbp]
@@ -1056,7 +1061,7 @@ Without the moment of inertia correction ($k=1$), the PEPS beam model predicts a
 \label{tab:elastic-calib}
 \begin{tabular}{@{}lS[table-format=5.0]@{}}
 \toprule
-\textbf{Model} & {\textbf{$M_z$ [\si{\newton\metre}]}} \\
+\textbf{Model} & {\textbf{$M_z$ [N.m]}} \\
 \midrule
 PEPS beam model, without $k$-factor & 56702 \\
 PEPS beam model, with $k$-factor=10.1717 &  39632 \\
