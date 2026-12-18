@@ -430,11 +430,11 @@ Figure~\ref{fig:RO-n0-parametric} compares the benchmark curve with lower values
 \begin{axis}[
   width=0.96\textwidth,
   height=8.2cm,
-  xmin=0, xmax=5,
-  ymin=0, ymax=165,
+  xmin=0, xmax=1,   %5
+  ymin=0, ymax=130,  %165
   xlabel={Total strain $\varepsilon$ (\%)},
   ylabel={Stress $\sigma$ (MPa)},
-  grid=both,
+ % grid=both,
   minor tick num=1,
   tick label style={font=\small},
   label style={font=\small},
@@ -479,6 +479,8 @@ Figure~\ref{fig:RO-n0-parametric} compares the benchmark curve with lower values
 \label{fig:RO-n0-parametric}
 \end{figure}
 \FloatBarrier
+
+
 
 \subsection{Elastic follow-up: physical interpretation}
 \label{sec:EFF}
@@ -825,7 +827,9 @@ The coefficient \(0.87\) is consistent with the von Mises equivalent stress for 
 =\frac{\sqrt{3}}{2}\,\sigma_\theta
 \simeq 0.87\,\frac{P D_i}{2h_c}.
 \end{equation}
+
 \subsubsection{Derivation from the graphical construction}
+\label{sec:meaning_g}
 
 \begin{figure}[H]
 \centering
@@ -920,6 +924,7 @@ g
 which is Eq.~\eqref{eq:gfull}. The limiting cases where $B$ and $C$ coincide, including the $r_M=0$ case with $CB$ vertical, are recovered by continuity. The term $\varepsilon_{M,p}(\sigma_P)$ appears because $AC$ starts at $A$ on the material curve, not at the undeformed origin. Thus $\sigma_C$ is an auxiliary stress of the graphical construction, not automatically the original elastic-analysis stress. This derivation establishes the equivalence of the Code's scalar graphical and algebraic constructions; it does not independently derive the prescribed maximum line factor or the multiaxial piping assessment. Without pressure, $\sigma_P=0$ and $\varepsilon_{M,p}(0)=0$, point $A$ is the origin and $g=\sigma/\sigma_C$.
 
 \subsubsection{Final evaluation of \texorpdfstring{$g$}{g}}
+\label{sec:g_regulatory}
 
 The code evaluates \(g\) at a prescribed stress level rather than requiring an elastoplastic analysis. RB~3651.1132 specifies:
 \begin{equation} 
@@ -1048,7 +1053,7 @@ Two independent numerical models are used and cross-checked:
 % =============================================================================
 
 \vspace{1.5\baselineskip}
-The critical region of this structure is located in the elbow. Under large thermal expansion loading, the initially circular cross-section becomes elongated and ovalized, resulting in changes to the moments of inertia that directly affect the elbow stiffness. Additionally, due to the ovalized shape, stress concentrations develop in the highly curved regions located at the ends of the ovalized cross-section.
+The critical region of this structure is located in the elbow. Under large thermal expansion loading, the initially circular cross-section becomes elongated and ovalized, resulting in changes to the moments of inertia that directly affect the elbow stiffness. 
 
 The two models are calibrated against one another on a purely elastic basis. Because the beam model represents elbow ovalisation only through the analytical flexibility factor $k$, which reduces the intertie moments Iy and Iz, whereas the shell model captures it directly through the finite-element discretisation, the anchor reaction moment (at the RBE2 master node) is used as the key comparison quantity, since it is highly sensitive to the overall flexibility of the system. 
 
@@ -1115,61 +1120,67 @@ A second consistency check is performed by comparing the displacement fields pre
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \clearpage
 \subsection{Elasto-plastic analysis}
-Section~\ref{sec:RO} introduces the Ramberg--Osgood law used here: $n_0$ controls the power-law exponent $1/n_0$ and hence the normalised curve shape, while $C_0$ scales the stress through $K_R=C_0R_{p0.2,\mathrm{mean}}$. For 316L(N), the reference values are $n_0=0.1125$ ($1/n_0=8.89$) and $C_0=1.198$. At the benchmark temperature of \SI{550}{\celsius}, $R_{p0.2}\approx\SI{106}{MPa}$, giving a stress scale $C_0R_{p0.2}\approx\SI{127}{MPa}$ in Eq.~\eqref{eq:RO}. The temperature dependence enters through $R_{p0.2}(T)$ in Eq.~\eqref{eq:KofT}; $n_0$ and $C_0$ are held fixed, so no change in normalised hardening-curve shape with temperature is assumed. A separate sensitivity study at \SI{500}{\celsius} (where $R_{p0.2}\approx\SI{110}{MPa}$, so that the reference parameter set gives $C_0R_{p0.2}\approx\SI{131.8}{MPa}$) compares this reference curve with an alternative fit ($C_0=1.233$, $n_0=0.130$, i.e. $1/n_0=7.69$, $C_0R_{p0.2}\approx\SI{135.6}{MPa}$) calibrated on tensile data at the same temperature; the resulting stress--strain curve is only marginally softer than the reference one over the whole strain range plotted, confirming that the choice of hardening parameters is not the dominant source of discrepancy discussed in Section~\ref{sec:discussion}.
+\label{sec:elastoplastic-model}
 
+The elastoplastic shell analysis is performed using the von Mises yield criterion with isotropic hardening. For material A3.1S(LN) at $550^\circ$C, the Ramberg--Osgood parameters (Eq.~\eqref{eq:RO}) are specified in RCC-MRx A3.1S.451 as $C_0 = 1.198$ and $n_0 = 0.1125$ (see Table~\ref{tab:case-material}). The material properties are defined in MSC Marc using a Young's modulus of $E = 155\,000$ MPa and a Poisson's ratio of $\nu = 0.3$.
 
+The von Mises yield condition is expressed as $\sigma_{\mathrm{VM}} \leq \sigma_{\mathrm{Y}}$, where the yield stress evolves with the equivalent plastic strain $\varepsilon_{p,\mathrm{eq}}$ according to the following isotropic hardening law, consistent with Eq.~\eqref{eq:RO}:
 
-The elasto-plastic shell analysis uses the von Mises yield criterion with isotropic hardening, and the Ramberg--Osgood law of Eq.~\eqref{eq:RO} calibrated to 316L(N) at \SI{550}{\celsius} (RCC-MRx RB~A3.3S.451), with yielding onset defined at zero offset stress consistent with the code's convention. The material is defined in MSC~Marc by $E=\SI{155000}{MPa}$, $\nu=0.3$, and the von Mises yield condition $\sigma_{\mathrm{VM}} < \sigma_Y$ with
 \begin{equation}
-\sigma_{\mathrm{VM}} := \sqrt{\tfrac32\,s_{ij}s_{ij}} ,
+\sigma_{\mathrm{Y}} = C_0 R_{p0.2,\mathrm{mean}} \left(100\varepsilon_{p,\mathrm{eq}}\right)^{n_0}.
 \end{equation}
-$s_{ij}$ the deviatoric stress. Hardening is tracked through the equivalent plastic strain
-\begin{equation}
-\varepsilon_{p,\mathrm{eq}} \;:=\; \sqrt{\tfrac{2}{3}\,\varepsilon^{p}_{ij}\varepsilon^{p}_{ij}} \, ,
-\label{eq:eps-p-eq}
-\end{equation}
-with $\varepsilon^{p}_{ij}$ the plastic strain tensor, consistent with the standard von Mises formulation. Isotropic hardening is imposed as a tabulated function $\sigma_Y(\varepsilon_{p,\mathrm{eq}}) := F(V1)$, with $V1$ the independent (equivalent plastic strain) variable digitised from the Ramberg--Osgood law of Eq.~\eqref{eq:RO} at zero offset stress. The \emph{plas\_new} table samples this curve over \textcolor{myGreen}{35} points, $V1\in[0,1.002]$, $F\in[0.6,\mathcolor{myGreen}{127}]\,\mathrm{MPa}$ (dimensionless scale factor $\times 100$), as shown in Figure~\ref{fig:hardening-plas-new}.
+
+The corresponding isotropic hardening curve is shown in Figure~\ref{fig:hardening-plas-new}.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.42\textwidth]{figures/material_law_plasticity.png}
-\caption{MSC~Marc tabulated isotropic hardening curve (\emph{plas\_new} table), $\sigma_Y$ versus equivalent plastic strain $\varepsilon_{p,\mathrm{eq}}$, digitised at 34 points from the zero-offset Ramberg--Osgood law of Eq.~\eqref{eq:RO} and used directly as the FE material input. --> \textcolor{red}{should we redo this curve manually ?}}
+		\begin{tikzpicture}
+			\begin{axis}[
+				axis lines=middle,
+				xlabel={$\varepsilon (strain)$},
+				ylabel={$\sigma (stress)$},
+				xmin=0, xmax=1.09,
+				ymin=0, ymax=170,
+				xtick={ 0.2, 0.4, 0.6, 0.8, 1},   
+				xtick align=outside,
+				ytick={20,40,60,80,100,120,140},
+				legend style={
+					at={(0.98,0.98)},
+					anchor=north east,
+					font=\scriptsize,
+						   },
+			         width=10cm, height=8cm
+				]
+				
+				
+%				% Elastoplastic Curve (nonlinear, increasing)
+				\addplot[thick, black, smooth] coordinates {(0,60)(0.0017,62)(0.0023,64)(0.003,66)(0.0039,68)(0.005,70)(0.0064,72)(0.0082,74)(0.0104,76)(0.0131,78)(0.0165,80)(0.0205,82)(0.0254,84)(0.0313,86)(0.0384,88)(0.0469,90)(0.057,92)(0.069,94)(0.0832,96)(0.0999,98)(0.1196,100)(0.1426,102)(0.1695,104)(0.2007,106)(0.237,108)(0.279,110)(0.3275,112)(0.3833,114)(0.4473,116)(0.5207,118)(0.6046,120)(0.7003,122)(0.8092,124)(0.9329,126)(1.0008,127)};
+
+
+%				
+				% Points
+				\addplot[only marks, mark=x, mark size=2pt] coordinates {(0,60)(0.0017,62)(0.0023,64)(0.003,66)(0.0039,68)(0.005,70)(0.0064,72)(0.0082,74)(0.0104,76)(0.0131,78)(0.0165,80)(0.0205,82)(0.0254,84)(0.0313,86)(0.0384,88)(0.0469,90)(0.057,92)(0.069,94)(0.0832,96)(0.0999,98)(0.1196,100)(0.1426,102)(0.1695,104)(0.2007,106)(0.237,108)(0.279,110)(0.3275,112)(0.3833,114)(0.4473,116)(0.5207,118)(0.6046,120)(0.7003,122)(0.8092,124)(0.9329,126)(1.0008,127)}; 
+
+
+			\end{axis}
+		\end{tikzpicture}
+\caption{Stress categorization: primary and secondary stresses}
 \label{fig:hardening-plas-new}
 \end{figure}
 
-For the elasto-plastic analysis, the mesh-sensitivity study demonstrated that the shell model with 80 elements along the circumference, shown in Figure~\ref{fig:shell-mesh-views}, provides sufficiently accurate stress results and was therefore retained. As a consistency check, the final results obtained at layer 6, $\sigma_{\mathrm{VM}}=\SI{86.5}{MPa}$ and $\varepsilon_{p,\mathrm{eq}}\approx\SI{0.05}{\percent}$ (Eq.~\eqref{eq:eps-p-eq}), were compared with the prescribed work-hardening curve $\sigma_Y(\varepsilon_{p,\mathrm{eq}})$ used in the MSC Marc material definition (see Figure~\ref{fig:hardening-plas-new}). The corresponding stress-strain point lies on the specified hardening curve, confirming the consistency of the numerical results with the material model.
+Moreover, a mesh-sensitivity study was conducted, demonstrating that the shell model with 80 elements along the circumference, shown in Figure~\ref{fig:shell-mesh-views}, provides sufficiently accurate stress predictions. This mesh was therefore adopted for the subsequent analyses.
 
 
-%\begin{figure}[htbp]
-%\centering
-%\includegraphics[width=0.42\textwidth]{figures/work_hardening_law_zoom.png}
-%\caption{Zoom of the work-hardening law over the small-strain range relevant to the benchmark, with the retained critical-section point ($\sigma_{\mathrm{VM}}=\SI{86.5}{MPa}$, $\varepsilon_{p,\mathrm{eq}}=\SI{0.05}{\percent}$) marked, confirming its consistency with the imposed FE hardening curve. --> \textcolor{red}{figure to remove}}
-%\label{fig:work-hardening-zoom}
-%\end{figure}
-
-%\subsection{Stress distribution and identification of the critical section}
-
-
-\textcolor{red}{to redo all texts}
-
-
-Figure~\ref{fig:vonmises} shows the von Mises stress distribution over the elbow. It shows a clearly identifiable ``weak link'' region (the section of maximum bending combined with ovalisation-amplified local stress), consistently located at the same position across all models, which is used as the reference cross-section for the abatement-coefficient comparison below. 
+With the elastoplastic model described above, Figure~\ref{fig:vonmises} presents the von Mises stress distribution in the middle layer of the elbow, revealing a clearly identifiable ``weak-link'' region. Due to the ovalization of the cross-section under the high bending moments acting on the elbow, stress concentrations develop in regions of high curvature located at the ends of the major axis of the ovalized cross-section. These regions also act as the primary sources of plasticity, where the stresses reach the highly nonlinear portion of the $\sigma$--$\varepsilon_p$ curve.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.4\textwidth]{figures/Ovalisation.png}
+\includegraphics[width=0.3\textwidth]{figures/Ovalisation.png}
 \caption{VM stresses in the region of the ovalized elbow, layer 6}
 \label{fig:vonmises}
 \end{figure}
 
-
-%\begin{figure}[htbp]
-%\centering
-%\includegraphics[width=0.5\textwidth]{figures/critical_section_vonmises_detail.png}
-%\caption{Complete piping model for the same final-increment elasto-plastic solution as Figure~\ref{fig:vonmises}: maximum von Mises stress \SI{86.5}{MPa} at node 6974; minimum \SI{1.5}{MPa} at node 7426.}
-%\label{fig:critical-vonmises-detail}
-%\end{figure}
-
+The plastified elbow is constrained by the surrounding straight pipe sections, which remain essentially elastic, resulting in a typical case of elastic follow-up.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1181,15 +1192,13 @@ Figure~\ref{fig:vonmises} shows the von Mises stress distribution over the elbow
 \subsection{Observations and discussions}
 \label{sec:discussion}
 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Selection of Cross-Sections for Analysis}
+
 Due to thermal expansion and the constraints imposed by the anchors, bending moments develop throughout the piping system, as predicted by the PEPS linear model and illustrated below.
 
-For the current shell analyses, the ratio of the magnitudes of the elasto-plastic and elastic $z$-reaction moments at anchor node 16282 is
-\begin{equation}
-g_{\mathrm{reaction}}=\frac{|M^{\mathrm{EP}}_z|}{|M^{\mathrm{E}}_z|}
-\simeq\frac{\SI{17.81}{kN.m}}{\SI{40.29}{kN.m}}=0.442.
-\label{eq:g-reaction}
-\end{equation}
-This ratio applies to the benchmark thermal loading and uses the elastic small-displacement calculation and the elasto-plastic large-strain calculation with follower forces. Using the elastic large-displacement result, \SI{40.53}{kN.m}, gives approximately $0.439$ instead. The different geometric options and the anchor constraints require further investigation before interpreting either ratio as a validation of the code rule.
 
 \begin{figure}[htbp]
 \centering
@@ -1198,8 +1207,8 @@ This ratio applies to the benchmark thermal loading and uses the elastic small-d
 \label{fig:Moments_PEPS}
 \end{figure}
 
-As shown in Figure~\ref{fig:Moments_PEPS}, the moments are highest at the anchors and progressively decrease towards the elbow before increasing again within the elbow sections due to structural symmetry. This is consistent with the elastoplastic results obtained from the Marc model, as illustrated in the following figure.
-
+As shown in Figure~\ref{fig:Moments_PEPS}, the moments are highest at the anchors and progressively decrease towards the elbow before increasing again within the elbow sections due to structural symmetry.  Consequently, the stresses are highest near the anchors and within the elbow sections due to ovalization, as shown in Figure~\ref{fig:18_sections}. To examine the stress distribution in greater detail, 18 cross-sections were selected between the anchor and the midsection of the elbow.
+Section A is located 0.15~m from the anchor. Sections A through L are spaced at regular intervals of 0.15~m. Sections N through R are located at angular positions of 0°, 11.25°, 22.5°, 33.75°, and 45° along the elbow, respectively. Section M is located in the straight pipe, 0.12~m from Section L. Due to the symmetry of the model geometry and applied loads, the mechanical response of the other half of the model is expected to be similar to that observed in these 18 cross-sections. 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.5\textwidth]{figures/All-sections-observation.png}
@@ -1207,30 +1216,27 @@ As shown in Figure~\ref{fig:Moments_PEPS}, the moments are highest at the anchor
 \label{fig:18_sections}
 \end{figure}
 
-The stresses are highest near the anchors and within the elbow sections due to ovalization. To examine the stress distribution in greater detail, 18 cross-sections were selected between the anchor and the midsection of the elbow, as shown in Figure~\ref{fig:18_sections}.
-Section A is located 0.15~m from the anchor. Sections A through L are spaced at regular intervals of 0.15~m. Sections N through R are located at angular positions of 0°, 11.25°, 22.5°, 33.75°, and 45° along the elbow, respectively. Section M is located in the straight pipe, 0.12~m from Section L. Due to the symmetry of the model geometry and applied loads, the mechanical response of the other half of the model is expected to be similar to that observed in these 18 cross-sections. Due to the presence of boundary conditions and RBE2 links at the anchor location, no cross-section at the anchor was selected for analysis.
+Excessive deformation and plastic instability are global failure modes. Therefore, the observations and analyses presented in this section are conducted across several sections, from A to R, to provide a global assessment. Additionally, local observations are presented to provide a more comprehensive understanding of the global mechanical behavior of the analyzed sections.
+
+As discussed in Section~\ref{sec:elastoplastic-model}, the elbow region not only accommodates plastic deformation and high stresses but is also subjected to large displacements induced by the thermal expansion of the two long straight pipes. Furthermore, this region provides flexibility to the overall structure. Consequently, particular attention is given to Sections O to R, located within the elbow region.
+
+Due to the presence of boundary conditions and RBE2 links at the anchor location, no cross-section at the anchor was selected for analysis.
 
 
-\underline{\textbf{First observation:}}
 
-As a first observation, the Von-mises stress distribution inside the cross section R is shown below:
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.5\textwidth]{figures/VM-sectionR-Elastoplastic-Marc.png}
-\caption{Elastoplastic Von-mises stresses in all layers of the section R (midsection of the elbow), Marc model.}
-\label{fig:VM-sectionR-Elastoplastic-Marc}
-\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Re-abatement of the abatement coefficient}
+The results obtained from PEPS using a purely elastic approach, accounting for the elbow flexibility factor, are considered. Roche's method, as adopted in RCC-MRx, is then applied in the following analysis. In a first time, the analysis is realized in the middle cross section of the elbow, section R. 
 
-The maximum von Mises stress occurs in the outermost layer (layer No.~11) of cross-section R, reaching approximately \SI{112.65}{MPa}.
-
-On the other hand, the internal bending moment at cross-section R, obtained from the PEPS beam model, is $M_f=\SI{10.1419}{\kilo\newton\metre}$. Using the piping-code bending coefficient $B_2=4.371$ and the section modulus $Z=\SI{134592}{\milli\metre^3}$, the equivalent elastic reference stress is calculated according to Equation~\eqref{eq:Tglobal} as
+The internal bending moment at cross-section R, obtained from the PEPS beam model, is $M_f=\SI{10.1419}{\kilo\newton\metre}$. Using the piping-code bending coefficient $B_2=4.371$ and the section modulus $Z=\SI{134592}{\milli\metre^3}$, the equivalent elastic reference stress is calculated according to Equation~\eqref{eq:Tglobal} as
 \begin{equation}
 \sigma_{0,\mathrm{ref}} = 0.79\,B_2\,\frac{M_f}{Z}
 = \SI{260.2}{MPa}.
 \label{eq:fe-reference-stress}
 \end{equation}
 
-Applying the code provisions through Equations~\eqref{eq:rM_code} and~\eqref{eq:Tglobal}, PEPS determines an elastic follow-up factor of $r_M=2.641$.
+Applying the code provisions given by Equations~\eqref{eq:rM_code} and~\eqref{eq:Tglobal} (see also Appendix~\ref{ApdxB}), PEPS determines an elastic follow-up factor of $r_M=2.641$.
 The corresponding elasto-plastic stress is obtained by solving the elastic-follow-up compatibility relation together with the Ramberg--Osgood law of Eq.~\eqref{eq:RO}:
 \begin{equation}
 \frac{\sigma_{0,\mathrm{ref}}/E-\varepsilon(\sigma)}
@@ -1242,6 +1248,64 @@ The corresponding elasto-plastic stress is obtained by solving the elastic-follo
 \end{equation}
 
 with $E=\SI{155}{GPa}$, $C_0=1.198$, $n_0=0.1125$, and $R_{p0.2,\mathrm{mean}}=\SI{106}{MPa}$.
+Thus, the application of Roche's methodology, as adopted in RCC-MRx, yields an estimated elastoplastic stress of $\sigma_{\mathrm{est}}=\SI{112.713}{MPa}$, corresponding to point \textbf{SP} in Figure~\ref{fig:deviation}.
+
+As discussed in Section~\ref{sec:g_regulatory}, although RCC-MRx requires retaining the maximum elastic follow-up factor $r_M$ to satisfy Kachanov's proportional-stress assumption, in accordance with Roche's methodology (see Appendix~\ref{ApdxB}), it also prescribes an abatement of the elastic solutions to a specified stress level $\sigma = \min\left(2\,S^{*}\,\frac{(R_{p0.2})_{\mathrm{moy}}}{(R_{p0.2})_{\min}},\, (R_m)_{\min}\right)$, where $S^{*} = \alpha \left[ 0.426\,(R_{p0.2})_{\min}(\theta_m) + 0.032\,(R_m)_{\min}(\theta_m) \right]$. This procedure is incorporated into the formulation of the abatement coefficient $g$ (Eq.~\ref{eq:gfull}), which is subsequently used in the assessment of $S_m+S_b$ stresses (Eq.~\ref{eq:sm+sb}) to prevent excessive deformation and plastic instability failure modes, with allowable stresses directly linked to the abated stress level $S^{*}$. This calculation procedure is methodologically defined and applied within the regulatory framework for the assessment of type-P damage modes in RCC-MRx piping analysis.
+
+In context of the present benchmark, we don't aim to reevaluate the regulatory aspect related to the abatement coefficient g in RCC-MRx, but focus more on the methodology of calculation suggested by Roche. To this end, we introduce a "re-abatement" procedure based on the elastoplastic stress predicted by Roche's method. Specifically, the stress term $\sigma$ in Eq.~\eqref{eq:gfull} is replaced by the estimated elastoplastic stress $\sigma_{\mathrm{est}}=112.713 MPa$. For the present benchmark, $\sigma_P=0$; therefore, Eq.~\eqref{eq:gfull} reduces to
+\begin{equation}
+g_{RCC-MRx, re-abated}
+=\frac{\sigma_{\mathrm{est}}(1+r_M)}
+{E\,\varepsilon_{M,p}(\sigma_{\mathrm{est}})
++\sigma_{3,\mathrm{est}}(1+r_M)}
+=0.433.
+\label{eq:fe-reconstructed-g}
+\end{equation}
+
+As previously discussed in Section~\ref{sec:meaning_g}, in the absence of internal pressure, the re-abated abatement coefficient represents the ratio of the elastoplastic stress (point SP, Figure~\ref{fig:deviation}) to the purely elastic stress (point E, Figure~\ref{fig:deviation}): 
+\begin{equation*}
+g_{\mathrm{RCC-MRx,\,re\text{-}abated}}=\frac{\sigma_{\mathrm{elastoplastic(SP)}}}{\sigma_{\mathrm{elastic(E)}}}
+\end{equation*}
+
+Based on this relationship, $g_{\mathrm{RCC-MRx,,re\text{-}abated}}$ is used as the reference criterion for the analyses presented in the remainder of this section.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{First observation - moment ratios}
+Section~\ref{subsec:coeff_g} establishes that the abatement coefficient quantifies the stress ratio between different types of analyses. However, since a single value of $g$ is considered for each section, and stresses are directly related to local moments, the analysis begins by examining the moments obtained at the anchor point and at Section R of the elbow.
+
+For the current shell analyses, the ratio of the magnitudes of the elasto-plastic and elastic $z$-reaction moments at anchor node 16282 is
+\begin{equation}
+g_{\mathrm{reaction}}=\frac{|M^{\mathrm{EP}}_z|}{|M^{\mathrm{E}}_z|}
+\simeq\frac{\SI{17.81}{kN.m}}{\SI{40.29}{kN.m}}=0.442.
+\label{eq:g-reaction}
+\end{equation}
+This ratio applies to the benchmark thermal loading and uses the elastic small-displacement calculation and the elasto-plastic large-strain calculation with follower forces. Using the elastic large-displacement result, \SI{40.53}{kN.m}, gives approximately $0.439$ instead. Additionally, the internal bending moment at the midsection of the elbow is \SI{12}{kN.m} in the elastic model and \SI{5.314}{kN.m} in the elastoplastic model. Consequently, the moment reduction factor is given by
+
+\begin{equation}
+g_{\mathrm{moment,\,R}} = \frac{|M^{\mathrm{EP}}_z|}{|M^{\mathrm{E}}_z|} \simeq \frac{\SI{5.314}{kN.m}}{\SI{12}{kN.m}}= 0.443.
+\end{equation}
+
+Both the reaction moment ratio $g_{\mathrm{reaction}}$ and the Section-R-moment ratio $g_{\mathrm{moment,R}}$ are approximately 0.44, in relatively good agreement with the reference re-abated abatement coefficient $g_{\mathrm{RCC-MRx,,re\text{-}abated}}$ obtained at Section R (mid-elbow section).
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Second observation}
+
+As a first observation, the Von-mises stress distribution inside the cross section R is shown below:
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/VM-sectionR-Elastoplastic-Marc.png}
+\caption{Elastoplastic Von-mises stresses in all layers of the section R (midsection of the elbow), Marc model.}
+\label{fig:VM-sectionR-Elastoplastic-Marc}
+\end{figure}
+
+The maximum von Mises stress occurs in the outermost layer (layer No.~11) of cross-section R, reaching approximately \SI{112.65}{MPa}.
 
 Thus, the application of Roche's methodology, as adapted in RCC-MRx, yields an estimated elastoplastic stress of $\sigma_{\mathrm{est}}=\SI{112.713}{MPa}$, which is in excellent agreement with the maximum von Mises stress of \SI{112.65}{MPa} obtained from the elastoplastic finite element analysis performed using Marc. The relative difference between the two results is approximately 0.056\%.
 
@@ -1288,9 +1352,10 @@ These observations are particularly interesting in the context of verifying the 
 
 
 
-\vspace{1cm}
 
-\underline{\textbf{Second observation:}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Third observation}
 
 Figures~\ref{fig:vonmises} and \ref{fig:VM-sectionR-Elastoplastic-Marc} show that the elbow region is the primary location within the piping system where plasticity develops under thermal expansion loading. Consequently, the stress analysis is focused on this area, particularly on the mid-plane cross-section, where the maximum stresses and strains occur simultaneously. The remainder of the structure primarily acts as elastic springs, providing the boundary stiffness that governs the local development of plastic deformation within the elbow region. Likewise, the elastic follow-up phenomenon is expected to be concentrated in this critical zone.
 
@@ -1318,17 +1383,7 @@ The results of the elastic and elasto-plastic finite element analyses presented 
 \label{fig:g_Marc}
 \end{figure}
 
-As discussed in Section~\ref{subsec:coeff_g}, RCC-MRx adopts a methodology for determining the abatement coefficient $g$ based on a target limit stress (Equation~\ref{eq:sigma_target}) rather than on the elastoplastic stress calculated using Roche's method. The resulting $s_m+s_b$ stress is then compared with the corresponding limit value $S^{*}$ (Equations~\ref{eq:S_star} and \ref{eq:sm+sb}).
 
-In this benchmark, our objective is to evaluate the method proposed by Roche. To this end, we introduce a "re-abatement" procedure based on the elastoplastic stress predicted by Roche's method. Specifically, the stress term $\sigma$ in Eq.~\eqref{eq:gfull} is replaced by the estimated elastoplastic stress $\sigma_{\mathrm{est}}=112.713 MPa$. For the present benchmark, $\sigma_P=0$; therefore, Eq.~\eqref{eq:gfull} reduces to
-\begin{equation}
-g_{RCC-MRx, adapted}
-=\frac{\sigma_{\mathrm{est}}(1+r_M)}
-{E\,\varepsilon_{M,p}(\sigma_{\mathrm{est}})
-+\sigma_{3,\mathrm{est}}(1+r_M)}
-=0.433.
-\label{eq:fe-reconstructed-g}
-\end{equation}
 
 The resulting adapted abatement coefficient is shown in Figure~\ref{fig:g_Marc}. Among the 880 points distributed over the elbow mid-cross section, 78 exhibit a value of $g_{\mathrm{Marc}}$ greater than $g_{\mathrm{RCC\text{-}MRx,adapted}}$.
 
@@ -1338,9 +1393,10 @@ The resulting adapted abatement coefficient is shown in Figure~\ref{fig:g_Marc}.
 \textcolor{red}{talk about global damage modes corvered by sm+sb analysis here. Most of the cross section doesn't collapse, which means that the section globally doesn't collapse.}
 
 
-\vspace{1cm}
 
-\underline{\textbf{Third observation:}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Fourth observation}
 
 In this analysis, the following parameter is selected to evaluate the stress response at each cross-section:
 \begin{equation}
@@ -1468,203 +1524,7 @@ The authors thank Cadence for providing the MSC Marc software (\href{http://www.
 \appendix
 
 
-\section{\texorpdfstring{}{Appendix \thesection: }Applications of Roche's method}
-\label{application_roche}
 
-The numerical examples below are retained for traceability. Their tabulated inputs, resilience expressions and units require reconciliation before the results are used.
-
-In this section, the parametric analysis of spring stiffness (Figure~\ref{fig:parametric-EFU}) is revisited, but this time the elastic follow-up is quantified using the factor \(r_M\). Because Beam~3 behaves primarily in axial loading, the first approach proposed by Roland L. Roche, presented in §\ref{sec:firstApproach}, is used here. \\
-
-The spring has a different effective Young's modulus from the common section. The calculations therefore use the general energy-weighted definition \(T=\int \sigma_0\varepsilon_0 A\,ds/\int \sigma_0\varepsilon_0^p A\,ds\), with \(\varepsilon_0=\sigma_0/E_{\mathrm{local}}\), rather than the homogeneous-modulus form of Eq.~\eqref{eq:Tglobal}.
-
-\begin{figure}[H]
-\centering
-\resizebox{0.65\textwidth}{!}{%
-\begin{tikzpicture}[x=1cm,y=1cm]
-\draw[thick] (0,0) -- (0,1.4);
-\foreach \y in {0.1,0.3,...,1.3}
-  \draw[thin] (0,\y) -- (-0.25,\y-0.18);
-\draw[thick] (0,0.3) rectangle (4.4,1.1);
-\draw[thick] (4.4,0.1) rectangle (7,1.3);
-\node at (2.2,0.7) {Common section};
-\node at (5.7,0.7) {Spring};
-\draw[->,thick] (7,0.7) -- (8.8,0.7);
-\node[anchor=west] at (8.9,0.7) {$\mathbf{u}$};
-\node[anchor=north west] at (7.15,0.32) {\small (imposed displacement)};
-
-\node[align=center,anchor=north] at (2.2,-0.25) {%
-  $E=155\ \mathrm{GPa}$\\[5pt]
-  $S=2543.3\ \mathrm{mm^2}$\\[5pt]
-  $L=2\ \mathrm{m}$\\[5pt]
-  $k=\dfrac{ES}{L}=197\ \mathrm{kN/mm}$\\[9pt]
-  Ramberg--Osgood:\\[4pt]
-  $n_0=0.1125$\\[4pt]
-  $C_0=1.198$\\[4pt]
-  $R_{p0.2,\mathrm{mean}}=106\ \mathrm{MPa}$};
-\node[align=center,anchor=north] at (6.6,-0.25) {%
-  $E_{\mathrm{spring}}$ (variable parameter)\\[5pt]
-  $S_{\mathrm{spring}}=2S\simeq 5086.66\ \mathrm{mm^2}$\\[5pt]
-  $L_{\mathrm{spring}}=1\ \mathrm{m}$\\[5pt]
-  $k_{\mathrm{spring}}=
-    \dfrac{E_{\mathrm{spring}}S_{\mathrm{spring}}}{L_{\mathrm{spring}}}$\\[9pt]
-  Purely elastic};
-\end{tikzpicture}%
-}
-\caption{Parametric analysis on beam 3}
-\label{fig:rm-graphical-overview}
-\end{figure}
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\textbf{Point SP:} \\
-For point SP, we considered:
-\begin{equation*}
-u=8.115mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{16}=9.688 ~\mathrm{GPa}.
-\end{equation*}
-\begin{equation*}
-k_{spring}=\frac{E_{spring} \times S_{spring}}{L_{spring}}=49.277 \frac{kN}{mm} \ \ \ \ \ \ \text{;} \ \ \ \ k_{total}=\frac{1}{\frac{1}{k_{spring}}+\frac{1}{k_{section}}}=39.422 \frac{kN}{mm}.
-\end{equation*}
-
-\underline{Common section:}
-\begin{equation*}
-\sigma_{0,section} = \frac{k_{total} \times u}{S} = \frac{39.422 kN/mm  \times  8.115mm}{2543.3 mm^2}=126~\mathrm{MPa}
-\end{equation*}
-\begin{equation*}
-t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\varepsilon_0^p(\sigma_0)}=\frac{\frac{126\mathrm{MPa}}{155\mathrm{GPa}}}{0.01\left( \frac{126\mathrm{MPa}}{1.198 \times 106\mathrm{MPa}} \right)^{\frac{1}{0.1125}}}=0.087
-\end{equation*}
-
-
-
-\underline{Spring:} 
-\begin{equation*}
-\sigma_{0,spring} = \frac{k_{total} \times u}{S_{spring}} = \frac{39.422 kN/mm  \times  8.115mm}{5086.66 mm^2}=63~\mathrm{MPa}
-\end{equation*}
-\begin{equation*}
-1/t = 0
-\end{equation*}
-
-
-Global resilience and the elastic follow-up factor:
-\begin{equation*}
-T=\frac{\frac{\sigma_{0,section}^2}{E} \times S \times L+\frac{\sigma_{0,spring}^2}{E/16} \times S_{spring} \times L_{spring}}{\sigma_{0,section} \times \varepsilon_M^p(\sigma_{0,section}) \times L \times S}=0.436
-\end{equation*}
-\begin{equation*}
-r_M=\frac{T}{t}-1=4 
-\end{equation*}
-
-
-Now, to estimate the elastoplastic solution, we resolve a system of two equations:
-\begin{equation*} 
-\left\{ \begin{aligned} 
-\varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]
-\frac{\dfrac{\sigma_0}{E}-\varepsilon} {\sigma_0-\sigma} &= -\frac{r_M}{E} 
-\end{aligned} \right.
-\end{equation*}
-The elastoplastic solution found is :  $\sigma=97.2\mathrm{MPa}$ and $\varepsilon=0.156 \%$. \\
-The elastoplastic solution found by MSC Marc: $\sigma_{Marc}=95.85\mathrm{MPa}$ and $\varepsilon_{Marc}=0.16 \%$.
-
-
-\newpage
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\textbf{Point D:} \\
-For point D, we considered:
-\begin{equation*}
-u=27.591mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{64}=2.421875 ~\mathrm{GPa}.
-\end{equation*}
-\begin{equation*}
-k_{spring}=\frac{E_{spring} \times S_{spring}}{L_{spring}}=12.319 \frac{kN}{mm} \ \ \ \ \ \ \text{;} \ \ \ \ k_{total}=\frac{1}{\frac{1}{k_{spring}}+\frac{1}{k_{section}}}=11.595 \frac{kN}{mm}.
-\end{equation*}
-
-\underline{Common section:} \\
-\begin{equation*}
-\sigma_{0,section} = \frac{k_{total} \times u}{S} = \frac{11.595 kN/mm  \times  27.591mm}{2543.3 mm^2}=126~\mathrm{MPa}
-\end{equation*}
-\begin{equation*}
-t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\varepsilon_0^p(\sigma_0)}=\frac{\frac{126\mathrm{MPa}}{155\mathrm{GPa}}}{0.01\left( \frac{126\mathrm{MPa}}{1.198 \times 106\mathrm{MPa}} \right)^{\frac{1}{0.1125}}}=0.087
-\end{equation*}
-
-
-
-\underline{Spring:} \\
-\begin{equation*}
-\sigma_{0,spring} = \frac{k_{total} \times u}{S_{spring}} = \frac{11.595 kN/mm  \times  27.591mm}{5086.66 mm^2}=63~\mathrm{MPa}
-\end{equation*}
-\begin{equation*}
-1/t = 0
-\end{equation*}
-
-
-Global resilience and the elastic follow-up factor:
-\begin{equation*}
-T=\frac{\frac{\sigma_{0,section}^2}{E} \times S \times L+\frac{\sigma_{0,spring}^2}{E/64} \times S_{spring} \times L_{spring}}{\sigma_{0,section} \times \varepsilon_M^p(\sigma_{0,section}) \times L \times S}=1.481
-\end{equation*}
-\begin{equation*}
-r_M=\frac{T}{t}-1=16 
-\end{equation*}
-
-
-Now, to estimate the elastoplastic solution, we resolve a system of two equations:
-\begin{equation*} 
-\left\{ \begin{aligned} 
-\varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]
-\frac{\dfrac{\sigma_0}{E}-\varepsilon} {\sigma_0-\sigma} &= -\frac{r_M}{E} 
-\end{aligned} \right.
-\end{equation*}
-The elastoplastic solution found is :  $\sigma=106.66\mathrm{MPa}$ and $\varepsilon=0.281 \%$. \\
-The elastoplastic solution found by MSC Marc: $\sigma_{Marc}=106.7\mathrm{MPa}$ and $\varepsilon_{Marc}=0.283 \%$.
-
-
-
-\newpage
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\textbf{Point B:} \\
-For point B, we considered:
-\begin{equation*}
-u=4.869mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{8}=19.375 ~\mathrm{GPa}.
-\end{equation*}
-\begin{equation*}
-k_{spring}=\frac{E_{spring} \times S_{spring}}{L_{spring}}=98.554 \frac{kN}{mm} \ \ \ \ \ \ \text{;} \ \ \ \ k_{total}=\frac{1}{\frac{1}{k_{spring}}+\frac{1}{k_{section}}}=65.703 \frac{kN}{mm}.
-\end{equation*}
-
-\underline{Common section:} \\
-\begin{equation*}
-\sigma_{0,section} = \frac{k_{total} \times u}{S} = \frac{65.703 kN/mm  \times  4.869mm}{2543.3 mm^2}=126~\mathrm{MPa}
-\end{equation*}
-\begin{equation*}
-t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\varepsilon_0^p(\sigma_0)}=\frac{\frac{126\mathrm{MPa}}{155\mathrm{GPa}}}{0.01\left( \frac{126\mathrm{MPa}}{1.198 \times 106\mathrm{MPa}} \right)^{\frac{1}{0.1125}}}=0.087
-\end{equation*}
-
-
-
-\underline{Spring:} \\
-\begin{equation*}
-\sigma_{0,spring} = \frac{k_{total} \times u}{S_{spring}} = \frac{65.703 kN/mm  \times  4.869mm}{5086.66 mm^2}=63~\mathrm{MPa}
-\end{equation*}
-\begin{equation*}
-1/t = 0
-\end{equation*}
-
-
-Global resilience and the elastic follow-up factor:
-\begin{equation*}
-T=\frac{\frac{\sigma_{0,section}^2}{E} \times S \times L+\frac{\sigma_{0,spring}^2}{E/8} \times S_{spring} \times L_{spring}}{\sigma_{0,section} \times \varepsilon_M^p(\sigma_{0,section}) \times L \times S}=0.261
-\end{equation*}
-\begin{equation*}
-r_M=\frac{T}{t}-1=2
-\end{equation*}
-
-
-Now, to estimate the elastoplastic solution, we resolve a system of two equations:
-\begin{equation*} 
-\left\{ \begin{aligned} 
-\varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]
-\frac{\dfrac{\sigma_0}{E}-\varepsilon} {\sigma_0-\sigma} &= -\frac{r_M}{E} 
-\end{aligned} \right.
-\end{equation*}
-The elastoplastic solution found is :  $\sigma=93.143\mathrm{MPa}$ and $\varepsilon=0.124 \%$. \\
-The elastoplastic solution found by MSC Marc: $\sigma_{Marc}=90.3\mathrm{MPa}$ and $\varepsilon_{Marc}=0.13 \%$.
-
-\newpage
 
 \section{\texorpdfstring{}{Appendix \thesection: }Definition of elastic follow-up factor}
 \label{ApdxB}
@@ -2251,6 +2111,223 @@ For practical use, Roche considers the factor $2(1+\nu)/3$ sufficiently close to
 %The close agreement between the closed-form analytical bound $r_{\max}=2.63$ and the production-code result ($r_M=2.627$) constitutes an independent, purely analytical validation of the code's implementation of the RCC-MRx elastic follow-up factor and abatement coefficient, on a case entirely decoupled from the elbow ovalisation and shell-modelling effects discussed above.
 
 
+
+
+
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section{\texorpdfstring{}{Appendix \thesection: }Applications of Roche's method}
+\label{application_roche}
+
+The numerical examples below are retained for traceability. Their tabulated inputs, resilience expressions and units require reconciliation before the results are used.
+
+In this section, the parametric analysis of spring stiffness (Figure~\ref{fig:parametric-EFU}) is revisited, but this time the elastic follow-up is quantified using the factor \(r_M\). Because Beam~3 behaves primarily in axial loading, the first approach proposed by Roland L. Roche, presented in §\ref{sec:firstApproach}, is used here. \\
+
+The spring has a different effective Young's modulus from the common section. The calculations therefore use the general energy-weighted definition \(T=\int \sigma_0\varepsilon_0 A\,ds/\int \sigma_0\varepsilon_0^p A\,ds\), with \(\varepsilon_0=\sigma_0/E_{\mathrm{local}}\), rather than the homogeneous-modulus form of Eq.~\eqref{eq:Tglobal}.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.65\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thick] (0,0) -- (0,1.4);
+\foreach \y in {0.1,0.3,...,1.3}
+  \draw[thin] (0,\y) -- (-0.25,\y-0.18);
+\draw[thick] (0,0.3) rectangle (4.4,1.1);
+\draw[thick] (4.4,0.1) rectangle (7,1.3);
+\node at (2.2,0.7) {Common section};
+\node at (5.7,0.7) {Spring};
+\draw[->,thick] (7,0.7) -- (8.8,0.7);
+\node[anchor=west] at (8.9,0.7) {$\mathbf{u}$};
+\node[anchor=north west] at (7.15,0.32) {\small (imposed displacement)};
+
+\node[align=center,anchor=north] at (2.2,-0.25) {%
+  $E=155\ \mathrm{GPa}$\\[5pt]
+  $S=2543.3\ \mathrm{mm^2}$\\[5pt]
+  $L=2\ \mathrm{m}$\\[5pt]
+  $k=\dfrac{ES}{L}=197\ \mathrm{kN/mm}$\\[9pt]
+  Ramberg--Osgood:\\[4pt]
+  $n_0=0.1125$\\[4pt]
+  $C_0=1.198$\\[4pt]
+  $R_{p0.2,\mathrm{mean}}=106\ \mathrm{MPa}$};
+\node[align=center,anchor=north] at (6.6,-0.25) {%
+  $E_{\mathrm{spring}}$ (variable parameter)\\[5pt]
+  $S_{\mathrm{spring}}=2S\simeq 5086.66\ \mathrm{mm^2}$\\[5pt]
+  $L_{\mathrm{spring}}=1\ \mathrm{m}$\\[5pt]
+  $k_{\mathrm{spring}}=
+    \dfrac{E_{\mathrm{spring}}S_{\mathrm{spring}}}{L_{\mathrm{spring}}}$\\[9pt]
+  Purely elastic};
+\end{tikzpicture}%
+}
+\caption{Parametric analysis on beam 3}
+\label{fig:rm-graphical-overview}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\textbf{Point SP:} \\
+For point SP, we considered:
+\begin{equation*}
+u=8.115mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{16}=9.688 ~\mathrm{GPa}.
+\end{equation*}
+\begin{equation*}
+k_{spring}=\frac{E_{spring} \times S_{spring}}{L_{spring}}=49.277 \frac{kN}{mm} \ \ \ \ \ \ \text{;} \ \ \ \ k_{total}=\frac{1}{\frac{1}{k_{spring}}+\frac{1}{k_{section}}}=39.422 \frac{kN}{mm}.
+\end{equation*}
+
+\underline{Common section:}
+\begin{equation*}
+\sigma_{0,section} = \frac{k_{total} \times u}{S} = \frac{39.422 kN/mm  \times  8.115mm}{2543.3 mm^2}=126~\mathrm{MPa}
+\end{equation*}
+\begin{equation*}
+t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\varepsilon_0^p(\sigma_0)}=\frac{\frac{126\mathrm{MPa}}{155\mathrm{GPa}}}{0.01\left( \frac{126\mathrm{MPa}}{1.198 \times 106\mathrm{MPa}} \right)^{\frac{1}{0.1125}}}=0.087
+\end{equation*}
+
+
+
+\underline{Spring:} 
+\begin{equation*}
+\sigma_{0,spring} = \frac{k_{total} \times u}{S_{spring}} = \frac{39.422 kN/mm  \times  8.115mm}{5086.66 mm^2}=63~\mathrm{MPa}
+\end{equation*}
+\begin{equation*}
+1/t = 0
+\end{equation*}
+
+
+Global resilience and the elastic follow-up factor:
+\begin{equation*}
+T=\frac{\frac{\sigma_{0,section}^2}{E} \times S \times L+\frac{\sigma_{0,spring}^2}{E/16} \times S_{spring} \times L_{spring}}{\sigma_{0,section} \times \varepsilon_M^p(\sigma_{0,section}) \times L \times S}=0.436
+\end{equation*}
+\begin{equation*}
+r_M=\frac{T}{t}-1=4 
+\end{equation*}
+
+
+Now, to estimate the elastoplastic solution, we resolve a system of two equations:
+\begin{equation*} 
+\left\{ \begin{aligned} 
+\varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]
+\frac{\dfrac{\sigma_0}{E}-\varepsilon} {\sigma_0-\sigma} &= -\frac{r_M}{E} 
+\end{aligned} \right.
+\end{equation*}
+The elastoplastic solution found is :  $\sigma=97.2\mathrm{MPa}$ and $\varepsilon=0.156 \%$. \\
+The elastoplastic solution found by MSC Marc: $\sigma_{Marc}=95.85\mathrm{MPa}$ and $\varepsilon_{Marc}=0.16 \%$.
+
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\textbf{Point D:} \\
+For point D, we considered:
+\begin{equation*}
+u=27.591mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{64}=2.421875 ~\mathrm{GPa}.
+\end{equation*}
+\begin{equation*}
+k_{spring}=\frac{E_{spring} \times S_{spring}}{L_{spring}}=12.319 \frac{kN}{mm} \ \ \ \ \ \ \text{;} \ \ \ \ k_{total}=\frac{1}{\frac{1}{k_{spring}}+\frac{1}{k_{section}}}=11.595 \frac{kN}{mm}.
+\end{equation*}
+
+\underline{Common section:} \\
+\begin{equation*}
+\sigma_{0,section} = \frac{k_{total} \times u}{S} = \frac{11.595 kN/mm  \times  27.591mm}{2543.3 mm^2}=126~\mathrm{MPa}
+\end{equation*}
+\begin{equation*}
+t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\varepsilon_0^p(\sigma_0)}=\frac{\frac{126\mathrm{MPa}}{155\mathrm{GPa}}}{0.01\left( \frac{126\mathrm{MPa}}{1.198 \times 106\mathrm{MPa}} \right)^{\frac{1}{0.1125}}}=0.087
+\end{equation*}
+
+
+
+\underline{Spring:} \\
+\begin{equation*}
+\sigma_{0,spring} = \frac{k_{total} \times u}{S_{spring}} = \frac{11.595 kN/mm  \times  27.591mm}{5086.66 mm^2}=63~\mathrm{MPa}
+\end{equation*}
+\begin{equation*}
+1/t = 0
+\end{equation*}
+
+
+Global resilience and the elastic follow-up factor:
+\begin{equation*}
+T=\frac{\frac{\sigma_{0,section}^2}{E} \times S \times L+\frac{\sigma_{0,spring}^2}{E/64} \times S_{spring} \times L_{spring}}{\sigma_{0,section} \times \varepsilon_M^p(\sigma_{0,section}) \times L \times S}=1.481
+\end{equation*}
+\begin{equation*}
+r_M=\frac{T}{t}-1=16 
+\end{equation*}
+
+
+Now, to estimate the elastoplastic solution, we resolve a system of two equations:
+\begin{equation*} 
+\left\{ \begin{aligned} 
+\varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]
+\frac{\dfrac{\sigma_0}{E}-\varepsilon} {\sigma_0-\sigma} &= -\frac{r_M}{E} 
+\end{aligned} \right.
+\end{equation*}
+The elastoplastic solution found is :  $\sigma=106.66\mathrm{MPa}$ and $\varepsilon=0.281 \%$. \\
+The elastoplastic solution found by MSC Marc: $\sigma_{Marc}=106.7\mathrm{MPa}$ and $\varepsilon_{Marc}=0.283 \%$.
+
+
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\textbf{Point B:} \\
+For point B, we considered:
+\begin{equation*}
+u=4.869mm \ \ \ \ \ \ \text{;} \ \ \ \ E_{spring}=\frac{E}{8}=19.375 ~\mathrm{GPa}.
+\end{equation*}
+\begin{equation*}
+k_{spring}=\frac{E_{spring} \times S_{spring}}{L_{spring}}=98.554 \frac{kN}{mm} \ \ \ \ \ \ \text{;} \ \ \ \ k_{total}=\frac{1}{\frac{1}{k_{spring}}+\frac{1}{k_{section}}}=65.703 \frac{kN}{mm}.
+\end{equation*}
+
+\underline{Common section:} \\
+\begin{equation*}
+\sigma_{0,section} = \frac{k_{total} \times u}{S} = \frac{65.703 kN/mm  \times  4.869mm}{2543.3 mm^2}=126~\mathrm{MPa}
+\end{equation*}
+\begin{equation*}
+t_{section} = \frac{\varepsilon_0(x)}{\varepsilon_0^p(x)}=\frac{\sigma_0/E}{\varepsilon_0^p(\sigma_0)}=\frac{\frac{126\mathrm{MPa}}{155\mathrm{GPa}}}{0.01\left( \frac{126\mathrm{MPa}}{1.198 \times 106\mathrm{MPa}} \right)^{\frac{1}{0.1125}}}=0.087
+\end{equation*}
+
+
+
+\underline{Spring:} \\
+\begin{equation*}
+\sigma_{0,spring} = \frac{k_{total} \times u}{S_{spring}} = \frac{65.703 kN/mm  \times  4.869mm}{5086.66 mm^2}=63~\mathrm{MPa}
+\end{equation*}
+\begin{equation*}
+1/t = 0
+\end{equation*}
+
+
+Global resilience and the elastic follow-up factor:
+\begin{equation*}
+T=\frac{\frac{\sigma_{0,section}^2}{E} \times S \times L+\frac{\sigma_{0,spring}^2}{E/8} \times S_{spring} \times L_{spring}}{\sigma_{0,section} \times \varepsilon_M^p(\sigma_{0,section}) \times L \times S}=0.261
+\end{equation*}
+\begin{equation*}
+r_M=\frac{T}{t}-1=2
+\end{equation*}
+
+
+Now, to estimate the elastoplastic solution, we resolve a system of two equations:
+\begin{equation*} 
+\left\{ \begin{aligned} 
+\varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]
+\frac{\dfrac{\sigma_0}{E}-\varepsilon} {\sigma_0-\sigma} &= -\frac{r_M}{E} 
+\end{aligned} \right.
+\end{equation*}
+The elastoplastic solution found is :  $\sigma=93.143\mathrm{MPa}$ and $\varepsilon=0.124 \%$. \\
+The elastoplastic solution found by MSC Marc: $\sigma_{Marc}=90.3\mathrm{MPa}$ and $\varepsilon_{Marc}=0.13 \%$.
+
+\newpage
 
 \newpage
 
