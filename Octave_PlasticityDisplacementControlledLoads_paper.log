@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  18 DEC 2026 22:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  20 DEC 2026 19:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -848,7 +848,7 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \@float@everytoks=\toks49
 \@floatcapt=\box87
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 36.
+Package hyperref Info: Option `colorlinks' set `true' on input line 47.
 
 Package siunitx Info: Option "detect-all" has been deprecated in this release.
 (siunitx)             
@@ -859,35 +859,41 @@ Package siunitx Info: Option "detect-all" has been deprecated in this release.
 (siunitx)             as a replacement.
 
 Package translations Info: No language package found. I am going to use `englis
-h' as default language. on input line 63.
+h' as default language. on input line 74.
 
 (c:/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count374
 )
-(./Octave_PlasticityDisplacementControlledLoads_paper.aux)
+(./Octave_PlasticityDisplacementControlledLoads_paper.aux
+
+LaTeX Warning: Label `fig:VM_elastic' multiply defined.
+
+
+LaTeX Warning: Label `sub@fig:VM_elastic' multiply defined.
+
+)
 \openout1 = `Octave_PlasticityDisplacementControlledLoads_paper.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-
-(c:/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+ (c:/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count375
 \scratchdimen=\dimen332
@@ -943,19 +949,19 @@ e
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring ON on input line 63.
+Package hyperref Info: Link coloring ON on input line 74.
 (./Octave_PlasticityDisplacementControlledLoads_paper.out)
 (./Octave_PlasticityDisplacementControlledLoads_paper.out)
 \@outlinefile=\write4
 \openout4 = `Octave_PlasticityDisplacementControlledLoads_paper.out'.
 
-LaTeX Info: Redefining \microtypecontext on input line 63.
-Package microtype Info: Applying patch `item' on input line 63.
-Package microtype Info: Applying patch `toc' on input line 63.
-Package microtype Info: Applying patch `eqnum' on input line 63.
-Package microtype Info: Applying patch `footnote' on input line 63.
-Package microtype Info: Applying patch `verbatim' on input line 63.
-LaTeX Info: Redefining \microtypesetup on input line 63.
+LaTeX Info: Redefining \microtypecontext on input line 74.
+Package microtype Info: Applying patch `item' on input line 74.
+Package microtype Info: Applying patch `toc' on input line 74.
+Package microtype Info: Applying patch `eqnum' on input line 74.
+Package microtype Info: Applying patch `footnote' on input line 74.
+Package microtype Info: Applying patch `verbatim' on input line 74.
+LaTeX Info: Redefining \microtypesetup on input line 74.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -977,7 +983,7 @@ File: translations-basic-dictionary-english.trsl (english translation file `tra
 nslations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `english'. on input line 63.
+or `english'. on input line 74.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: longtable package is loaded.
@@ -990,9 +996,9 @@ Package caption Info: End \AtBeginDocument code.
 Package pgfplots Warning: running in backwards compatibility mode (unsuitable t
 ick labels; missing features). Consider writing \pgfplotsset{compat=1.18} into 
 your preamble.
- on input line 63.
+ on input line 74.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 65.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 76.
 
 (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
@@ -1000,7 +1006,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (c:/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 65.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 76.
 
 
 (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -1014,15 +1020,15 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}] [2
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 140--141
+Underfull \hbox (badness 10000) in paragraph at lines 153--154
 
  []
 
-<figures/Modele-visuel-bis_01.png, id=182, 1367.8603pt x 691.08188pt>
+<figures/Modele-visuel-bis_01.png, id=174, 1367.8603pt x 691.08188pt>
 File: figures/Modele-visuel-bis_01.png Graphic file (type png)
 <use figures/Modele-visuel-bis_01.png>
 Package pdftex.def Info: figures/Modele-visuel-bis_01.png  used on input line 1
-45.
+58.
 (pdftex.def)             Requested size: 386.95897pt x 195.49461pt.
 [3
 
@@ -1030,38 +1036,38 @@ Package pdftex.def Info: figures/Modele-visuel-bis_01.png  used on input line 1
  <./figures/Modele-visuel-bis_01.png>] [4] [5] [6
 
 ]
-<figures/beam1ok.png, id=244, 777.50475pt x 481.8pt>
+<figures/beam1ok.png, id=236, 777.50475pt x 481.8pt>
 File: figures/beam1ok.png Graphic file (type png)
 <use figures/beam1ok.png>
-Package pdftex.def Info: figures/beam1ok.png  used on input line 496.
+Package pdftex.def Info: figures/beam1ok.png  used on input line 521.
 (pdftex.def)             Requested size: 193.47578pt x 119.89098pt.
-<figures/beam2ok.png, id=245, 793.16325pt x 396.88275pt>
+<figures/beam2ok.png, id=237, 793.16325pt x 396.88275pt>
 File: figures/beam2ok.png Graphic file (type png)
 <use figures/beam2ok.png>
-Package pdftex.def Info: figures/beam2ok.png  used on input line 504.
+Package pdftex.def Info: figures/beam2ok.png  used on input line 529.
 (pdftex.def)             Requested size: 193.47578pt x 96.81018pt.
-<figures/beam3ok.png, id=246, 831.70724pt x 427.5975pt>
+<figures/beam3ok.png, id=238, 831.70724pt x 427.5975pt>
 File: figures/beam3ok.png Graphic file (type png)
 <use figures/beam3ok.png>
-Package pdftex.def Info: figures/beam3ok.png  used on input line 512.
+Package pdftex.def Info: figures/beam3ok.png  used on input line 537.
 (pdftex.def)             Requested size: 290.22107pt x 149.21117pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 522--523
+Underfull \hbox (badness 10000) in paragraph at lines 547--548
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 524--525
+Underfull \hbox (badness 10000) in paragraph at lines 549--550
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 589--590
+Underfull \hbox (badness 10000) in paragraph at lines 614--615
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 591--593
+Underfull \hbox (badness 10000) in paragraph at lines 616--618
 
  []
 
@@ -1070,142 +1076,150 @@ Underfull \hbox (badness 10000) in paragraph at lines 591--593
 [9]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 700.
+(hyperref)                removing `math shift' on input line 725.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 700.
+(hyperref)                removing `subscript' on input line 725.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 700.
+(hyperref)                removing `math shift' on input line 725.
 
 [10
 
 ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 799.
+(hyperref)                removing `math shift' on input line 824.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 799.
+(hyperref)                removing `math shift' on input line 824.
 
 [11] [12]
-<figures/FEA_model.png, id=327, 425.1885pt x 369.17924pt>
+<figures/FEA_model.png, id=318, 425.1885pt x 369.17924pt>
 File: figures/FEA_model.png Graphic file (type png)
 <use figures/FEA_model.png>
-Package pdftex.def Info: figures/FEA_model.png  used on input line 974.
+Package pdftex.def Info: figures/FEA_model.png  used on input line 999.
 (pdftex.def)             Requested size: 224.91727pt x 195.29227pt.
-<figures/Beam piping model.png, id=328, 606.01407pt x 472.01344pt>
+<figures/Beam piping model.png, id=319, 606.01407pt x 472.01344pt>
 File: figures/Beam piping model.png Graphic file (type png)
 <use figures/Beam piping model.png>
-Package pdftex.def Info: figures/Beam piping model.png  used on input line 981.
-
+Package pdftex.def Info: figures/Beam piping model.png  used on input line 1006
+.
 (pdftex.def)             Requested size: 251.52443pt x 195.91074pt.
  [13
 
  <./figures/FEA_model.png> <./figures/Beam piping model.png>]
-<figures/mesh.png, id=347, 1052.13075pt x 490.2315pt>
+<figures/mesh.png, id=339, 1052.13075pt x 490.2315pt>
 File: figures/mesh.png Graphic file (type png)
 <use figures/mesh.png>
-Package pdftex.def Info: figures/mesh.png  used on input line 1041.
-(pdftex.def)             Requested size: 396.63496pt x 184.80879pt.
-<figures/Displacement-Marc-final.png, id=354, 124.3044pt x 158.0304pt>
+Package pdftex.def Info: figures/mesh.png  used on input line 1066.
+(pdftex.def)             Requested size: 290.22107pt x 135.22176pt.
+
+[14 <./figures/Mesh.png>]
+<figures/Displacement-Marc-final.png, id=353, 124.3044pt x 158.0304pt>
 File: figures/Displacement-Marc-final.png Graphic file (type png)
 <use figures/Displacement-Marc-final.png>
 Package pdftex.def Info: figures/Displacement-Marc-final.png  used on input lin
-e 1088.
+e 1113.
 (pdftex.def)             Requested size: 166.876pt x 212.16472pt.
-<figures/Displacement-PEPS-final.png, id=355, 138.5175pt x 193.6836pt>
+<figures/Displacement-PEPS-final.png, id=354, 138.5175pt x 193.6836pt>
 File: figures/Displacement-PEPS-final.png Graphic file (type png)
 <use figures/Displacement-PEPS-final.png>
 Package pdftex.def Info: figures/Displacement-PEPS-final.png  used on input lin
-e 1096.
+e 1121.
 (pdftex.def)             Requested size: 156.23314pt x 218.455pt.
-
-[14 <./figures/Mesh.png>] [15 <./figures/Displacement-Marc-final.png> <./figure
-s/Displacement-PEPS-final.png>]
-<figures/Ovalisation.png, id=376, 172.7253pt x 177.7842pt>
+ [15 <./figures/Displacement-Marc-final.png> <./figures/Displacement-PEPS-final
+.png>]
+<figures/Ovalisation.png, id=370, 172.7253pt x 177.7842pt>
 File: figures/Ovalisation.png Graphic file (type png)
 <use figures/Ovalisation.png>
-Package pdftex.def Info: figures/Ovalisation.png  used on input line 1178.
+Package pdftex.def Info: figures/Ovalisation.png  used on input line 1203.
 (pdftex.def)             Requested size: 145.11053pt x 149.3648pt.
- [16
-
- <./figures/Ovalisation.png>]
-<figures/Moment-distributions-PEPS.png, id=384, 571.38469pt x 300.3722pt>
+PGFPlots: reading {ovalisation2.txt}
+PGFPlots: reading {ovalisation2.txt}
+PGFPlots: reading {ovalisation2.txt}
+ [16 <./figures/Ovalisation.png>]
+<figures/Moment-distributions-PEPS.png, id=378, 571.38469pt x 300.3722pt>
 File: figures/Moment-distributions-PEPS.png Graphic file (type png)
 <use figures/Moment-distributions-PEPS.png>
 Package pdftex.def Info: figures/Moment-distributions-PEPS.png  used on input l
-ine 1205.
+ine 1354.
 (pdftex.def)             Requested size: 241.84843pt x 127.13628pt.
-<figures/All-sections-observation.png, id=387, 308.352pt x 178.266pt>
+<figures/All-sections-observation.png, id=381, 308.352pt x 178.266pt>
 File: figures/All-sections-observation.png Graphic file (type png)
 <use figures/All-sections-observation.png>
 Package pdftex.def Info: figures/All-sections-observation.png  used on input li
-ne 1214.
+ne 1363.
 (pdftex.def)             Requested size: 241.84843pt x 139.81941pt.
  [17
 
  <./figures/Moment-distributions-PEPS.png> <./figures/All-sections-observation.
 png>]
-[18]
-<figures/VM-sectionR-Elastoplastic-Marc.png, id=421, 707.808pt x 416.319pt>
-File: figures/VM-sectionR-Elastoplastic-Marc.png Graphic file (type png)
-<use figures/VM-sectionR-Elastoplastic-Marc.png>
-Package pdftex.def Info: figures/VM-sectionR-Elastoplastic-Marc.png  used on in
-put line 1303.
-(pdftex.def)             Requested size: 241.84843pt x 142.25171pt.
- [19 <./figures/VM-sectionR-Elastoplastic-Marc.png>]
-<figures/VM-sectionR-Elastic-Marc.png, id=436, 708.465pt x 476.325pt>
-File: figures/VM-sectionR-Elastic-Marc.png Graphic file (type png)
-<use figures/VM-sectionR-Elastic-Marc.png>
-Package pdftex.def Info: figures/VM-sectionR-Elastic-Marc.png  used on input li
-ne 1365.
-(pdftex.def)             Requested size: 193.47578pt x 130.07762pt.
-<figures/45degree-AllPoints.png, id=441, 883.446pt x 438.876pt>
-File: figures/45degree-AllPoints.png Graphic file (type png)
-<use figures/45degree-AllPoints.png>
-Package pdftex.def Info: figures/45degree-AllPoints.png  used on input line 138
-1.
-(pdftex.def)             Requested size: 193.47578pt x 96.11102pt.
- [20 <./figures/VM-sectionR-Elastic-Marc.png>] [21 <./figures/45degree-AllPoint
-s.png>] [22
+[18] [19] (./Elastic-VM-stresses-sectionR.tex)
+(./Elastoplastic-VM-stresses-sectionR.tex) [20]
+<figures/fig_nuages.pdf, id=437, 469.47046pt x 182.09764pt>
+File: figures/fig_nuages.pdf Graphic file (type pdf)
+<use figures/fig_nuages.pdf>
+Package pdftex.def Info: figures/fig_nuages.pdf  used on input line 1561.
+(pdftex.def)             Requested size: 386.95897pt x 150.0907pt.
 
-] [23
+Overfull \hbox (8.3313pt too wide) detected at line 1580
+ \T1/cmr/m/n/10 % 
+ []
+
+
+Overfull \hbox (8.3313pt too wide) detected at line 1581
+ \T1/cmr/m/n/10 % 
+ []
+
+
+Overfull \hbox (8.3313pt too wide) detected at line 1582
+ \T1/cmr/m/n/10 % 
+ []
+
+
+Overfull \hbox (8.3313pt too wide) detected at line 1583
+ \T1/cmr/m/n/10 % 
+ []
+
+[21 <./figures/fig_nuages.pdf>] [22] [23
+
+] [24
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 1617--1618
+Underfull \hbox (badness 10000) in paragraph at lines 1895--1896
 
  []
 
-[24
+[25
 
-] [25] [26] [27] [28]
-Underfull \hbox (badness 10000) in paragraph at lines 2139--2140
-
- []
-
-[29
-
-] [30]
-Underfull \hbox (badness 10000) in paragraph at lines 2241--2242
+] [26] [27] [28] [29]
+Underfull \hbox (badness 10000) in paragraph at lines 2414--2415
 
  []
 
+[30
 
-Underfull \hbox (badness 10000) in paragraph at lines 2251--2252
+]
+Underfull \hbox (badness 10000) in paragraph at lines 2506--2507
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2516--2517
 
  []
 
 [31]
-Underfull \hbox (badness 10000) in paragraph at lines 2292--2293
+Underfull \hbox (badness 10000) in paragraph at lines 2557--2558
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2302--2303
+Underfull \hbox (badness 10000) in paragraph at lines 2567--2568
 
  []
 
@@ -1223,27 +1237,20 @@ L3 programming layer <2026-03-20>
  ***********
 
 
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+LaTeX Warning: There were multiply-defined labels.
 
-
-Package rerunfilecheck Warning: File `Octave_PlasticityDisplacementControlledLo
-ads_paper.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `Octave_PlasticityDisplacementContro
-lledLoads_paper.out':
-(rerunfilecheck)             Before: FA673E1EE5BE77A6A5CFD2FA0A4F6136;8138
-(rerunfilecheck)             After:  EB3E7EC59E4AAE4A81F89E4E16746D7F;8227.
+Package rerunfilecheck Info: File `Octave_PlasticityDisplacementControlledLoads
+_paper.out' has not changed.
+(rerunfilecheck)             Checksum: 4E39F93363AF6FC5DC380F18D543996E;8032.
  ) 
 Here is how much of TeX's memory you used:
- 40427 strings out of 467349
- 952629 string characters out of 5419862
- 3012308 words of memory out of 5000000
- 68488 multiletter control sequences out of 15000+600000
- 662008 words of font info for 250 fonts, out of 8000000 for 9000
+ 41159 strings out of 467349
+ 968462 string characters out of 5419862
+ 3055780 words of memory out of 5000000
+ 69214 multiletter control sequences out of 15000+600000
+ 661926 words of font info for 248 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,19n,118p,1241b,2239s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,21n,118p,1241b,2473s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/tex
 live/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texlive/2026
 /texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2026/texmf-di
@@ -1275,10 +1282,10 @@ uper/sfrm1000.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1
 :/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb><c:/texlive/
 2026/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb>
 Output written on Octave_PlasticityDisplacementControlledLoads_paper.pdf (33 pa
-ges, 2600220 bytes).
+ges, 1748119 bytes).
 PDF statistics:
- 795 PDF objects out of 1000 (max. 8388607)
- 630 compressed objects within 7 object streams
- 158 named destinations out of 1000 (max. 500000)
- 66408 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 848 PDF objects out of 1000 (max. 8388607)
+ 643 compressed objects within 7 object streams
+ 160 named destinations out of 1000 (max. 500000)
+ 66382 words of extra memory for PDF output out of 74296 (max. 10000000)
 
