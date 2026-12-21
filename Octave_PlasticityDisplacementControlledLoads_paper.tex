@@ -1345,12 +1345,46 @@ On the other hand, the deformed shapes predicted by the elastic and elastoplasti
 \subsection{Observations and discussions}
 \label{sec:discussion}
 
+Following the RCC-MRx rules summarized in Section~\ref{sec:rccmrx}, PEPS determines a global (maximum) monotonic elastic follow-up factor of $r_M=2.641$. The regulatory abatement coefficient $g$ is then calculated in accordance with RCC-MRx RB 3651.1131 (Eq.~\ref{eq:gfull}), yielding $g=0.323$, which is applied uniformly throughout the entire model. As discussed in Section~\ref{sec:g_regulatory}, RCC-MRx requires the maximum elastic follow-up factor $r_M$ to be retained to satisfy Kachanov's proportional-stress assumption, in accordance with Roche's methodology (see Appendix~\ref{ApdxB}). However, it also prescribes the abatement of the elastic stresses to a specified stress level, $\sigma = \min\left(2,S^{},\frac{(R_{p0.2}){\mathrm{moy}}}{(R{p0.2}){\min}},, (R_m){\min}\right)$, where $S^{} = \alpha \left[ 0.426,(R_{p0.2}){\min}(\theta_m) + 0.032,(R_m){\min}(\theta_m) \right]$. This procedure is incorporated into the formulation of the abatement coefficient $g$ (Eq.~\ref{eq:gfull}), which is subsequently used in the assessment of $\overline{s_m+s_b}$ stresses (Eq.~\ref{eq:sm+sb}) against excessive deformation and plastic instability, with allowable stresses directly linked to the prescribed stress level $S^{*}$. This calculation procedure is defined and applied within the RCC-MRx regulatory framework for the assessment of type-P damage modes in piping systems.
 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/g_RCC_MRx_cropped2.pdf}
+\caption{Regulatory abatement procedure prescribed by RCC-MRx RB 3651.1132.}
+\label{fig:abatement_regulatory}
+\end{figure}
+
+
+
+
+
+
+In the context of the present benchmark, the objective is not to reassess the regulatory aspects associated with the abatement coefficient $g$ in RCC-MRx, but rather to evaluate the calculation methodology proposed by Roche. To this end, a "re-abatement" procedure is introduced based on the elastoplastic stresses predicted by Roche's method, with a new formulation of the abatement coefficient $g_{\mathrm{RCC-MRx,re-abated}}$ detailed in Section~\ref{sec:re-abated g}. Unlike the regulatory abatement coefficient $g$, which is based on a prescribed stress level, the re-abated coefficient $g_{\mathrm{RCC-MRx,re-abated}}$ reduces the elastic stresses to the elastoplastic stress levels estimated by Roche's method. Consequently, $g_{\mathrm{RCC-MRx,re-abated}}$ becomes a local coefficient defined for each cross-section and is used as an alternative to the regulatory abatement coefficient $g$ in the analyses presented in Sections~\ref{sec:local_observation} and~\ref{sec:global-indicators}.
+
+\vspace{1cm}
+
+Excessive deformation and plastic instability are global failure modes. However, plastic deformation may develop locally, affecting specific cross-sections or regions within individual cross-sections. Therefore, the analysis considers multiple cross-sections and several points within each cross-section, as described in Section~\ref{sec:selection_analysis_points}.
+
+\vspace{1cm}
+
+
+To enable a quantitative comparison with the re-abated coefficient $g_{\mathrm{RCC-MRx,re-abated}}$, several stress and moment ratios are defined at different scales, ranging from local to global, based on the elastic and elastoplastic solutions obtained from the Marc models presented in Sections~\ref{sec:elastic-analysis} and~\ref{sec:elastoplastic-model}.
+
+\vspace{1cm}
+
+
+Finally, in conventional pressure equipment analysis, stress linearization is commonly employed as part of the assessment methodologies prescribed by design codes to separate membrane, bending, and nonlinear stress components. However, the formulation of shell element 75 assumes a linear strain distribution through the thickness, such that each component of the stress tensor varies linearly through the thickness in the elastic analysis. Consequently, additional stress linearization through the thickness would be redundant. Moreover, the present benchmark aims to establish a direct quantitative relationship between the elastic and elastoplastic solutions, whereas stress linearization is not conventionally applied to elastoplastic analyses. For these reasons, the present benchmark uses von Mises stresses and other observation parameters, rather than linearized stresses.
+
+
+
+\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Selection of Cross-Sections for Analysis}
+\label{sec:selection_analysis_points}
 
-Due to thermal expansion and the constraints imposed by the anchors, bending moments develop throughout the piping system, as predicted by the PEPS linear model and illustrated below.
+Due to thermal expansion and the constraints imposed by the anchors, bending moments develop throughout the piping system, as predicted by the PEPS linear model and illustrated in Figure~\ref{fig:Moments_PEPS}.
 
 
 \begin{figure}[htbp]
@@ -1360,29 +1394,28 @@ Due to thermal expansion and the constraints imposed by the anchors, bending mom
 \label{fig:Moments_PEPS}
 \end{figure}
 
-As shown in Figure~\ref{fig:Moments_PEPS}, the moments are highest at the anchors and progressively decrease towards the elbow before increasing again within the elbow sections due to structural symmetry.  Consequently, the stresses are highest near the anchors and within the elbow sections due to ovalization, as shown in Figure~\ref{fig:18_sections}. To examine the stress distribution in greater detail, 18 cross-sections were selected between the anchor and the midsection of the elbow.
-Section A is located 0.15~m from the anchor. Sections A through L are spaced at regular intervals of 0.15~m. Sections N through R are located at angular positions of 0°, 11.25°, 22.5°, 33.75°, and 45° along the elbow, respectively. Section M is located in the straight pipe, 0.12~m from Section L. Due to the symmetry of the model geometry and applied loads, the mechanical response of the other half of the model is expected to be similar to that observed in these 18 cross-sections. 
+As shown in Figure~\ref{fig:Moments_PEPS}, the bending moments reach their maximum values at the anchors and progressively decrease towards the elbow, before increasing again within the elbow region due to structural symmetry. Consequently, the highest stresses occur near the anchors and within the elbow region, where ovalization contributes to stress amplification, as illustrated in Figure~\ref{fig:18_sections}. 
+
+To examine the stress distribution in greater detail, 18 cross-sections were selected between the anchor and the elbow midsection. Section A is located 0.15~m from the anchor, while Sections A through L are spaced at regular intervals of 0.15~m. Section M is located in the straight pipe, 0.12~m from Section L. Sections N through R are positioned along the elbow at angular locations of 0°, 11.25°, 22.5°, 33.75°, and 45°, respectively. Due to the symmetry of the model geometry and applied loads, the mechanical response of the other half of the piping system is expected to be similar to that observed in the selected 18 cross-sections.
+
+
+No cross-section was selected directly at the anchor location due to the presence of boundary conditions and RBE2 links, which may influence the local stress distribution.
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.5\textwidth]{figures/All-sections-observation.png}
-\caption{Von-mises stress distribution in the top layer (11) of the elastoplastic analysis. Definition of 18 cross sections for post-analyses.}
+\caption{Von Mises stress distribution in the outermost layer (Layer 11) of the elastoplastic model, showing the locations of the 18 cross-sections selected for subsequent analysis.}
 \label{fig:18_sections}
 \end{figure}
 
-Excessive deformation and plastic instability are global failure modes. Therefore, the observations and analyses presented in this section are conducted across multiple cross-sections, from A to R, with 80 observation points uniformly distributed along the perimeter of each cross-section and across 11 layers through the shell thickness (see Figure~\ref{fig:80*11points}), to provide a global assessment. Additionally, local observations are presented to provide a more comprehensive understanding of the overall mechanical behavior of the analyzed sections.
-
-As discussed in Section~\ref{sec:elastoplastic-model}, the elbow region not only accommodates plastic deformation and high stresses but is also subjected to large displacements induced by the thermal expansion of the two long straight pipes. Furthermore, this region provides flexibility to the overall structure. Consequently, particular attention is given to Sections O to R, located within the elbow region.
-
-Due to the presence of boundary conditions and RBE2 links at the anchor location, no cross-section at the anchor was selected for analysis.
+The observations and analyses presented in this section are conducted across multiple cross-sections, from A to R, to provide a comprehensive assessment of the mechanical response. For each cross-section, 80 observation points are uniformly distributed along the circumference, with 11 layers through the shell thickness, as illustrated in Figure~\ref{fig:80*11points}. This arrangement enables both global assessments across multiple cross-sections and local investigations of stress distributions within individual cross-sections.
 
 
-\newpage
-
-\begin{figure}
+\begin{figure}[htbp]
 \centering
 
 \begin{tikzpicture}[
-scale=0.8,
+scale=0.75,
 line width=0.8pt
 ]
 
@@ -1441,9 +1474,18 @@ node[right,black] {Layer 1};
 \end{figure}
 
 
-In conventional pressure equipment analysis, stress linearization is commonly employed as part of the assessment methodologies prescribed by design codes to distinguish between global and local stress contributions. However, in the context of the present benchmark, the objective is to establish a direct quantitative relationship between the elastic and elastoplastic solutions. Furthermore, since stress linearization is not conventionally applied to elastoplastic analyses, this technique is not adopted in the present benchmark.
 
-Moreover, due to the assumption of a linear strain distribution through the thickness, inherent in the formulation of shell element 75, each component of the stress tensor varies linearly through the thickness in the elastic analysis. Consequently, performing an additional stress linearization through the thickness would be redundant. For these reasons, the present benchmark is based directly on von Mises stresses (and other obsservation parameters) rather than linearized stresses.
+
+
+
+As discussed in Section~\ref{sec:elastoplastic-model}, the elbow region not only accommodates significant plastic deformation and high stress levels but also undergoes large displacements induced by the thermal expansion of the two long straight pipes. Furthermore, this region plays a key role in providing flexibility to the overall piping system. Consequently, particular attention is given to Sections O through R, located within the elbow region.
+
+
+
+
+
+
+
 
 
 \newpage
@@ -1451,9 +1493,7 @@ Moreover, due to the assumption of a linear strain distribution through the thic
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Re-abatement of the abatement coefficient}
 \label{sec:re-abated g}
-The results obtained from PEPS using a purely elastic approach, accounting for the elbow flexibility factor, are considered. Roche's method, as adopted in RCC-MRx, is then applied in the following analysis. In a first time, the analysis is realized in the middle cross section of the elbow, section R. 
-
-The internal bending moment at cross-section R, obtained from the PEPS beam model, is $M_f=\SI{10.1419}{\kilo\newton\metre}$. Using the piping-code bending coefficient $B_2=4.371$ and the section modulus $Z=\SI{134592}{\milli\metre^3}$, the equivalent elastic reference stress is calculated according to Equation~\eqref{eq:Tglobal} as
+The results obtained from PEPS using a purely elastic approach, accounting for the elbow flexibility factor, are considered. The internal bending moment at cross-section R, obtained from the PEPS beam model, is $M_f=\SI{10.1419}{\kilo\newton\metre}$. Using the piping-code bending coefficient $B_2=4.371$ and the section modulus $Z=\SI{134592}{\milli\metre^3}$, the equivalent elastic reference stress is calculated according to Equation~\eqref{eq:Tglobal} as
 \begin{equation}
 \sigma_{0,\mathrm{ref}} = 0.79\,B_2\,\frac{M_f}{Z}
 = \SI{260.2}{MPa}.
@@ -1475,16 +1515,22 @@ The corresponding elasto-plastic stress is obtained by solving the elastic-follo
 with $E=\SI{155}{GPa}$, $C_0=1.198$, $n_0=0.1125$, and $R_{p0.2,\mathrm{mean}}=\SI{106}{MPa}$.
 Thus, the application of Roche's methodology, as adopted in RCC-MRx, yields an estimated elastoplastic stress of $\sigma_{\mathrm{est}}=\SI{112.713}{MPa}$, corresponding to point \textbf{SP} in Figure~\ref{fig:deviation}.
 
-As discussed in Section~\ref{sec:g_regulatory}, although RCC-MRx requires retaining the maximum elastic follow-up factor $r_M$ to satisfy Kachanov's proportional-stress assumption, in accordance with Roche's methodology (see Appendix~\ref{ApdxB}), it also prescribes an abatement of the elastic solutions to a specified stress level $\sigma = \min\left(2\,S^{*}\,\frac{(R_{p0.2})_{\mathrm{moy}}}{(R_{p0.2})_{\min}},\, (R_m)_{\min}\right)$, where $S^{*} = \alpha \left[ 0.426\,(R_{p0.2})_{\min}(\theta_m) + 0.032\,(R_m)_{\min}(\theta_m) \right]$. This procedure is incorporated into the formulation of the abatement coefficient $g$ (Eq.~\ref{eq:gfull}), which is subsequently used in the assessment of $\overline{s_m+s_b}$ stresses (Eq.~\ref{eq:sm+sb}) to prevent excessive deformation and plastic instability failure modes, with allowable stresses directly linked to the abated stress level $S^{*}$. This calculation procedure is methodologically defined and applied within the regulatory framework for the assessment of type-P damage modes in RCC-MRx piping analysis.
 
-In context of the present benchmark, we don't aim to reevaluate the regulatory aspect related to the abatement coefficient g in RCC-MRx, but focus more on the methodology of calculation suggested by Roche. To this end, we introduce a "re-abatement" procedure based on the elastoplastic stress predicted by Roche's method. Specifically, the stress term $\sigma$ in Eq.~\eqref{eq:gfull} is replaced by the estimated elastoplastic stress $\sigma_{\mathrm{est}}=112.713 MPa$. For the present benchmark, $\sigma_P=0$; therefore, Eq.~\eqref{eq:gfull} reduces to
-\begin{equation}
-g_{RCC-MRx, re-abated}
-=\frac{\sigma_{\mathrm{est}}(1+r_M)}
-{E\,\varepsilon_{M,p}(\sigma_{\mathrm{est}})
-+\sigma_{3,\mathrm{est}}(1+r_M)}
-=0.433.
-\label{eq:fe-reconstructed-g}
+For reference, the formulation of the regulatory abatement coefficient $g$, as prescribed by RCC-MRx RB~3651.1131, is recalled below:
+
+\begin{equation} 
+g \;=\; \frac{(\sigma-\sigma_P)(1+r_M)} {E\left[\varepsilon_{M,p}(\sigma)-\varepsilon_{M,p}(\sigma_P)\right] + (\sigma-\sigma_P)(1+r_M)},
+\label{eq:gfull2}
+\end{equation} 
+with $\sigma = \min\left(2\,S^{*}\,\frac{(R_{p0.2})_{\mathrm{moy}}}{(R_{p0.2})_{\min}},\, (R_m)_{\min}\right)$, and $S^{*} = \alpha \left[ 0.426\,(R_{p0.2})_{\min}(\theta_m) + 0.032\,(R_m)_{\min}(\theta_m) \right]$.
+
+As shown in Eq.~\ref{eq:gfull2}, for the assessment of $\overline{s_m+s_b}$ stresses, RCC-MRx does not reduce the elastic stresses to the elastoplastic stress levels, but rather to a prescribed stress level $\sigma$, which depends solely on material properties and temperature. Consequently, a direct comparison between the results obtained from the detailed Marc finite element model and the regulatory abatement coefficient $g=0.323$ is not meaningful in the context of the present benchmark, since the allowable limit for $\overline{s_m+s_b}$ stresses is not considered in the analysis.
+
+Therefore, to evaluate the suitability of Roche's method for quantifying elastic follow-up, a "re-abatement" procedure is proposed within the framework of the present benchmark, based on the elastoplastic stress estimated by Roche's method $\sigma_{\mathrm{est}}$. Specifically, the stress term $\sigma$ in Eq.~\eqref{eq:gfull} is replaced by the estimated elastoplastic stress $\sigma_{\mathrm{est}}=\SI{112.713}{MPa}$. For the present benchmark, $\sigma_P=0$; therefore, Eq.~\eqref{eq:gfull} reduces to
+
+\begin{equation} 
+g_{\mathrm{RCC-MRx,re-abated}} =\frac{\sigma_{\mathrm{est}}(1+r_M)} {E,\varepsilon_{M,p}(\sigma_{\mathrm{est}}) +\sigma_{3,\mathrm{est}}(1+r_M)} =0.433. 
+\label{eq:fe-reconstructed-g} 
 \end{equation}
 
 As previously discussed in Section~\ref{sec:meaning_g}, in the absence of internal pressure, the re-abated abatement coefficient represents the ratio of the elastoplastic stress (point SP, Figure~\ref{fig:deviation}) to the purely elastic stress (point E, Figure~\ref{fig:deviation}): 
@@ -1502,7 +1548,9 @@ Based on this relationship, $g_{\mathrm{RCC-MRx,,re\text{-}abated}}$ is used as 
 \subsubsection{First observation - local von Mises stress ratios}
 \label{sec:local_observation}
 
-The elastic and elastoplastic von Mises stresses of the cross-section R (midsection of the elbow) is shown in Figure~\ref{fig:VM_comparison}.
+In the following analysis, the re-abated coefficient $g_{\mathrm{RCC-MRx,,re\text{-}abated}}$, calculated using Roche's methodology (Eq.~\ref{eq:fe-reconstructed-g}), is compared with the local von Mises stress ratios obtained from the elastoplastic and elastic Marc models. These ratios are evaluated at each of the 80 observation points on each of the 11 layers through the thickness of the cross-sections located within the elbow region.
+
+The elastic and elastoplastic von Mises stress distributions in Section R, corresponding to the elbow midsection, are presented in Figure~\ref{fig:VM_comparison}.
 
 
 \begin{figure}[htbp]
@@ -1524,7 +1572,7 @@ The elastic and elastoplastic von Mises stresses of the cross-section R (midsect
         \label{fig:VM_elastic}
     \end{subfigure}
 
-    \caption{Elastic and elastoplastic von Mises stresses across all layers of Section R, obtained using the Marc model.}
+    \caption{Elastic and elastoplastic von Mises stresses across all layers of Section R, Marc model.}
     \label{fig:VM_comparison}
 \end{figure}
 
@@ -1541,6 +1589,7 @@ The elastic and elastoplastic von Mises stresses presented in Figure~\ref{fig:VM
 For each section, with Eq.~\ref{eq:fe-reconstructed-g} and the calculation procedure presented in Section~\ref{sec:re-abated g}, we obtain :
 \begin{table}[htbp]
 \centering
+\small
 \begin{tabular}{@{}lSSl@{}}
 \toprule
 \textbf{Section}
@@ -1558,7 +1607,7 @@ According to Eq.~\ref{eq:g_adapted}, $g_{\mathrm{RCC\text{-}MRx,adapted}}$ repre
 
 Furthermore, the parameter $g$ is considered meaningful only for von Mises stress levels exceeding \SI{90}{MPa}, beyond which significant plastic deformation develops, according to the material's plasticity law shown in Figure~\ref{fig:hardening-plas-new}. Deviations of the secondary stress concept are therefore of minor concerns in regions of lower stress.
 
-Finally, the ``non-covered zone'' is defined as the region where the points $(\sigma_{\mathrm{VM}}^{E},\sigma_{\mathrm{VM}}^{EP})$ lie above both the segments representing $g_{\mathrm{RCC\text{-}MRx,adapted}}$ and the elastic stress threshold of \SI{90}{MPa}. Points within this region exhibit local values of $g_{\mathrm{Marc}}(\text{section},s)$ exceeding the adapted abatement coefficient $g_{\mathrm{RCC\text{-}MRx,adapted}}$ predicted by Roche's methodology.
+Finally, the ``non-covered zone'' is defined as the region where the points $(\sigma_{\mathrm{VM}}^{E},\sigma_{\mathrm{VM}}^{EP})$ lie above both the segments representing $g_{\mathrm{RCC\text{-}MRx,adapted}}$ and the elastic stress threshold of \SI{90}{MPa}. Points within this region exhibit local values of $g_{\mathrm{Marc}}$ exceeding the adapted abatement coefficient $g_{\mathrm{RCC\text{-}MRx,adapted}}$ predicted by Roche's methodology.
 
 
 
@@ -1611,7 +1660,7 @@ Finally, the ``non-covered zone'' is defined as the region where the points $(\s
 		      \else
 		        \def\pointcolor{green!55!black}
 		      \fi
-		      \fill[\pointcolor] (\ang:\rad) circle[radius=0.025cm];
+		      \fill[\pointcolor] (\ang:\rad) circle[radius=0.05cm];   %0.025cm
 		    }
 		  }
 		\end{scope}
@@ -1661,6 +1710,7 @@ As shown in Figure~\ref{fig:g_Marc}, only a small fraction of the points within 
 In addition to the above observations, further attention is given to the maximum von Mises stress, which occurs in the outermost layer (layer No.~11) of cross-section R, reaching approximately \SI{112.65}{MPa}. On the other hand, the application of Roche's methodology, through Eq.~\ref{eq:estimated_SP_elastoplastic_stress}, yields an estimated elastoplastic stress of $\sigma_{\mathrm{est}}=\SI{112.713}{MPa}$, which is in excellent agreement with the maximum von Mises stress obtained from the elastoplastic finite element analysis performed using MSC Marc. The relative difference between the two results is approximately 0.056\%. The same procedure is applied to Sections O, P, and Q, with the corresponding results summarized in the following table.
 \begin{table}[htbp]
 \centering
+\small
 %\caption{Comparison of elastoplastic stresses at 18 cross-sections between Marc and Roche's method}
 \label{tab:Elastoplastic-comparison}
 \begin{tabular}{@{}lSSl@{}}
@@ -1676,6 +1726,7 @@ Section R & 112.6 & 112.7 & 0.0\% \\
 \end{tabular}
 \end{table}
 
+Once again, very good agreement is observed between the maximum elastoplastic stresses predicted by Marc and Roche's method for cross-sections located within the elbow region.
 
 
 %\begin{table}[htbp]
@@ -1724,6 +1775,7 @@ Section R & 112.6 & 112.7 & 0.0\% \\
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Second observation - moment ratios}
+\label{sec:global-indicators}
 
 In contrast to Section~\ref{sec:local_observation}, the following analysis focuses on comparisons based on global indicators for each cross-section. As established in Section~\ref{subsec:coeff_g}, the abatement coefficient quantifies the stress ratio between different types of analyses. However, since a single value of $g$ is considered for each cross-section, and stresses are directly related to the corresponding section moments, the present analysis first focuses on comparing the moments obtained at the anchor point and at Section R of the elbow. For the present shell analyses, the ratio of the magnitudes of the elastoplastic and elastic $z$-reaction moments at anchor node 16282 is given by
 \begin{equation}
