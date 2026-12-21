@@ -27,6 +27,10 @@
 \usepackage[dvipsnames]{xcolor}
 \usepackage{float}
 
+
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+
 \definecolor{myGreen}{rgb}{0.13, 0.55, 0.13}
 \definecolor{layer1}{HTML}{1F77B4}
 \definecolor{layer2}{HTML}{FF7F0E}
@@ -1556,37 +1560,100 @@ Furthermore, the parameter $g$ is considered meaningful only for von Mises stres
 
 Finally, the ``non-covered zone'' is defined as the region where the points $(\sigma_{\mathrm{VM}}^{E},\sigma_{\mathrm{VM}}^{EP})$ lie above both the segments representing $g_{\mathrm{RCC\text{-}MRx,adapted}}$ and the elastic stress threshold of \SI{90}{MPa}. Points within this region exhibit local values of $g_{\mathrm{Marc}}(\text{section},s)$ exceeding the adapted abatement coefficient $g_{\mathrm{RCC\text{-}MRx,adapted}}$ predicted by Roche's methodology.
 
+
+
+
 \begin{figure}[htbp]
-\centering
-\includegraphics[width=0.8\textwidth]{figures/fig_nuages.pdf}
-\caption{g MSC Marc:  9$\%$ of the section is not covered by Roche's method. 78 over 880 points in the elbow's middle section are not covered by Roche's method.}
+    \centering
+    \begin{subfigure}{1\textwidth}
+        \centering
+        \includegraphics[width=0.8\textwidth]{figures/fig_nuages.pdf}
+    \end{subfigure}
+
+    \vspace{0.3cm}
+
+    \begin{subfigure}{1\textwidth}
+        \centering
+		\begin{tikzpicture}[scale=0.5]
+		% Read first row separately to obtain each section's own threshold.
+		\pgfplotstableread[col sep=tab,header=false]{colorizeSection2.txt}\allrows
+		% Read numeric data, skipping the section-title and column-title rows.
+		\pgfplotstableread[col sep=tab,header=false,skip first n=2]{colorizeSection2.txt}\datatable
+		\foreach \section/\xshift/\title in {
+		  0/0/{Section R ($45^\circ$)},
+		  1/5.8/{Section Q ($33.75^\circ$)},
+		  2/11.6/{Section P ($22.5^\circ$)},
+		  3/17.4/{Section O ($11.25^\circ$)}
+		}{
+		\begin{scope}[shift={(\xshift,0)}]
+		  \pgfmathtruncatemacro{\scol}{13*\section}
+		  \pgfmathtruncatemacro{\thresholdcol}{13*\section+1}
+		  \pgfplotstablegetelem{0}{[index]\thresholdcol}\of\allrows
+		  \let\threshold\pgfplotsretval
+		%  \node[font=\small,align=center] at (0,2.95) {\title\\$g_{\mathrm{lim}}=\threshold$};
+		  \node[font=\small,align=center] at (0,2.95) {\title};
+		  \foreach \layer in {1,...,11}{
+		    \pgfmathsetmacro{\rad}{1.57+(\layer-1)*0.086}
+		    \draw[black!75,line width=0.35pt] (0,0) circle[radius=\rad cm];
+		  }
+		  \foreach \row in {0,...,79}{
+		    \pgfplotstablegetelem{\row}{[index]\scol}\of\datatable
+		    \let\arcvalue\pgfplotsretval
+		    \pgfmathsetmacro{\ang}{180-\arcvalue*0.532216}
+		    \foreach \layer in {1,...,11}{
+		      \pgfmathtruncatemacro{\gcol}{13*\section+\layer}
+		      \pgfplotstablegetelem{\row}{[index]\gcol}\of\datatable
+		      \let\gvalue\pgfplotsretval
+		      \pgfmathsetmacro{\rad}{1.57+(\layer-1)*0.086}
+		      % All values <= the section's threshold, including -1, are green.
+		      \ifdim\gvalue pt>\threshold pt
+		        \def\pointcolor{red}
+		      \else
+		        \def\pointcolor{green!55!black}
+		      \fi
+		      \fill[\pointcolor] (\ang:\rad) circle[radius=0.025cm];
+		    }
+		  }
+		\end{scope}
+		}
+		
+		\node[font=\scriptsize, scale=0.5] at (0,0) {uncovered ratio: 9\%};
+		\node[font=\scriptsize, scale=0.5] at (5.8,0) {uncovered ratio: 8\%};
+		\node[font=\scriptsize, scale=0.5] at (11.6,0) {uncovered ratio: 5\%};
+		\node[font=\scriptsize, scale=0.5] at (17.5,0) {uncovered ratio: 1\%};
+		\end{tikzpicture}
+    \end{subfigure}
+
+\caption{g MSC Marc:  only a small fraction of each cross-section is not covered by Roche's method.}
 \label{fig:g_Marc}
 \end{figure}
 
-The percentage of non-covered points presented in Figure~\ref{fig:g_Marc} is detailed in the below table:
 
-\begin{table}[htbp]
-\centering
-\caption{Percentage of non-coverged zone in sections O/P/Q/R (elbow region)}
-\label{tab:non-covered-zone}
-\begin{tabular}{@{}lS[table-format=3.0]S[table-format=3.0]S[table-format=2.1]@{}}
-\toprule
-\textbf{Section}
-& \textbf{Non-covered points}
-& \textbf{Total points}
-& \textbf{Non-covered (\%)} \\
-\midrule
-Section O & 29 & 880 & 3\% \\
-Section P & 40 & 880 & 5\% \\
-Section Q & 74 & 880 & 8\% \\
-Section R & 78 & 880 & 9\% \\
-\bottomrule
-\end{tabular}
-\end{table}
+%
+%The percentage of non-covered points presented in Figure~\ref{fig:g_Marc} is detailed in the below table:
+%
+%\begin{table}[htbp]
+%\centering
+%\caption{Percentage of non-coverged zone in sections O/P/Q/R (elbow region)}
+%\label{tab:non-covered-zone}
+%\begin{tabular}{@{}lS[table-format=3.0]S[table-format=3.0]S[table-format=2.1]@{}}
+%\toprule
+%\textbf{Section}
+%& \textbf{Non-covered points}
+%& \textbf{Total points}
+%& \textbf{Non-covered (\%)} \\
+%\midrule
+%Section O & 29 & 880 & 1\% \\
+%Section P & 40 & 880 & 5\% \\
+%Section Q & 74 & 880 & 8\% \\
+%Section R & 78 & 880 & 9\% \\
+%\bottomrule
+%\end{tabular}
+%\end{table}
 
 The $\overline{s_m+s_b}$ stresses are not directly related to the re-abated abatement coefficient $g_{\mathrm{RCC-MRx,re\text{-}abated}}$ (Eq.~\ref{eq:fe-reconstructed-g}), but rather to the regulatory abatement coefficient $g$ (Eq.~\ref{eq:gfull}). However, both coefficients are based on Roche's methodology through the elastic follow-up factor $r_M$ (Eq.~\ref{eq:rM_code}). Therefore, the preceding comparison between $g_{\mathrm{RCC-MRx,re\text{-}abated}}$ and the local stress ratio $g_{\mathrm{Marc}}$ provides an indirect assessment of the applicability of Roche's methodology to the regulatory evaluation of $\overline{s_m+s_b}$ stresses.
 
-As shown in Figure~\ref{fig:g_Marc} and Table~\ref{tab:non-covered-zone}, only a small fraction of the points within the cross-sections located in the elbow region are classified as non-covered, indicating that Roche's methodology does not adequately capture the local stress ratios at these points, as determined from the elastoplastic finite element analysis performed using MSC Marc. This observation is relevant to the assessment of $\overline{s_m+s_b}$ stresses, as it suggests that the considered cross-sections generally retain their overall load-carrying capacity under the effects of secondary loads (moments $m$), despite localized regions where Roche's methodology does not adequately account for the elastoplastic stress response. This finding is consistent with the global nature of the damage modes addressed by the regulatory assessment of $\overline{s_m+s_b}$ stresses, which include excessive deformation and plastic instability.
+As shown in Figure~\ref{fig:g_Marc}, only a small fraction of the points within the cross-sections located in the elbow region are classified as non-covered, indicating that Roche's methodology does not adequately capture the local stress ratios at these points, as determined from the elastoplastic finite element analysis performed using MSC Marc. This observation is relevant to the assessment of $\overline{s_m+s_b}$ stresses, as it suggests that the considered cross-sections generally retain their overall load-carrying capacity under the effects of secondary loads (moments $m$), despite localized regions where Roche's methodology does not adequately account for the elastoplastic stress response. This finding is consistent with the global nature of the damage modes addressed by the regulatory assessment of $\overline{s_m+s_b}$ stresses, which include excessive deformation and plastic instability.
 
 %
 %\vspace{2cm}
