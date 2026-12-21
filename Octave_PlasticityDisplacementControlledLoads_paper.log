@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  21 DEC 2026 19:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  21 DEC 2026 21:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1142,39 +1142,47 @@ File: figures/Ovalisation.png Graphic file (type png)
 <use figures/Ovalisation.png>
 Package pdftex.def Info: figures/Ovalisation.png  used on input line 1212.
 (pdftex.def)             Requested size: 145.11053pt x 149.3648pt.
-PGFPlots: reading {ovalisation2.txt}
-PGFPlots: reading {ovalisation2.txt}
-PGFPlots: reading {ovalisation2.txt}
+<figures/Plastic-strain-layer-6.png, id=366, 175.1343pt x 177.7842pt>
+File: figures/Plastic-strain-layer-6.png Graphic file (type png)
+<use figures/Plastic-strain-layer-6.png>
+Package pdftex.def Info: figures/Plastic-strain-layer-6.png  used on input line
+ 1219.
+(pdftex.def)             Requested size: 145.11053pt x 147.31125pt.
  [15 <./figures/Displacement-Marc-final.png> <./figures/Displacement-PEPS-final
-.png>] [16 <./figures/Ovalisation.png>]
-<figures/g_RCC_MRx_cropped2.pdf, id=387, 492.35944pt x 241.0104pt>
+.png>]
+PGFPlots: reading {ovalisation2.txt}
+PGFPlots: reading {ovalisation2.txt}
+PGFPlots: reading {ovalisation2.txt}
+ [16 <./figures/Ovalisation.png> <./figures/Plastic-strain-layer-6.png>]
+<figures/g_RCC_MRx_cropped2.pdf, id=391, 492.35944pt x 241.0104pt>
 File: figures/g_RCC_MRx_cropped2.pdf Graphic file (type pdf)
 <use figures/g_RCC_MRx_cropped2.pdf>
-Package pdftex.def Info: figures/g_RCC_MRx_cropped2.pdf  used on input line 135
-8.
+Package pdftex.def Info: figures/g_RCC_MRx_cropped2.pdf  used on input line 136
+7.
 (pdftex.def)             Requested size: 290.22107pt x 142.0662pt.
  [17
 
  <./figures/g_RCC_MRx_cropped2.pdf>]
-<figures/Moment-distributions-PEPS.png, id=434, 571.38469pt x 300.3722pt>
+<figures/Moment-distributions-PEPS.png, id=438, 571.38469pt x 300.3722pt>
 File: figures/Moment-distributions-PEPS.png Graphic file (type png)
 <use figures/Moment-distributions-PEPS.png>
 Package pdftex.def Info: figures/Moment-distributions-PEPS.png  used on input l
-ine 1397.
+ine 1406.
 (pdftex.def)             Requested size: 241.84843pt x 127.13628pt.
-<figures/All-sections-observation.png, id=437, 308.352pt x 178.266pt>
+<figures/All-sections-observation.png, id=441, 308.352pt x 178.266pt>
 File: figures/All-sections-observation.png Graphic file (type png)
 <use figures/All-sections-observation.png>
 Package pdftex.def Info: figures/All-sections-observation.png  used on input li
-ne 1411.
+ne 1420.
 (pdftex.def)             Requested size: 241.84843pt x 139.81941pt.
  [18 <./figures/Moment-distributions-PEPS.png> <./figures/All-sections-observat
-ion.png>] [19] (./Elastic-VM-stresses-sectionR.tex)
+ion.png>]
+[19] (./Elastic-VM-stresses-sectionR.tex)
 (./Elastoplastic-VM-stresses-sectionR.tex) [20]
-<figures/fig_nuages.pdf, id=490, 469.47046pt x 182.09764pt>
+<figures/fig_nuages.pdf, id=494, 469.47046pt x 182.09764pt>
 File: figures/fig_nuages.pdf Graphic file (type pdf)
 <use figures/fig_nuages.pdf>
-Package pdftex.def Info: figures/fig_nuages.pdf  used on input line 1624.
+Package pdftex.def Info: figures/fig_nuages.pdf  used on input line 1633.
 (pdftex.def)             Requested size: 386.95897pt x 150.0907pt.
 PGFPlots: reading {colorizeSection2.txt}
 PGFPlots: reading {colorizeSection2.txt}
@@ -1183,36 +1191,36 @@ PGFPlots: reading {colorizeSection2.txt}
 ] [24
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 2018--2019
+Underfull \hbox (badness 10000) in paragraph at lines 2027--2028
 
  []
 
 [25
 
 ] [26] [27] [28] [29]
-Underfull \hbox (badness 10000) in paragraph at lines 2537--2538
+Underfull \hbox (badness 10000) in paragraph at lines 2546--2547
 
  []
 
 [30
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 2629--2630
+Underfull \hbox (badness 10000) in paragraph at lines 2638--2639
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2639--2640
+Underfull \hbox (badness 10000) in paragraph at lines 2648--2649
 
  []
 
 [31]
-Underfull \hbox (badness 10000) in paragraph at lines 2680--2681
+Underfull \hbox (badness 10000) in paragraph at lines 2689--2690
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2690--2691
+Underfull \hbox (badness 10000) in paragraph at lines 2699--2700
 
  []
 
@@ -1237,10 +1245,10 @@ _paper.out' has not changed.
 (rerunfilecheck)             Checksum: 4E39F93363AF6FC5DC380F18D543996E;8032.
  ) 
 Here is how much of TeX's memory you used:
- 42607 strings out of 467349
- 1010862 string characters out of 5419862
- 3414032 words of memory out of 5000000
- 70648 multiletter control sequences out of 15000+600000
+ 42616 strings out of 467349
+ 1011193 string characters out of 5419862
+ 3415143 words of memory out of 5000000
+ 70656 multiletter control sequences out of 15000+600000
  661926 words of font info for 248 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,21n,118p,1458b,2479s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1276,10 +1284,10 @@ uper/sfrm0900.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1
 2026/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb><c:/texlive/2026/texmf
 -dist/fonts/type1/public/cm-super/sftt1000.pfb>
 Output written on Octave_PlasticityDisplacementControlledLoads_paper.pdf (33 pa
-ges, 2263457 bytes).
+ges, 2321732 bytes).
 PDF statistics:
- 901 PDF objects out of 1000 (max. 8388607)
- 685 compressed objects within 7 object streams
- 161 named destinations out of 1000 (max. 500000)
- 66387 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 905 PDF objects out of 1000 (max. 8388607)
+ 687 compressed objects within 7 object streams
+ 162 named destinations out of 1000 (max. 500000)
+ 66392 words of extra memory for PDF output out of 74296 (max. 10000000)
 
