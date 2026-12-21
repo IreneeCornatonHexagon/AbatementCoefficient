@@ -178,7 +178,7 @@ Piping systems may extend over kilometres, making a detailed three-dimensional f
 
 In the Timoshenko beam formulation used in this work, a two-node spatial element has six degrees of freedom at each node: three translations and three rotations, for a total of twelve. In addition to axial deformation, bending and torsion, Timoshenko beam theory accounts for transverse shear deformation. This model provides an efficient way to calculate displacements and sectional forces and moments throughout the piping system.
 
-A conventional beam element does not explicitly represent deformation of the pipe cross-section. This limitation is particularly important for bends: under bending, the initially circular section tends to ovalise, making the bend more flexible than a model that retains an undeformed cross-section. Figure~\ref{fig:vonmises} illustrates the effect in a shell model. To account for this additional flexibility in beam-based piping analysis, design codes provide bend flexibility factors.
+A conventional beam element does not explicitly represent deformation of the pipe cross-section. This limitation is particularly important for bends: under bending, the initially circular section tends to ovalise, making the bend more flexible than a model that retains an undeformed cross-section. Figures~\ref{fig:vonmises} and \ref{fig:ovalisation_full} illustrate the effect in a shell model. To account for this additional flexibility in beam-based piping analysis, design codes provide bend flexibility factors.
 
 Early work by von K\'arm\'an and Hovgaard addressed bend flexibility, and simplified approximations were subsequently developed by Beskin. For the smooth, unpressurised elbow considered in the benchmark, the flexibility factor $k$ is expressed in terms of the non-dimensional flexibility characteristic $h$ as
 \begin{equation}
@@ -622,9 +622,7 @@ Moreover, if the spring stiffness is almost zero, plastic deformation can develo
 
 \subsubsection{Additional parametric investigations}
 
-The above remarks are illustrated by points B and D in Figure~\ref{fig:parametric-EFU}; the corresponding calculations are given in Appendix~\ref{application_roche}.
-
-For point B, the spring stiffness is increased to \(k/2\), where \(k\) is the stiffness of the common section. The imposed displacement is decreased to 4.869\,mm to achieve the same elastic solution as that predicted for point E. As expected, compared with point SP, the higher spring stiffness causes point B to move closer to the secondary-behavior limit (point S), yielding \(\sigma_B = 90.3\,\text{MPa}\) and \(\varepsilon_B = 0.13\%\).
+The above remarks are illustrated by points B and D in Figure~\ref{fig:parametric-EFU}. For point B, the spring stiffness is increased to \(k/2\), where \(k\) is the stiffness of the common section. The imposed displacement is decreased to 4.869\,mm to achieve the same elastic solution as that predicted for point E. As expected, compared with point SP, the higher spring stiffness causes point B to move closer to the secondary-behavior limit (point S), yielding \(\sigma_B = 90.3\,\text{MPa}\) and \(\varepsilon_B = 0.13\%\).
 
 Similarly, for point D, the initial spring stiffness is reduced to \(k/16\), and the imposed displacement is adjusted to 27.591\,mm. As expected, point D moves closer to the primary-behavior limit (point P), yielding \(\sigma_D = 106.7\,\text{MPa}\) and \(\varepsilon_D = 0.283\%\). This parametric study also shows that purely primary behavior is approached as the spring stiffness tends to zero, whereas purely secondary behavior is approached in the limit of infinitely stiff springs.
 
@@ -647,7 +645,7 @@ Similarly, for point D, the initial spring stiffness is reduced to \(k/16\), and
 					anchor=north east,
 					font=\scriptsize,
 						   },
-			         width=10cm, height=8cm
+			         width=9cm, height=7.2cm   %10 x 8
 				]
 
 				\addplot[thick, blue, domain=0:0.1] {1550*x};
@@ -677,31 +675,33 @@ Similarly, for point D, the initial spring stiffness is reduced to \(k/16\), and
 				\node at (axis cs:0.21,130) {$ ( \varepsilon_E,\sigma_E)$};
 
 				\node at (axis cs:0.083,77) {\textbf{S}};
-				\node[fill=white, inner sep=1pt] at (axis cs:0.13,25) {\textcolor{red}{$k_{\mathrm{spring}}=\infty$}};
+				\node[fill=white, inner sep=1pt] at (axis cs:0.13,25) {\textcolor{black}{$k_{\mathrm{spring}}=\infty$}};
 
 				\node at (axis cs:1,118) {\textbf{P}};
-				\node[fill=white, inner sep=1pt] at (axis cs:0.7,126){\textcolor{red}{$k_{\mathrm{spring}}=0$}};
+				\node[fill=white, inner sep=1pt] at (axis cs:0.7,126){\textcolor{black}{$k_{\mathrm{spring}}=0$}};
 
 				\node at (axis cs:0.12,83) {\textbf{B}};
-				\node at (axis cs:0.21,60) {\textcolor{red}{$k/2$}};
+				\node at (axis cs:0.21,60) {\textcolor{black}{$k/2$}};
 
 				\node at (axis cs:0.165,90) {\textbf{SP}};
-				\node at (axis cs:0.32,60) {\textcolor{red}{$k/4$}};
+				\node at (axis cs:0.32,60) {\textcolor{black}{$k/4$}};
 
 				\node at (axis cs:0.283,100) {\textbf{D}};
-				\node at (axis cs:0.55,80) {\textcolor{red}{$k/16$}};
+				\node at (axis cs:0.55,80) {\textcolor{black}{$k/16$}};
 
 
 
-				\node at (axis cs:0.083,15) {\tiny \textcolor{myGreen}{$r_M=0$}};
+				\node at (axis cs:0.083,15) {\tiny \textcolor{black}{$r_M=0$}};   %myGreen
 
-				\node at (axis cs:0.7,115){\tiny $\mathcolor{myGreen}{r_M=\infty}$};
+				\node at (axis cs:0.7,115){\tiny $\mathcolor{black}{r_M=\infty}$}; %myGreen
 
-				\node[fill=white, inner sep=0.5pt] at (axis cs:0.23,51) {\tiny \textcolor{myGreen}{$r_M=2$}};
+				\node[fill=white, inner sep=0.5pt] at (axis cs:0.23,51) {\tiny \textcolor{black}{$r_M=2$}}; %myGreen
 
-				\node[fill=white, inner sep=0.5pt] at (axis cs:0.35,51) {\tiny \textcolor{myGreen}{$r_M=4$}};
 
-				\node at (axis cs:0.55,70) {\tiny \textcolor{myGreen}{$r_M=16$}};
+				\node[fill=white, inner sep=0.5pt] at (axis cs:0.35,51) {\tiny \textcolor{black}{$r_M=4$}}; %myGreen
+
+
+				\node at (axis cs:0.55,70) {\tiny \textcolor{black}{$r_M=16$}}; %myGreen
 
 
 			\end{axis}
@@ -712,7 +712,12 @@ Similarly, for point D, the initial spring stiffness is reduced to \(k/16\), and
 
 \subsubsection{How to quantify the elastic follow-up?}
 
-The three-beam example and additional parametric investigations (Figures~\ref{fig:deviation} and \ref{fig:parametric-EFU}) illustrates the limitations of the conventional secondary-stress concept in the presence of elastic follow-up effects. The spring stiffness, represented in Figure~\ref{fig:parametric-EFU}, significantly influences the elastoplastic response of the weak links. However, spring stiffness itself is not a general parameter for quantifying elastic follow-up in complex piping systems. A more fundamental measure is required to characterize the phenomenon independently of a particular mechanical idealization. In the next section, the concept of elastic follow-up is revisited from a more general perspective, and a suitable quantification method is introduced.
+The three-beam example and additional parametric investigations (Figures~\ref{fig:deviation} and \ref{fig:parametric-EFU}) illustrates the limitations of the conventional secondary-stress concept in the presence of elastic follow-up effects. The spring stiffness, represented in Figure~\ref{fig:parametric-EFU}, significantly influences the elastoplastic response of the weak links. However, spring stiffness itself is not a general parameter for quantifying elastic follow-up in complex piping systems. 
+
+
+For a simple configuration characterized by a uniform stress distribution, Roche~\cite{Roche1987} proposed an energy-based approach, relying on the principle of virtual work, to establish a correlation between the elastic and elastoplastic solutions. This approach ultimately led to the introduction of the elastic follow-up factor $r_M$ (see Figure~\ref{fig:parametric-EFU}), which quantifies the extent to which secondary stresses deviate from their idealized behavior. The details of this calculation methodology are presented in Appendix~\ref{sec:firstApproach}, while numerical applications are provided in Appendix~\ref{application_roche}.
+
+However, a more fundamental measure is required to characterize the phenomenon independently of a particular mechanical idealization. In the next section, the concept of elastic follow-up is revisited from a more general perspective, and a suitable quantification method is introduced.
 
 \FloatBarrier
 
@@ -1112,7 +1117,7 @@ A second consistency check is performed by comparing the displacement fields pre
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}{0.345\textwidth}
+\begin{subfigure}{0.23\textwidth}  %0.345
 \centering
 \includegraphics[width=\linewidth]{figures/Displacement-Marc-final.png}
 \caption{MSC Marc model}
@@ -1120,7 +1125,7 @@ A second consistency check is performed by comparing the displacement fields pre
 \end{subfigure}
 %\hfill
 \hspace{1cm}
-\begin{subfigure}{0.323\textwidth}
+\begin{subfigure}{0.215\textwidth}  %0.323
 \centering
 \includegraphics[width=\linewidth]{figures/Displacement-PEPS-final.png}
 \caption{PEPS model}

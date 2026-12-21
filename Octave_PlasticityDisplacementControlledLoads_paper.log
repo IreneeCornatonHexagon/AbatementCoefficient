@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  21 DEC 2026 18:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  21 DEC 2026 19:24
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1042,17 +1042,17 @@ Package pdftex.def Info: figures/Modele-visuel-bis_01.png  used on input line 1
  <./figures/Modele-visuel-bis_01.png (PNG copy)>] [4] [5] [6
 
 ]
-<figures/beam1ok.png, id=234, 777.50475pt x 481.8pt>
+<figures/beam1ok.png, id=236, 777.50475pt x 481.8pt>
 File: figures/beam1ok.png Graphic file (type png)
 <use figures/beam1ok.png>
 Package pdftex.def Info: figures/beam1ok.png  used on input line 525.
 (pdftex.def)             Requested size: 193.47578pt x 119.89098pt.
-<figures/beam2ok.png, id=236, 793.16325pt x 396.88275pt>
+<figures/beam2ok.png, id=238, 793.16325pt x 396.88275pt>
 File: figures/beam2ok.png Graphic file (type png)
 <use figures/beam2ok.png>
 Package pdftex.def Info: figures/beam2ok.png  used on input line 533.
 (pdftex.def)             Requested size: 193.47578pt x 96.81018pt.
-<figures/beam3ok.png, id=237, 831.70724pt x 427.5975pt>
+<figures/beam3ok.png, id=239, 831.70724pt x 427.5975pt>
 File: figures/beam3ok.png Graphic file (type png)
 <use figures/beam3ok.png>
 Package pdftex.def Info: figures/beam3ok.png  used on input line 541.
@@ -1082,100 +1082,99 @@ Underfull \hbox (badness 10000) in paragraph at lines 620--622
 [9]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 729.
+(hyperref)                removing `math shift' on input line 734.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 729.
+(hyperref)                removing `subscript' on input line 734.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 729.
+(hyperref)                removing `math shift' on input line 734.
 
 [10
 
 ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 828.
+(hyperref)                removing `math shift' on input line 833.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 828.
+(hyperref)                removing `math shift' on input line 833.
 
 [11] [12]
-<figures/FEA_model.png, id=317, 425.1885pt x 369.17924pt>
+<figures/FEA_model.png, id=323, 425.1885pt x 369.17924pt>
 File: figures/FEA_model.png Graphic file (type png)
 <use figures/FEA_model.png>
-Package pdftex.def Info: figures/FEA_model.png  used on input line 1003.
+Package pdftex.def Info: figures/FEA_model.png  used on input line 1008.
 (pdftex.def)             Requested size: 224.91727pt x 195.29227pt.
-<figures/Beam piping model.png, id=318, 606.01407pt x 472.01344pt>
+<figures/Beam piping model.png, id=324, 606.01407pt x 472.01344pt>
 File: figures/Beam piping model.png Graphic file (type png)
 <use figures/Beam piping model.png>
-Package pdftex.def Info: figures/Beam piping model.png  used on input line 1010
+Package pdftex.def Info: figures/Beam piping model.png  used on input line 1015
 .
 (pdftex.def)             Requested size: 251.52443pt x 195.91074pt.
  [13
 
  <./figures/FEA_model.png> <./figures/Beam piping model.png>]
-<figures/mesh.png, id=338, 1052.13075pt x 490.2315pt>
+<figures/mesh.png, id=343, 1052.13075pt x 490.2315pt>
 File: figures/mesh.png Graphic file (type png)
 <use figures/mesh.png>
-Package pdftex.def Info: figures/mesh.png  used on input line 1070.
+Package pdftex.def Info: figures/mesh.png  used on input line 1075.
 (pdftex.def)             Requested size: 290.22107pt x 135.22176pt.
 
 [14 <./figures/Mesh.png>]
-<figures/Displacement-Marc-final.png, id=352, 124.3044pt x 158.0304pt>
+<figures/Displacement-Marc-final.png, id=357, 124.3044pt x 158.0304pt>
 File: figures/Displacement-Marc-final.png Graphic file (type png)
 <use figures/Displacement-Marc-final.png>
 Package pdftex.def Info: figures/Displacement-Marc-final.png  used on input lin
-e 1117.
-(pdftex.def)             Requested size: 166.876pt x 212.16472pt.
-<figures/Displacement-PEPS-final.png, id=353, 138.5175pt x 193.6836pt>
+e 1122.
+(pdftex.def)             Requested size: 111.2482pt x 141.43993pt.
+<figures/Displacement-PEPS-final.png, id=358, 138.5175pt x 193.6836pt>
 File: figures/Displacement-PEPS-final.png Graphic file (type png)
 <use figures/Displacement-PEPS-final.png>
 Package pdftex.def Info: figures/Displacement-PEPS-final.png  used on input lin
-e 1125.
-(pdftex.def)             Requested size: 156.23314pt x 218.455pt.
- [15 <./figures/Displacement-Marc-final.png> <./figures/Displacement-PEPS-final
-.png>]
-<figures/Ovalisation.png, id=369, 172.7253pt x 177.7842pt>
+e 1130.
+(pdftex.def)             Requested size: 103.99304pt x 145.4101pt.
+<figures/Ovalisation.png, id=365, 172.7253pt x 177.7842pt>
 File: figures/Ovalisation.png Graphic file (type png)
 <use figures/Ovalisation.png>
-Package pdftex.def Info: figures/Ovalisation.png  used on input line 1207.
+Package pdftex.def Info: figures/Ovalisation.png  used on input line 1212.
 (pdftex.def)             Requested size: 145.11053pt x 149.3648pt.
 PGFPlots: reading {ovalisation2.txt}
 PGFPlots: reading {ovalisation2.txt}
 PGFPlots: reading {ovalisation2.txt}
- [16 <./figures/Ovalisation.png>]
-<figures/g_RCC_MRx_cropped2.pdf, id=383, 492.35944pt x 241.0104pt>
+ [15 <./figures/Displacement-Marc-final.png> <./figures/Displacement-PEPS-final
+.png>] [16 <./figures/Ovalisation.png>]
+<figures/g_RCC_MRx_cropped2.pdf, id=387, 492.35944pt x 241.0104pt>
 File: figures/g_RCC_MRx_cropped2.pdf Graphic file (type pdf)
 <use figures/g_RCC_MRx_cropped2.pdf>
 Package pdftex.def Info: figures/g_RCC_MRx_cropped2.pdf  used on input line 135
-3.
+8.
 (pdftex.def)             Requested size: 290.22107pt x 142.0662pt.
  [17
 
  <./figures/g_RCC_MRx_cropped2.pdf>]
-<figures/Moment-distributions-PEPS.png, id=430, 571.38469pt x 300.3722pt>
+<figures/Moment-distributions-PEPS.png, id=434, 571.38469pt x 300.3722pt>
 File: figures/Moment-distributions-PEPS.png Graphic file (type png)
 <use figures/Moment-distributions-PEPS.png>
 Package pdftex.def Info: figures/Moment-distributions-PEPS.png  used on input l
-ine 1392.
+ine 1397.
 (pdftex.def)             Requested size: 241.84843pt x 127.13628pt.
-<figures/All-sections-observation.png, id=433, 308.352pt x 178.266pt>
+<figures/All-sections-observation.png, id=437, 308.352pt x 178.266pt>
 File: figures/All-sections-observation.png Graphic file (type png)
 <use figures/All-sections-observation.png>
 Package pdftex.def Info: figures/All-sections-observation.png  used on input li
-ne 1406.
+ne 1411.
 (pdftex.def)             Requested size: 241.84843pt x 139.81941pt.
  [18 <./figures/Moment-distributions-PEPS.png> <./figures/All-sections-observat
 ion.png>] [19] (./Elastic-VM-stresses-sectionR.tex)
 (./Elastoplastic-VM-stresses-sectionR.tex) [20]
-<figures/fig_nuages.pdf, id=486, 469.47046pt x 182.09764pt>
+<figures/fig_nuages.pdf, id=490, 469.47046pt x 182.09764pt>
 File: figures/fig_nuages.pdf Graphic file (type pdf)
 <use figures/fig_nuages.pdf>
-Package pdftex.def Info: figures/fig_nuages.pdf  used on input line 1619.
+Package pdftex.def Info: figures/fig_nuages.pdf  used on input line 1624.
 (pdftex.def)             Requested size: 386.95897pt x 150.0907pt.
 PGFPlots: reading {colorizeSection2.txt}
 PGFPlots: reading {colorizeSection2.txt}
@@ -1184,36 +1183,36 @@ PGFPlots: reading {colorizeSection2.txt}
 ] [24
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 2013--2014
+Underfull \hbox (badness 10000) in paragraph at lines 2018--2019
 
  []
 
 [25
 
 ] [26] [27] [28] [29]
-Underfull \hbox (badness 10000) in paragraph at lines 2532--2533
+Underfull \hbox (badness 10000) in paragraph at lines 2537--2538
 
  []
 
 [30
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 2624--2625
+Underfull \hbox (badness 10000) in paragraph at lines 2629--2630
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2634--2635
+Underfull \hbox (badness 10000) in paragraph at lines 2639--2640
 
  []
 
 [31]
-Underfull \hbox (badness 10000) in paragraph at lines 2675--2676
+Underfull \hbox (badness 10000) in paragraph at lines 2680--2681
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2685--2686
+Underfull \hbox (badness 10000) in paragraph at lines 2690--2691
 
  []
 
@@ -1277,10 +1276,10 @@ uper/sfrm0900.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1
 2026/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb><c:/texlive/2026/texmf
 -dist/fonts/type1/public/cm-super/sftt1000.pfb>
 Output written on Octave_PlasticityDisplacementControlledLoads_paper.pdf (33 pa
-ges, 2263098 bytes).
+ges, 2263457 bytes).
 PDF statistics:
- 897 PDF objects out of 1000 (max. 8388607)
- 681 compressed objects within 7 object streams
+ 901 PDF objects out of 1000 (max. 8388607)
+ 685 compressed objects within 7 object streams
  161 named destinations out of 1000 (max. 500000)
  66387 words of extra memory for PDF output out of 74296 (max. 10000000)
 
