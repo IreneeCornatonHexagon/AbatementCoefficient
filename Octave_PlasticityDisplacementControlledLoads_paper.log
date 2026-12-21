@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  21 DEC 2026 10:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  21 DEC 2026 10:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1178,36 +1178,36 @@ PGFPlots: reading {colorizeSection2.txt}
 ] [24
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 1962--1963
+Underfull \hbox (badness 10000) in paragraph at lines 1961--1962
 
  []
 
 [25
 
 ] [26] [27] [28] [29]
-Underfull \hbox (badness 10000) in paragraph at lines 2481--2482
+Underfull \hbox (badness 10000) in paragraph at lines 2480--2481
 
  []
 
 [30
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 2573--2574
+Underfull \hbox (badness 10000) in paragraph at lines 2572--2573
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2583--2584
+Underfull \hbox (badness 10000) in paragraph at lines 2582--2583
 
  []
 
 [31]
-Underfull \hbox (badness 10000) in paragraph at lines 2624--2625
+Underfull \hbox (badness 10000) in paragraph at lines 2623--2624
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2634--2635
+Underfull \hbox (badness 10000) in paragraph at lines 2633--2634
 
  []
 
@@ -1271,7 +1271,7 @@ uper/sfrm0900.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1
 2026/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb><c:/texlive/2026/texmf
 -dist/fonts/type1/public/cm-super/sftt1000.pfb>
 Output written on Octave_PlasticityDisplacementControlledLoads_paper.pdf (33 pa
-ges, 2050913 bytes).
+ges, 2051299 bytes).
 PDF statistics:
  850 PDF objects out of 1000 (max. 8388607)
  643 compressed objects within 7 object streams

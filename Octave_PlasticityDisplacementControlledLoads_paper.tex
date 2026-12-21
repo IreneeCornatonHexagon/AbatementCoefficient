@@ -1742,9 +1742,8 @@ g_{\mathrm{moment,\,R}} = \frac{|M^{\mathrm{EP}}_z|}{|M^{\mathrm{E}}_z|} \simeq 
 Both the reaction moment ratio $g_{\mathrm{reaction}}$ and the Section-R-moment ratio $g_{\mathrm{moment,R}}$ are approximately 0.44, in relatively good agreement with the reference re-abated abatement coefficient $g_{\mathrm{RCC-MRx,,re\text{-}abated}}=0.43$ obtained at the mid-elbow Section R (see Eq.~\ref{eq:fe-reconstructed-g}).
 
 
-\vspace{1.5cm}
 
-As a second step in this analysis, the following parameter is introduced to evaluate the stress response at each cross-section:
+As a second step in this analysis, the following parameter is introduced to evaluate the global stress response at each cross-section:
 \begin{equation}
 g_{\mathrm{section, Marc}} =
 \frac{\max\left(\sigma_{\mathrm{VM,\,elasto\text{-}plastic}}\right)}
@@ -1752,7 +1751,7 @@ g_{\mathrm{section, Marc}} =
 \label{eq:g_Marc_section}
 \end{equation}
 
-The maximum elastic and elastoplastic von Mises stresses are determined for each cross-section (see, for example, Figure~\ref{fig:VM_comparison} for Section R). The corresponding stress reduction factors are then calculated, and the results are summarized in Table~\ref{tab:g_global_comparison}.
+The concept of $g_{\mathrm{section, Marc}}$ is motivated by the fact that, in conventional piping analyses, only the maximum membrane-plus-bending stresses are generally considered in the elastic stress assessment of each cross-section. In the context of the formulation of the abatement coefficient $g$, we assume that the maximum elastic stress is directly reduced to the maximum elastoplastic stress of the corresponding cross-section, regardless of the locations at which these maxima occur. The maximum elastic and elastoplastic von Mises stresses are therefore determined independently for each cross-section (see, for example, Figure~\ref{fig:VM_comparison} for Section R). The corresponding stress reduction factors are then calculated, and the results are summarized in Table~\ref{tab:g_global_comparison}.
 
 \begin{table}[htbp]
 \centering
