@@ -680,12 +680,14 @@ TANG PT=G20   DZ=-2.8335 EW=2
 BRAD PT=G30   EW=2 RA=1.524
 TANG PT=G40   DX=1.277 DY=1.277  EW=2
 TANG PT=G50   DX=0.5296 DY=0.5296              *POT CONNECTION
+VSUP PT=G50 DZ=1 LV=6 KL=1 PI=1 SP=1.066 FO=59    AL=/D1-N31-3-SPR-1008/
 TANG PT=G60   DX=0.5296 DY=0.5296  EW=2
 TANG PT=G70   DX=0.6458 DY=0.6458  EW=2
 BRAD PT=G90   RA=1.524  EW=2
-TANG PT=G100  DX=2.034
+TANG PT=T1  DX=.26
+VALV PT=G100  DX=1.774  PB=V2
 
-VSUP PT=G100 DZ=1 LV=6 KL=1 PI=1 SP=1.066 FO=59    AL=/D1-N31-3-SPR-1008/           
+           
 *SNUB PT=G100 DY=1  LV=6 PR=1
 TANG PT=G110  DX=6.034
 *NRST PT=G110 K1=875  K4=875 DY=1 D1=-10 D2=10 MU=0.3 LV=6 AL=/N31-3-PHNG-1002/
@@ -707,11 +709,11 @@ TANG PT=jj  DY=.1358
 RIGD PT=XG  DY=1.318
 TANG PT=HH2  DY=.6598
 TANG PT=G230 DY=2.785
+VSUP PT=G230 LV=6 DZ=1 PI=1 KL=1 FO=18.4 SP=0.533   AL=/D1-N31-3-SPR-1005/
 BRAD PT=G240 EW=2 RA=1.524
 *TANP  DY=1.670 DZ=-0.973   * PT=G260 EW=2
 *BRAD PT=G290 EW=2 RA=1.524
 TANG PT=G300 DX=-1.524 
-VSUP PT=G300 LV=6 DZ=1 PI=1 KL=1 FO=18.4 SP=0.533   AL=/D1-N31-3-SPR-1005/
 TANG PT=G310 EW=2 DX=-1.858 
  
 TANG PT=G360  DX=-1.789 
@@ -781,7 +783,7 @@ TANG PT=H20  DZ=-2.661 EW=2
 BRAD PT=H40  EW=2 RA=1.524
 TANG PT=H60  DY=1.528 DX=1.551 EW=2
 BRAD PT=H80  EW=2 RA=1.524
-TANG PT=H100 EW=2 DX=1.744 
+VALV PT=H100 EW=2 DX=1.744 PB=V1  
 TANG PT=SS1  DX=.542
 TANG PT=H120      DX=.207                *POT CONNECTION
 TANG PT=H140 EW=2 DX=0.749 
@@ -802,11 +804,11 @@ RIGD PT=H260  DY=1.318
 TANG PT=H270 DY=.4
 *SNUB PT=H270 DY=1 DZ=1 LV=6          AL=/D1-N31-3-SNB-1011/
 TANG PT=H280 EW=2 DY=5.234
+VSUP PT=H280 LV=6 DZ=1 PI=1 KL=1 FO=54.98 SP=1.066    AL=/D1-N31-3-SPR-1009/
 BRAD PT=H300 EW=2 RA=1.524
 *TANG PT=H320 EW=2 DY=1.982  DZ=-1.073
 *BRAD PT=H340 EW=2 RA=1.524
 TANG PT=H350 EW=2 DX=-4.07
-VSUP PT=H350 LV=6 DZ=1 PI=1 KL=1 FO=54.98 SP=1.066    AL=/D1-N31-3-SPR-1009/
 TANG PT=H360 EW=2 DX=-1.403
      
 TANG PT=H400 EW=2 DX=-2.991       
@@ -1865,7 +1867,7 @@ CROS CD=EQ1 OD=3950 WT=30
 
 JUNC PT=A250
 RIGD PT=K1 DZ=-1.975
-TANG PT=K2 DX=13 
+TANG PT=K2 DX=11 
 
 JUNC PT=K1
 TANG PT=K3 DX=-3
@@ -2171,3 +2173,348 @@ FLNG PT=TK31  DZ=-.192 EW=2 MA=0 DF=1238 TF=112 PO=1
 
 JUNC PT=pp
 FLNG PT=TK32  DZ=-.192 EW=2 MA=0 DF=1238 TF=112 PO=1
+
+JUNC PT=XX         
+CROS CD=1016
+TANG PT=400 DY=0.3
+RSTN PT=400 DZ=1
+
+
+JUNC PT=55xx         
+CROS CD=1016
+TANG PT=40xx DY=0.3
+RSTN PT=40xx DZ=1
+
+JUNC PT=51xx         
+CROS CD=1016
+TANG PT=41xx DY=0.3
+RSTN PT=41xx DZ=1
+
+
+
+COOR PT=xA1 AX=-30 AY=-6 AZ=8
+ANCH PT=xA1
+BEAM PT=xA2 PF=xA1               DX=0           DY=0     DZ=2
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+BEAM PT=xA3 PF=xA2               DX=0           DY=0     DZ=2.3
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+
+
+
+COOR PT=xB1 AX=-36 AY=-6 AZ=8
+ANCH PT=xB1
+BEAM PT=xB2 PF=xB1               DX=0           DY=0     DZ=2
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+BEAM PT=xB3 PF=xB2               DX=0           DY=0     DZ=2.3
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+
+COOR PT=xC1 AX=-30 AY=-9 AZ=8
+ANCH PT=xC1
+BEAM PT=xC2 PF=xC1               DX=0           DY=0     DZ=2
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=xC3 PF=xC2               DX=0           DY=0     DZ=2.3
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+
+COOR PT=xD1 AX=-36 AY=-9 AZ=8
+ANCH PT=xD1
+BEAM PT=xD2 PF=xD1               DX=0           DY=0     DZ=2
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+BEAM PT=xD3 PF=xD2               DX=0           DY=0     DZ=2.3
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+
+COOR PT=xE1 AX=-32.8 AY=-6 AZ=8
+ANCH PT=xE1
+BEAM PT=xE2 PF=xE1               DX=0           DY=0     DZ=2
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+BEAM PT=xE3 PF=xE2               DX=0           DY=0     DZ=2.3
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+
+
+COOR PT=xF1 AX=-32.8 AY=-9 AZ=8
+ANCH PT=xF1
+BEAM PT=xF2 PF=xF1               DX=0           DY=0     DZ=2
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+BEAM PT=xF3 PF=xF2               DX=0           DY=0     DZ=2.3
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+JUNC PT=xE2
+RIGD PT=xEm DY=-1.5
+RIGD PT=xF2 DY=-1.5
+
+JUNC PT=xEm
+RIGD PT=xFn DZ=0.001
+
+BEAM PT=xEm PF=xFn               DX=0           DY=0     DZ=0.001
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=5000        HT=7000
+
+
+BEAM PT=xC3 PF=xD3              DX=6           DY=0     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=xA3 PF=xB3              DX=6           DY=0     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+
+
+BEAM PT=xB3 PF=xD3              DX=0           DY=3     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=xA3 PF=xC3              DX=0           DY=3     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+
+COOR PT=hA1 AX=-42.5 AY=1 AZ=8
+ANCH PT=hA1
+BEAM PT=hA2 PF=hA1               DX=0           DY=0     DZ=2
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=hA3 PF=hA2               DX=0           DY=0     DZ=4.4
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+BEAM PT=hA4 PF=hA3               DX=0           DY=0     DZ=5
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+
+
+
+
+COOR PT=hC1 AX=-36 AY=1 AZ=8
+ANCH PT=hC1
+BEAM PT=hC2 PF=hC1               DX=0           DY=0     DZ=2
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+
+
+
+COOR PT=xG1 AX=-42.5 AY=-6 AZ=8
+ANCH PT=xG1
+BEAM PT=xG2 PF=xG1               DX=0           DY=0     DZ=2
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+BEAM PT=xG3 PF=xG2               DX=0           DY=0     DZ=4.4
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=xG4 PF=xG3               DX=0           DY=0     DZ=5
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=xG4 PF=xGm4              DX=-6.5           DY=0     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+
+
+
+
+BEAM PT=xG2 PF=xB2              DX=-6.5           DY=0     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+*BEAM PT=xGm PF=xG2              DX=4           DY=0     DZ=0
+*                    TY=3           XZ=-1 R1=0 R2=0
+*                                                  ME=1           RO=28784
+*                    TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=xGm3 PF=xB3               DX=0           DY=0     DZ=2.1
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=xGm4 PF=xGm3               DX=0           DY=0     DZ=5
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+
+
+BEAM PT=xB2 PF=hG2              DX=0           DY=-7     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=xG2 PF=hA2              DX=0           DY=-7     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+BEAM PT=hG3 PF=hG2               DX=0           DY=0     DZ=4.4
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=hG4 PF=hG3               DX=0           DY=0     DZ=5
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+
+
+
+BEAM PT=hG2 PF=hA2              DX=6.5           DY=0     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=hG3 PF=hA3              DX=6.5           DY=0     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=hG4 PF=hA4              DX=6.5           DY=0     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+
+
+BEAM PT=hA3 PF=xG3              DX=0           DY=7     DZ=0
+                    TY=3            R1=0 R2=0  XZ=-1
+                                                  ME=1           RO=28784
+                      TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=xGm3 PF=xG3              DX=6.5           DY=0     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+
+*JUNC PT=hA3
+*RIGD PT=xGm3  DX=4 DY=-7
+*
+*JUNC PT=hG3
+*RIGD PT=xG3  DX=-4 DY=-7
+*
+
+
+BEAM PT=hG3 PF=xGm3              DX=0           DY=7     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=hG4 PF=xGm4              DX=0           DY=7     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+BEAM PT=xG4 PF=hA4              DX=0           DY=-7     DZ=0
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=400         HT=400
+
+JUNC PT=xGm4
+RIGD PT=hA4 DX=-6.5 DY=7
+
+JUNC PT=xG4
+RIGD PT=hG4i DX=3.25 DY=3.5
+RIGD PT=hG4 DX=3.25 DY=3.5
+
+JUNC PT=hG4i
+RIGD PT=hG5i DZ=0.001 
+*ANCH PT=hG5i
+
+BEAM PT=hG4i PF=hG5i               DX=0           DY=0     DZ=0.001
+                    TY=3           XZ=-1 R1=0 R2=0
+                                                  ME=1           RO=28784
+                    TF=6           TW=6           BF=7600        HT=7000
+
+
+
+
+JUNC PT=hG4
+RIGD PT=hA3 DX=-6.5 DZ=-5
+
+JUNC PT=hA4
+RIGD PT=hG3 DX=6.5 DZ=-5
+
+
+JUNC PT=hA3
+RIGD PT=hG2 DX=6.5 DZ=-4.4
+
+JUNC PT=hG3
+RIGD PT=hA2 DX=-6.5 DZ=-4.4
+
+
+JUNC PT=xG3
+RIGD PT=xB2 DX=6.5 DZ=-4.4
+
+JUNC PT=xGm3
+RIGD PT=xG2 DX=-6.5 DZ=-4.4
+
+JUNC PT=xG4
+RIGD PT=xGm3 DX=6.5 DZ=-5
+
+JUNC PT=xGm4
+RIGD PT=xG3 DX=-6.5 DZ=-5
+
+
+
+
+
