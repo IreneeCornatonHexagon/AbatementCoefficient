@@ -1571,28 +1571,169 @@ In the following analysis, the re-abated coefficient $g_{\mathrm{RCC-MRx,,re\tex
 The elastic and elastoplastic von Mises stress distributions in Section R, corresponding to the elbow midsection, are presented in Figure~\ref{fig:VM_comparison}.
 
 
+%\begin{figure}[htbp]
+%    \centering
+%
+%    \begin{subfigure}{1\textwidth}
+%        \centering
+%        \input{Elastic-VM-stresses-sectionR}
+%%        \caption{Elastic analysis.}
+%        \label{fig:VM_elastic}
+%    \end{subfigure}
+%
+%    \vspace{0.3cm}
+%
+%    \begin{subfigure}{1\textwidth}
+%        \centering
+%        \input{Elastoplastic-VM-stresses-sectionR}
+%%        \caption{Elastic analysis.}
+%        \label{fig:VM_elastic}
+%    \end{subfigure}
+%
+%    \caption{Elastic and elastoplastic von Mises stresses across all layers of Section R, Marc model.}
+%    \label{fig:VM_comparison}
+%\end{figure}
+
+
 \begin{figure}[htbp]
     \centering
-
-    \begin{subfigure}{1\textwidth}
+    \begin{subfigure}[c]{0.65\textwidth}
         \centering
         \input{Elastic-VM-stresses-sectionR}
-%        \caption{Elastic analysis.}
-        \label{fig:VM_elastic}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[c]{0.32\textwidth}  
+        \centering
+		\begin{tikzpicture}[scale=0.8]
+		\pgfplotstableread[header=true]{sectionR_elastic.txt}\elasticdata
+		\begin{axis}[
+		  name=elastic,
+		  at={(-4.8cm,0)},
+		  width=7cm,  %7
+		  height=7cm, %7
+		  axis lines=none,
+		  xmin=-2.55, xmax=2.55,
+		  ymin=-2.55, ymax=2.55,
+		  title={Elastic model},
+		  title style={font=\small\bfseries},
+		  point meta min=0,
+		  point meta max=120, %450
+		  colormap={stress}{
+		    rgb255=(34,139,34)
+		    rgb255=(255,255,0)
+		    rgb255=(255,0,0)
+		  },
+		    colorbar,
+		    colorbar style={
+		    at={(1.05,0.5)},
+		    anchor=west,
+		    height=5.5cm,
+		    width=0.3cm,
+		    ylabel={\(\sigma_{\mathrm{VM}}^{E}\) (\si{MPa})},
+		  },
+		]
+		\addplot[
+		  only marks,
+		  mark=*,
+		  mark size=1.25pt,
+		  scatter,
+		  scatter src=explicit,
+		  scatter/use mapped color={
+		    draw=mapped color,
+		    fill=mapped color
+		  },
+		] table[
+		  x=x,
+		  y=y,
+		  meta=stress_MPa,
+		] {\elasticdata};
+		\draw[black!60] (axis cs:0,0) circle[radius=2.25];
+		\draw[black!35] (axis cs:0,0) circle[radius=1.70];
+		\draw[black!35] (axis cs:0,0) circle[radius=1.43];
+		\draw[black!35] (axis cs:0,0) circle[radius=1.16];
+		\draw[black!35] (axis cs:0,0) circle[radius=0.89];
+		\draw[black!35] (axis cs:0,0) circle[radius=0.62];
+		\end{axis}
+		\end{tikzpicture}
     \end{subfigure}
 
-    \vspace{0.3cm}
+    \vspace{0.5cm}
 
-    \begin{subfigure}{1\textwidth}
+    % ===== Second row =====
+
+    \begin{subfigure}[c]{0.65\textwidth}
         \centering
         \input{Elastoplastic-VM-stresses-sectionR}
-%        \caption{Elastic analysis.}
-        \label{fig:VM_elastic}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[c]{0.32\textwidth}
+        \centering
+		\begin{tikzpicture}[scale=0.8]
+		\pgfplotstableread[header=true]{sectionR_elastoplastic.txt}\epdata
+		
+		
+		\begin{axis}[
+		  at={(4.8cm,0)},
+		  width=7cm,
+		  height=7cm,
+		  axis lines=none,
+		  xmin=-2.55, xmax=2.55,
+		  ymin=-2.55, ymax=2.55,
+		  title={Elastoplastic model},
+		  title style={font=\small\bfseries},
+		  point meta min=0,
+		  point meta max=120, %120
+		  colormap={stress}{
+		    rgb255=(34,139,34)
+		    rgb255=(255,255,0)
+		    rgb255=(255,0,0)
+		  },
+		      colorbar,
+		    colorbar style={
+		    at={(1.05,0.5)},
+		    anchor=west,
+		    height=5.5cm,
+		    width=0.3cm,
+		    ylabel={\(\sigma_{\mathrm{VM}}^{EP}\) (\si{MPa})},
+		  },
+		]
+		\addplot[
+		  only marks,
+		  mark=*,
+		  mark size=1.25pt,
+		  scatter,
+		  scatter src=explicit,
+		  scatter/use mapped color={
+		    draw=mapped color,
+		    fill=mapped color
+		  },
+		] table[
+		  x=x,
+		  y=y,
+		  meta=stress_MPa,
+		] {\epdata};
+		\draw[black!60] (axis cs:0,0) circle[radius=2.25];
+		\draw[black!35] (axis cs:0,0) circle[radius=1.70];
+		\draw[black!35] (axis cs:0,0) circle[radius=1.43];
+		\draw[black!35] (axis cs:0,0) circle[radius=1.16];
+		\draw[black!35] (axis cs:0,0) circle[radius=0.89];
+		\draw[black!35] (axis cs:0,0) circle[radius=0.62];
+		\end{axis}
+		\end{tikzpicture}
     \end{subfigure}
 
-    \caption{Elastic and elastoplastic von Mises stresses across all layers of Section R, Marc model.}
+    \caption{Elastic and elastoplastic von Mises stresses
+    across all layers of Section R, MSC Marc model.}
+
     \label{fig:VM_comparison}
 \end{figure}
+
+
+
+
+
+
+
 
 
 Here, we define the (local) observation parameter $g_{\mathrm{Marc}}$ as the ratio of the von Mises stress obtained from the elastoplastic analysis to that obtained from the corresponding elastic analysis, both evaluated at the same point, identified by its curvilinear abscissa $s$, within the considered cross-section:
@@ -1825,6 +1966,7 @@ The concept of $g_{\mathrm{section, Marc}}$ is motivated by the fact that, in co
 
 \begin{table}[htbp]
 \centering
+\small
 \caption{Comparison of stress reduction factors at 18 cross-sections
 between Marc and Roche's method}
 \label{tab:g_global_comparison}

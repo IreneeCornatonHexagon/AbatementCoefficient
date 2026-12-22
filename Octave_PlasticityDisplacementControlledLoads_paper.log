@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  22 DEC 2026 09:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  22 DEC 2026 11:01
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -881,6 +881,9 @@ LaTeX Warning: Label `fig:VM_elastic' multiply defined.
 
 LaTeX Warning: Label `sub@fig:VM_elastic' multiply defined.
 
+
+LaTeX Warning: Label `fig:VM_comparison' multiply defined.
+
 )
 \openout1 = `Octave_PlasticityDisplacementControlledLoads_paper.aux'.
 
@@ -1174,58 +1177,71 @@ ne 1424.
  [18 <./figures/Moment-distributions-PEPS.png> <./figures/All-sections-observat
 ion.png>]
 [19] (./Elastic-VM-stresses-sectionR.tex)
-(./Elastoplastic-VM-stresses-sectionR.tex) [20]
-<figures/fig_nuages.pdf, id=494, 469.47046pt x 182.09764pt>
+PGFPlots: reading {sectionR_elastic.txt}
+
+Overfull \hbox (7.2pt too wide) in paragraph at lines 1657--1658
+ [][] 
+ []
+
+(./Elastoplastic-VM-stresses-sectionR.tex)
+PGFPlots: reading {sectionR_elastoplastic.txt}
+
+Overfull \hbox (7.21149pt too wide) in paragraph at lines 1722--1723
+ [][] 
+ []
+
+[20]
+<figures/fig_nuages.pdf, id=499, 469.47046pt x 182.09764pt>
 File: figures/fig_nuages.pdf Graphic file (type pdf)
 <use figures/fig_nuages.pdf>
-Package pdftex.def Info: figures/fig_nuages.pdf  used on input line 1637.
+Package pdftex.def Info: figures/fig_nuages.pdf  used on input line 1778.
 (pdftex.def)             Requested size: 386.95897pt x 150.0907pt.
 PGFPlots: reading {colorizeSection2.txt}
 PGFPlots: reading {colorizeSection2.txt}
- [21 <./figures/fig_nuages.pdf>] [22] [23] [24
+ [21 <./figures/fig_nuages.pdf>] [22] [23
 
-] [25
-
-]
-Underfull \hbox (badness 10000) in paragraph at lines 2031--2032
-
- []
-
-[26
-
-] [27] [28] [29] [30]
-Underfull \hbox (badness 10000) in paragraph at lines 2550--2551
-
- []
-
-[31
+] [24
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 2642--2643
+Underfull \hbox (badness 10000) in paragraph at lines 2173--2174
+
+ []
+
+[25
+
+] [26] [27] [28] [29]
+Underfull \hbox (badness 10000) in paragraph at lines 2692--2693
+
+ []
+
+[30
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 2784--2785
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2652--2653
+Underfull \hbox (badness 10000) in paragraph at lines 2794--2795
+
+ []
+
+[31]
+Underfull \hbox (badness 10000) in paragraph at lines 2835--2836
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2845--2846
 
  []
 
 [32]
-Underfull \hbox (badness 10000) in paragraph at lines 2693--2694
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 2703--2704
-
- []
-
-[33]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [34
+ [33
 
 ] (./Octave_PlasticityDisplacementControlledLoads_paper.aux)
  ***********
@@ -1241,49 +1257,61 @@ _paper.out' has not changed.
 (rerunfilecheck)             Checksum: D509F17CE53D79D676CD4EB82631FDE8;8042.
  ) 
 Here is how much of TeX's memory you used:
- 42611 strings out of 467349
- 1011138 string characters out of 5419862
- 3414195 words of memory out of 5000000
- 70656 multiletter control sequences out of 15000+600000
+ 42727 strings out of 467349
+ 1013828 string characters out of 5419862
+ 3421199 words of memory out of 5000000
+ 70766 multiletter control sequences out of 15000+600000
  661713 words of font info for 245 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,21n,118p,1458b,2479s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/tex
-live/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texlive/2026
-/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2026/texmf-di
-st/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/texlive/2026/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmmi5.pfb><c:/texlive/2026/texmf-dist/fonts/type1/publ
-ic/amsfonts/cm/cmmi6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfont
-s/cm/cmmi7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8
-.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><c:/t
-exlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/texlive/202
-6/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb><c:/texlive/2026/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/texlive/2026/texmf-dist/fonts/typ
-e1/public/amsfonts/cm/cmr7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/a
-msfonts/cm/cmr8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/
-cmr9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-<c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb><c:/texliv
-e/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><c:/texlive/2026/tex
-mf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/texlive/2026/texmf-dist/fo
-nts/type1/public/amsfonts/cm/cmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/
-public/cm-super/sfbx0800.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-
-super/sfbx0900.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx
-1000.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb><
-c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb><c:/texlive
-/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1728.pfb><c:/texlive/2026/texm
-f-dist/fonts/type1/public/cm-super/sfrm0600.pfb><c:/texlive/2026/texmf-dist/fon
-ts/type1/public/cm-super/sfrm0700.pfb><c:/texlive/2026/texmf-dist/fonts/type1/p
-ublic/cm-super/sfrm0800.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-s
-uper/sfrm0900.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1
-000.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb><c
-:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti0800.pfb><c:/texlive/
-2026/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb><c:/texlive/2026/texmf
--dist/fonts/type1/public/cm-super/sftt1000.pfb>
-Output written on Octave_PlasticityDisplacementControlledLoads_paper.pdf (34 pa
-ges, 2322636 bytes).
+ 99i,21n,118p,1458b,2702s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{table.caption.32} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.29} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.27} has been referenced but does not
+ exist, replaced by a fixed one
+
+<c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/texli
+ve/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texlive/2026/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2026/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/texlive/2026/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmmi5.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmmi6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmmi7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.p
+fb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><c:/tex
+live/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/texlive/2026/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb><c:/texlive/2026/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/texlive/2026/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmr7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmr8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+r9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c
+:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb><c:/texlive/
+2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><c:/texlive/2026/texmf
+-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/texlive/2026/texmf-dist/font
+s/type1/public/amsfonts/cm/cmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/pu
+blic/cm-super/sfbx0800.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-su
+per/sfbx0900.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx10
+00.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb><c:
+/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb><c:/texlive/2
+026/texmf-dist/fonts/type1/public/cm-super/sfbx1728.pfb><c:/texlive/2026/texmf-
+dist/fonts/type1/public/cm-super/sfrm0600.pfb><c:/texlive/2026/texmf-dist/fonts
+/type1/public/cm-super/sfrm0700.pfb><c:/texlive/2026/texmf-dist/fonts/type1/pub
+lic/cm-super/sfrm0800.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-sup
+er/sfrm0900.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm100
+0.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb><c:/
+texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti0800.pfb><c:/texlive/20
+26/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb><c:/texlive/2026/texmf-d
+ist/fonts/type1/public/cm-super/sftt1000.pfb>
+Output written on Octave_PlasticityDisplacementControlledLoads_paper.pdf (33 pa
+ges, 2447373 bytes).
 PDF statistics:
- 910 PDF objects out of 1000 (max. 8388607)
- 691 compressed objects within 7 object streams
- 163 named destinations out of 1000 (max. 500000)
- 66392 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 913 PDF objects out of 1000 (max. 8388607)
+ 693 compressed objects within 7 object streams
+ 165 named destinations out of 1000 (max. 500000)
+ 66404 words of extra memory for PDF output out of 74296 (max. 10000000)
 
