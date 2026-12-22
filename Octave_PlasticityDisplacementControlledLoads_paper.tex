@@ -82,7 +82,14 @@
 \begin{abstract}
 Piping is commonly assessed using linear-elastic calculations. Because these calculations do not directly describe the local redistribution of stress and strain after yielding, their results require a posteriori interpretation, including stress classification and consideration of elastic follow-up. This effect can be important at elevated temperature: when inelastic deformation is concentrated in a limited region while most of the structure remains elastic, the surrounding structure acts as a spring and can drive substantial local deformation, even when the applied loading would otherwise be considered self-limiting. This paper examines the physical meaning of elastic follow-up and its treatment in the RCC-MRx rules, focusing on the monotonic elastic follow-up factor $r_M$ and the abatement coefficient $g$ applied to displacement-controlled moments in type-P assessment against immediate excessive deformation and plastic instability.
 
-The code methodology is compared with elastic and elasto-plastic analyses of a stainless-steel piping configuration with an elbow subjected to restrained thermal expansion. A beam-based piping model, using a bend flexibility factor, is first compared with a shell finite-element model; the elastic anchor moments agree closely when the flexibility factor is included. For the investigated case, the RCC-MRx coefficient is approximately $0.324$, while the ratio of elasto-plastic to elastic anchor reaction moments is approximately $0.442$ at the benchmark loading. The latter is a preliminary result obtained with different geometric options in the elastic and elasto-plastic analyses. The study is limited to monotonic loading without pressure or creep.
+The code methodology is compared with elastic and elasto-plastic analyses of a stainless-steel piping configuration with an elbow subjected to restrained thermal expansion. A beam-based piping model, using a bend flexibility factor, is first compared with a shell finite-element model; the elastic anchor moments agree closely when the flexibility factor is included. For the investigated case, the RCC-MRx abatement coefficient is approximately $0.324$. However, this coefficient is a global regulatory parameter used in the assessment of Type-P $\overline{s_m+s_b}$ stresses and cannot be directly correlated with the ratios of elastoplastic to elastic stresses obtained from detailed shell finite-element analyses. A re-abatement procedure is therefore proposed to reduce the elastic stresses to estimated elastoplastic stress levels. The resulting local re-abated abatement coefficients are then compared with those derived from shell finite-element analyses performed under different geometric assumptions in the elastic and elastoplastic models. The study is limited to monotonic loading, excluding internal pressure and creep.
+
+
+
+
+
+
+%while the ratio of elasto-plastic to elastic anchor reaction moments is approximately $0.442$ at the benchmark loading. The latter is a preliminary result obtained with different geometric options in the elastic and elasto-plastic analyses. The study is limited to monotonic loading without pressure or creep.
 \end{abstract}
 
 \vspace{2\baselineskip}
@@ -1933,7 +1940,7 @@ Again, very good agreement is observed between the maximum elastoplastic stresse
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsubsection{Second observation - moment ratios}
+\subsubsection{Second observation - Moment ratios and cross-sectional maximum von Mises stress ratios}
 \label{sec:global-indicators}
 
 Unlike the local comparisons in Section~\ref{sec:local_observation}, the following analysis focuses on cross-section-level indicators. As established in Section~\ref{subsec:coeff_g}, the abatement coefficient quantifies the stress ratio between different types of analyses. However, since a single value of $g$ is considered for each cross-section, and stresses are directly related to the corresponding section moments, the present analysis first focuses on comparing the moments obtained at the anchor point and at Section R of the elbow. For the present shell analyses, the ratio of the magnitudes of the elastoplastic and elastic $z$-reaction moments at anchor node 16282 is given by
@@ -2034,7 +2041,7 @@ The method was examined using a simple piping configuration subjected to restrai
 
 Further work should consider non-zero internal pressure and additional piping configurations. Pressure can affect elbow ovalisation and flexibility, while the associated primary pressure stress also enters the calculation of $g$. Studying these combined effects, together with different geometries and boundary conditions, would provide a broader assessment of the method.
 
-The calculated abatement coefficient is also sensitive to the assumed work-hardening law. A NewSolver sensitivity study was performed on the same pressure-free thermal case at \SI{550}{\celsius}, varying the Ramberg--Osgood parameter $n_0$ with all other model inputs unchanged except $C_0$ where indicated. Table~\ref{tab:conclusion-hardening-sensitivity} compares two series: a fixed $C_0=1.198$, and a recalibrated $C_0=5^{n_0}$, which preserves the curve's \SI{0.2}{\percent} proof stress at \SI{106}{MPa} according to Eq.~\eqref{eq:RO}. The reported $r_M$ values are identical to the precision shown for both series.
+The calculated abatement coefficient is also sensitive to the assumed work-hardening law. A NewSolver (PEPS) sensitivity study was performed on the same pressure-free thermal case at \SI{550}{\celsius}, varying the Ramberg--Osgood parameter $n_0$ with all other model inputs unchanged except $C_0$ where indicated. Table~\ref{tab:conclusion-hardening-sensitivity} compares two series: a fixed $C_0=1.198$, and a recalibrated $C_0=5^{n_0}$, which preserves the curve's \SI{0.2}{\percent} proof stress at \SI{106}{MPa} according to Eq.~\eqref{eq:RO}. The reported $r_M$ values are identical to the precision shown for both series.
 
 \begin{table}[htbp]
 \centering
@@ -2062,7 +2069,7 @@ The contrasting trends show that the apparent sensitivity of $g$ to $n_0$ depend
 
 The reference RCC-MRx curve uses fixed values of $n_0$ and $C_0$, while the proof stress depends on temperature. Experimental identification of Ramberg--Osgood parameters for 316LN has been reported at different temperatures~\cite{Pandey2024}, and other fitted parameters are available for tensile tests at \SI{288}{\celsius}~\cite{Cunto2017}. These results are not directly interchangeable with the RCC-MRx parameters because the material, strain measures and fitting ranges must be considered. Further work could identify curves representative of the material and operating temperature, then assess their effect on $r_M$ and $g$ against consistent elasto-plastic analyses. The present sensitivity study does not quantify that temperature effect or establish the applicability of alternative parameters in a code assessment.
 
-The evaluation of global resilience also merits investigation when elastic properties vary along the piping system, for example in multi-material configurations or under temperature gradients. An energy-based formulation may require weighting by local elastic compliance, rather than by stress squared alone. Under the appropriate assumptions, the two weightings coincide for a uniform Young's modulus. Further work should examine the assumptions involved in reducing the energy expression to a piping formulation, including the influence of Poisson's ratio, and assess the consequences for $r_M$ and $g$.
+The evaluation of global resilience also merits investigation when elastic properties vary along the piping system, for example in multi-material configurations or under temperature gradients. An energy-based formulation may require weighting by local elastic compliance, rather than by stress squared alone as currently prescribed by the code. Under the appropriate assumptions, the two weightings coincide for a uniform Young's modulus. Further work should examine the assumptions involved in reducing the energy expression to a piping formulation, including the influence of Poisson's ratio, and assess the consequences for $r_M$ and $g$.
 
 % =============================================================================
 \section*{Acknowledgements}
