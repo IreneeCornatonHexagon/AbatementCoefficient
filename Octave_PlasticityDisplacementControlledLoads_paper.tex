@@ -84,12 +84,6 @@ Piping is commonly assessed using linear-elastic calculations. Because these cal
 
 The code methodology is compared with elastic and elasto-plastic analyses of a stainless-steel piping configuration with an elbow subjected to restrained thermal expansion. A beam-based piping model, using a bend flexibility factor, is first compared with a shell finite-element model; the elastic anchor moments agree closely when the flexibility factor is included. For the investigated case, the RCC-MRx abatement coefficient is approximately $0.324$. However, this coefficient is a global regulatory parameter used in the assessment of Type-P $\overline{s_m+s_b}$ stresses and cannot be directly correlated with the ratios of elastoplastic to elastic stresses obtained from detailed shell finite-element analyses. A re-abatement procedure is therefore proposed to reduce the elastic stresses to estimated elastoplastic stress levels. The resulting local re-abated abatement coefficients are then compared with those derived from shell finite-element analyses performed under different geometric assumptions in the elastic and elastoplastic models. The study is limited to monotonic loading, excluding internal pressure and creep.
 
-
-
-
-
-
-%while the ratio of elasto-plastic to elastic anchor reaction moments is approximately $0.442$ at the benchmark loading. The latter is a preliminary result obtained with different geometric options in the elastic and elasto-plastic analyses. The study is limited to monotonic loading without pressure or creep.
 \end{abstract}
 
 \vspace{2\baselineskip}
@@ -120,7 +114,7 @@ $g_{\mathrm{VM}}$ & Effective factor from the ratio of elasto-plastic to elastic
 $\sigma^E_{\mathrm{VM}}$ & von Mises stress obtained from the elastic analysis used in the benchmark. \\
 $\sigma^{EP}_{\mathrm{VM}}$ & von Mises stress obtained from the elastoplastic analysis used in the benchmark. \\
 \addlinespace
-\multicolumn{2}{@{}l}{\textbf{Material behaviour}} \\[2pt]
+\multicolumn{2}{@{}l}{\textbf{Material behavior}} \\[2pt]
 $E$ & Young's modulus. \\
 $\sigma$ & Stress; in the calculation of $g$, the prescribed target stress. \\
 $\varepsilon_t,\ \varepsilon_e,\ \varepsilon_p$ & Total, elastic and plastic strain, respectively. \\
@@ -147,6 +141,10 @@ $(m)'_R,\ m_1$ & Resultant bending and torsional moments due to imposed displace
 $B_2$ & Stress index used for bending in the reference-stress calculation. \\
 $\sigma_P$ & Primary pressure stress in Eq.~\eqref{eq:gfull}; in the three-bar example, the same notation denotes the stress at the primary-load point P. \\
 $S^*$ & Stress limit used in the RCC-MRx $\overline{s_m+s_b}$ assessment. \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{Softwares used for analysis}} \\[2pt]
+$\text{PepS (PIPESTRESS)}$ &  version 8.0, including NewSolver 01.00.00.0295. Octave piping analysis software, used for the linear-elastic beam model. \\
+$\text{MSC Marc}$ &   version 2025.2. Cadence's finite element analysis software, used for the elastic and elastoplastic shell models.\\
 \end{longtable}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -185,9 +183,9 @@ Piping systems may extend over kilometres, making a detailed three-dimensional f
 
 In the Timoshenko beam formulation used in this work, a two-node spatial element has six degrees of freedom at each node: three translations and three rotations, for a total of twelve. In addition to axial deformation, bending and torsion, Timoshenko beam theory accounts for transverse shear deformation. This model provides an efficient way to calculate displacements and sectional forces and moments throughout the piping system.
 
-A conventional beam element does not explicitly represent deformation of the pipe cross-section. This limitation is particularly important for bends: under bending, the initially circular section tends to ovalise, making the bend more flexible than a model that retains an undeformed cross-section. Figures~\ref{fig:vonmises} and \ref{fig:ovalisation_full} illustrate the effect in a shell model. To account for this additional flexibility in beam-based piping analysis, design codes provide bend flexibility factors.
+A conventional beam element does not explicitly represent deformation of the pipe cross-section. This limitation is particularly important for bends: under bending, the initially circular section tends to ovalize, making the bend more flexible than a model that retains an undeformed cross-section. Figures~\ref{fig:vonmises} and \ref{fig:ovalisation_full} illustrate the effect in a shell model. To account for this additional flexibility in beam-based piping analysis, design codes provide bend flexibility factors.
 
-Early work by von K\'arm\'an and Hovgaard addressed bend flexibility, and simplified approximations were subsequently developed by Beskin. For the smooth, unpressurised elbow considered in the benchmark, the flexibility factor $k$ is expressed in terms of the non-dimensional flexibility characteristic $h$ as
+Early work by von K\'arm\'an and Hovgaard addressed bend flexibility, and simplified approximations were subsequently developed by Beskin. For the smooth, unpressurized elbow considered in the benchmark, the flexibility factor $k$ is expressed in terms of the non-dimensional flexibility characteristic $h$ as
 \begin{equation}
 h = \frac{t\,R}{r^{2}}, \qquad k = \frac{1.65}{h},
 \label{eq:flexfactor}
@@ -200,7 +198,7 @@ Flexibility factors address the overall deformation of bends, whereas stress int
 
 \subsection{Linear elastic analysis}
 
-The one-dimensional model describes the geometry and structural degrees of freedom; a material law is also required to calculate its response. Standard piping calculations generally assume linear elastic material behaviour, using Hooke's law to obtain displacements and sectional forces and moments under the specified loads. Stresses are then evaluated from the calculated loads and the relevant piping-code expressions.
+The one-dimensional model describes the geometry and structural degrees of freedom; a material law is also required to calculate its response. Standard piping calculations generally assume linear elastic material behavior, using Hooke's law to obtain displacements and sectional forces and moments under the specified loads. Stresses are then evaluated from the calculated loads and the relevant piping-code expressions.
 
 Hooke's law is retained for the elastic strain component throughout this work: in uniaxial notation, $\sigma=E\varepsilon_e$. When plasticity is included, the total strain is $\varepsilon_t=\varepsilon_e+\varepsilon_p$, so $\sigma=E\varepsilon_t$ no longer applies; the plastic component is modelled separately by the Ramberg--Osgood law introduced in Section~\ref{sec:RO}.
 
@@ -242,7 +240,7 @@ Figures~\ref{fig:imposed-force-beam} and~\ref{fig:imposed-displacement-hinge} co
 \end{figure}
 \FloatBarrier
 
-Now consider the same beam with an imposed midspan displacement $\delta=\delta_1+\delta_2$. In the idealised plastic-hinge model of Figure~\ref{fig:imposed-displacement-hinge}, $\delta_1$ brings the central section to its plastic moment, without a plastic hinge before that threshold. During the additional displacement $\delta_2$, plastic rotation at the hinge accommodates part of the imposed displacement. For an elastic--perfectly plastic hinge, the central moment remains at its plastic value rather than increasing as in the entirely elastic prediction.
+Now consider the same beam with an imposed midspan displacement $\delta=\delta_1+\delta_2$. In the idealized plastic-hinge model of Figure~\ref{fig:imposed-displacement-hinge}, $\delta_1$ brings the central section to its plastic moment, without a plastic hinge before that threshold. During the additional displacement $\delta_2$, plastic rotation at the hinge accommodates part of the imposed displacement. For an elastic--perfectly plastic hinge, the central moment remains at its plastic value rather than increasing as in the entirely elastic prediction.
 
 \begin{figure}[htbp]
 \centering
@@ -293,7 +291,7 @@ The additional displacement is thus accommodated with a smaller increase in forc
 
 The preceding beam examples illustrate the different responses to applied forces and imposed displacements. To account for these differences in design, piping codes distinguish between \emph{primary} and \emph{secondary} stresses. Primary stresses are associated with the equilibrium of applied loads, such as pressure or weight. Secondary stresses arise from compatibility constraints, for example those associated with restrained thermal expansion, and are commonly described as self-limiting. \\
 Figure~\ref{fig:P_S} illustrates these two stress categories.  \textbf{E} represents the stress state of a material point predicted by an elastic analysis.  \textbf{P} and \textbf{S} represent the corresponding stress states under primary and secondary loads, respectively, when elastoplastic behavior is considered.\\
-For the idealised uniaxial, force-controlled case shown in Figure~\ref{fig:P_S}, equilibrium requires $\sigma_P=\sigma_E$, while plasticity may cause the strain $\varepsilon_P$ to exceed the elastic prediction $\varepsilon_E$. In a structure, load-controlled stresses can contribute to excessive deformation and plastic collapse, as well as elastic or elastoplastic instability. The equality $\sigma_P=\sigma_E$ shown in the figure illustrates this simple case and is not a general statement that local stresses cannot redistribute after yielding.
+For the idealized uniaxial, force-controlled case shown in Figure~\ref{fig:P_S}, equilibrium requires $\sigma_P=\sigma_E$, while plasticity may cause the strain $\varepsilon_P$ to exceed the elastic prediction $\varepsilon_E$. In a structure, load-controlled stresses can contribute to excessive deformation and plastic collapse, as well as elastic or elastoplastic instability. The equality $\sigma_P=\sigma_E$ shown in the figure illustrates this simple case and is not a general statement that local stresses cannot redistribute after yielding.
 
 \begin{figure}[htbp]
 \centering
@@ -357,7 +355,7 @@ For the idealised uniaxial, force-controlled case shown in Figure~\ref{fig:P_S},
 \label{fig:P_S}
 \end{figure}
 
-For the idealised displacement-controlled case in Figure~\ref{fig:P_S}, the total strain is prescribed, so that $\varepsilon_S=\varepsilon_E$. Plasticity can then reduce the stress below the elastic prediction: $\sigma_S\leq\sigma_E$. Part of the imposed strain is accommodated by plastic deformation, reducing the elastic strain and therefore the stress~\cite{Roche1981EFU}. Restrained thermal expansion, anchor movements and differential settlement can generate secondary stresses; their cyclic variation may contribute to fatigue or progressive deformation. In an actual piping system, however, an imposed displacement at the boundary does not necessarily prescribe the strain at each section: elastic follow-up can allow local plastic strains to increase, as discussed in Section~\ref{sec:EFF}.
+For the idealized displacement-controlled case in Figure~\ref{fig:P_S}, the total strain is prescribed, so that $\varepsilon_S=\varepsilon_E$. Plasticity can then reduce the stress below the elastic prediction: $\sigma_S\leq\sigma_E$. Part of the imposed strain is accommodated by plastic deformation, reducing the elastic strain and therefore the stress~\cite{Roche1981EFU}. Restrained thermal expansion, anchor movements and differential settlement can generate secondary stresses; their cyclic variation may contribute to fatigue or progressive deformation. In an actual piping system, however, an imposed displacement at the boundary does not necessarily prescribe the strain at each section: elastic follow-up can allow local plastic strains to increase, as discussed in Section~\ref{sec:EFF}.
 
 Piping design codes use these categories and the associated failure modes to define assessment criteria for results obtained from elastic calculations. This provides a practical alternative to detailed nonlinear analysis within the scope of the applicable rules.
 
@@ -369,7 +367,7 @@ Piping design codes use these categories and the associated failure modes to def
 % =============================================================================
 \section{Elastic follow-up}
 % =============================================================================
-As discussed in Section~\ref{sec:Intro}, piping design rules use elastic calculations and stress classification to assess structural behaviour. When inelastic deformation is concentrated in part of a piping system, the surrounding structure can continue to act as a spring on that region. This interaction, known as \emph{elastic follow-up}, makes the local response dependent on the behaviour of the system as a whole \cite{RCCMRx,ASMEIII5}.
+As discussed in Section~\ref{sec:Intro}, piping design rules use elastic calculations and stress classification to assess structural behavior. When inelastic deformation is concentrated in part of a piping system, the surrounding structure can continue to act as a spring on that region. This interaction, known as \emph{elastic follow-up}, makes the local response dependent on the behavior of the system as a whole \cite{RCCMRx,ASMEIII5}.
 
 Figure~\ref{fig:clothespin-analogy} illustrates this interaction by analogy.
 \begin{figure}[H]
@@ -422,11 +420,11 @@ Figure~\ref{fig:clothespin-analogy} illustrates this interaction by analogy.
 \label{fig:clothespin-analogy}
 \end{figure}
 
-The present paper considers monotonic plasticity in the negligible-creep regime. Roche's report on elevated-temperature piping \cite{Roche1985} provides important background on the interaction between local and global behaviour, but addresses creep relaxation; its results are therefore distinguished here from the monotonic RCC-MRx rules. In RB~3643.31 and RB~3651.113, RCC-MRx provides a practical route to account for elastic follow-up and the effect of plasticity on displacement-controlled moments.
+The present paper considers monotonic plasticity in the negligible-creep regime. Roche's report on elevated-temperature piping \cite{Roche1985} provides important background on the interaction between local and global behavior, but addresses creep relaxation; its results are therefore distinguished here from the monotonic RCC-MRx rules. In RB~3643.31 and RB~3651.113, RCC-MRx provides a practical route to account for elastic follow-up and the effect of plasticity on displacement-controlled moments.
 
 The monotonic plastic response is represented here by a Ramberg--Osgood law, specified first below before its use in the physical illustration and in the subsequent code assessment.
 
-\subsection{Monotonic material behaviour}
+\subsection{Monotonic material behavior}
 \label{sec:RO}
 
 To model the elasto-plastic material response, the Ramberg--Osgood law is used in its general textbook form, decomposing the total strain into an elastic and a power-law plastic part,
@@ -523,7 +521,7 @@ Figure~\ref{fig:RO-n0-parametric} compares the benchmark curve with lower values
 
 \subsubsection{Three beams illustration}
 
-To illustrate elastic follow-up, Roland L. Roche \cite{Roche1987} proposed a test involving three bars of identical geometry. Bar 1 is subjected to a primary load, while Bar 2 is subjected to a secondary load. Bar 3 is identical to the other two bars but is connected to an additional spring and is also subjected to a secondary load. In his conclusions, Roland L. Roche showed that Bar 3, although subjected only to a secondary load, exhibits an intermediate behavior between those associated with purely primary and purely secondary loading. With our own selected beam geometry and material, the test is reproduced and shown in figure \ref{fig:3beams}; detailed calculations are given in Appendix~\ref{application_roche}.
+To illustrate elastic follow-up, Roland L. Roche \cite{Roche1987} proposed a test involving three bars of identical geometry. Bar 1 is subjected to a primary load, while Bar 2 is subjected to a secondary load. Bar 3 is identical to the other two bars but is connected to an additional spring and is also subjected to a secondary load. In his conclusions, Roland L. Roche showed that Bar 3, although subjected only to a secondary load, exhibits an intermediate behavior between those associated with purely primary and purely secondary loading. With our own selected beam geometry and material, the test is reproduced and shown in figure \ref{fig:3beams}; detailed calculations are given in Appendix~\ref{application_roche}. \\
 
  \begin{figure}[htbp] 
 \centering 
@@ -555,9 +553,9 @@ To illustrate elastic follow-up, Roland L. Roche \cite{Roche1987} proposed a tes
 \end{figure}
 
 
-The applied forces and imposed displacements for the three beams were selected such that, under a purely elastic analysis, all three beams exhibit the same stress and strain state \textbf{E}: $ \varepsilon_E=0.081\%$ and $\sigma_E = 126\,\mathrm{MPa}$. \\
+The applied forces and imposed displacements for the three beams were selected such that, under a purely elastic analysis, all three beams exhibit the same stress and strain state \textbf{E}: $ \varepsilon_E=0.081\%$ and $\sigma_E = 126\,\mathrm{MPa}$. 
 
-When the Ramberg--Osgood plasticity law described in Section~\ref{sec:RO} is introduced into the common section, beam 1 (point \textbf{P}) exhibits a purely primary stress response, as expected: $ \varepsilon_P=1\% >  \varepsilon_E $ and $\sigma_P = 126\,\mathrm{MPa}=\sigma_E$. Similarly, beam 2 (point \textbf{S}) exhibits a purely secondary stress response: $ \varepsilon_S=0.081\% =  \varepsilon_E $ and $\sigma_S = 82.3\,\mathrm{MPa} < \sigma_E$. This distinction between primary and secondary load responses was previously illustrated in Figure~\ref{fig:P_S} and is reproduced here in Figure~\ref{fig:deviation}. However, beam 3 (point \textbf{SP}), \emph{although subjected to a secondary load}, exhibits an intermediate stress state between the purely secondary and purely primary configurations. Point SP lies between points S and P on the elasto-plastic stress--strain curve: $ \varepsilon_S<  \left( \varepsilon_{PS}=0.16\% \right) < \varepsilon_P $ and  $\sigma_S < \left( \sigma_{SP}= 95.85\,\mathrm{MPa} \right) < \sigma_P $. \\
+When the Ramberg--Osgood plasticity law described in Section~\ref{sec:RO} is introduced into the common section, beam 1 (point \textbf{P}) exhibits a purely primary stress response, as expected: $ \varepsilon_P=1\% >  \varepsilon_E $ and $\sigma_P = 126\,\mathrm{MPa}=\sigma_E$. Similarly, beam 2 (point \textbf{S}) exhibits a purely secondary stress response: $ \varepsilon_S=0.081\% =  \varepsilon_E $ and $\sigma_S = 82.3\,\mathrm{MPa} < \sigma_E$. This distinction between primary and secondary load responses was previously illustrated in Figure~\ref{fig:P_S} and is reproduced here in Figure~\ref{fig:deviation}. However, beam 3 (point \textbf{SP}), \emph{although subjected to a secondary load}, exhibits an intermediate stress state between the purely secondary and purely primary configurations. Point SP lies between points S and P on the elasto-plastic stress--strain curve: $ \varepsilon_S<  \left( \varepsilon_{PS}=0.16\% \right) < \varepsilon_P $ and  $\sigma_S < \left( \sigma_{SP}= 95.85\,\mathrm{MPa} \right) < \sigma_P $. 
 
 \begin{figure}[htbp]
 \centering
@@ -655,7 +653,7 @@ Similarly, for point D, the initial spring stiffness is reduced to \(k/16\), and
 					anchor=north east,
 					font=\scriptsize,
 						   },
-			         width=9cm, height=7.2cm   %10 x 8
+			         width=10cm, height=8cm   %10 x 8
 				]
 
 				\addplot[thick, blue, domain=0:0.1] {1550*x};
@@ -685,33 +683,24 @@ Similarly, for point D, the initial spring stiffness is reduced to \(k/16\), and
 				\node at (axis cs:0.21,130) {$ ( \varepsilon_E,\sigma_E)$};
 
 				\node at (axis cs:0.083,77) {\textbf{S}};
-				\node[fill=white, inner sep=1pt] at (axis cs:0.13,25) {\textcolor{black}{$k_{\mathrm{spring}}=\infty$}};
+				\node[rotate=-90][fill=none, inner sep=1pt] at (axis cs:0.099,34) {\tiny \textcolor{black}{$k_{\mathrm{spring}}=\infty$ ; $r_M=0$}};
+				%\node at (axis cs:0.083,15) {\tiny \textcolor{black}{$r_M=0$}};   %myGreen
 
 				\node at (axis cs:1,118) {\textbf{P}};
-				\node[fill=white, inner sep=1pt] at (axis cs:0.7,126){\textcolor{black}{$k_{\mathrm{spring}}=0$}};
-
+				\node[fill=none, inner sep=1pt] at (axis cs:0.7,128){\tiny \textcolor{black}{$k_{\mathrm{spring}}=0$ and $r_M=\infty$}};
+				%\node at (axis cs:0.7,115){\tiny $\mathcolor{black}{r_M=\infty}$}; %myGreen
+			        
 				\node at (axis cs:0.12,83) {\textbf{B}};
-				\node at (axis cs:0.21,60) {\textcolor{black}{$k/2$}};
+				\node[rotate=-74] at (axis cs:0.21,40) {\tiny \textcolor{black}{$k/2$ and $r_M=2$}};
+                   		%\node[fill=none, inner sep=0.5pt] at (axis cs:0.23,51) {\tiny \textcolor{black}{$r_M=2$}}; %myGreen
 
 				\node at (axis cs:0.165,90) {\textbf{SP}};
-				\node at (axis cs:0.32,60) {\textcolor{black}{$k/4$}};
+				\node[rotate=-61] at (axis cs:0.3,50) {\tiny \textcolor{black}{$k/4$ and $r_M=4$}};
+			        % \node[fill=none, inner sep=0.5pt] at (axis cs:0.35,51) {\tiny \textcolor{black}{$r_M=4$}}; %myGreen
 
 				\node at (axis cs:0.283,100) {\textbf{D}};
-				\node at (axis cs:0.55,80) {\textcolor{black}{$k/16$}};
-
-
-
-				\node at (axis cs:0.083,15) {\tiny \textcolor{black}{$r_M=0$}};   %myGreen
-
-				\node at (axis cs:0.7,115){\tiny $\mathcolor{black}{r_M=\infty}$}; %myGreen
-
-				\node[fill=white, inner sep=0.5pt] at (axis cs:0.23,51) {\tiny \textcolor{black}{$r_M=2$}}; %myGreen
-
-
-				\node[fill=white, inner sep=0.5pt] at (axis cs:0.35,51) {\tiny \textcolor{black}{$r_M=4$}}; %myGreen
-
-
-				\node at (axis cs:0.55,70) {\tiny \textcolor{black}{$r_M=16$}}; %myGreen
+				\node[rotate=-25] at (axis cs:0.55,85) {\tiny \textcolor{black}{$k/16$ and $r_M=16$}};
+				%\node at (axis cs:0.55,70) {\tiny \textcolor{black}{$r_M=16$}}; %myGreen
 
 
 			\end{axis}
@@ -745,7 +734,7 @@ However, a more fundamental measure is required to characterize the phenomenon i
 \label{sec:rccmrx}
 % =============================================================================
 
-The RCC-MRx monotonic elastic follow-up factor relates the local response to the behaviour of the whole piping system. The simplified derivations and their assumptions are retained for review in Appendix~\ref{ApdxB}.
+The RCC-MRx monotonic elastic follow-up factor relates the local response to the behavior of the whole piping system. The simplified derivations and their assumptions are retained for review in Appendix~\ref{ApdxB}.
 
 RB~3643.31 characterises the monotonic elastic follow-up factor at a section using the elastic state $(\sigma_{\mathrm{el}},\varepsilon_{\mathrm{el}})$ and the corresponding monotonic stress and strain $(\sigma,\varepsilon)$:
 \begin{equation}
@@ -1064,7 +1053,7 @@ RCC-MRx material group & A3.3S \\
 Nonlinear material dataset & 316L(N) \\
 Young's modulus, $E$ & \SI{155}{GPa} \\
 Poisson's ratio, $\nu$ & 0.3 \\
-Thermal expansion coefficient, $\alpha$ & \SI{18.5e-6}{\per\celsius} \\
+Average thermal expansion coefficient, $\alpha_m$ & \SI{18.5e-6}{\per\celsius} \\
 \addlinespace
 \multicolumn{2}{@{}p{\linewidth}@{}}{\textit{Additional properties for the elasto-plastic analysis}} \\
 Mean 0.2\% proof stress, $R_{p0.2,\mathrm{mean}}$ & $\approx\SI{106}{MPa}$ \\
@@ -1079,11 +1068,11 @@ Ramberg--Osgood parameter, $n_0$ & 0.1125 \\
 \newpage
 Two independent numerical models are used and cross-checked:
 \begin{itemize}
-    \item \textbf{MSC~Marc}, Figure \ref{fig:Marc}, a shell finite-element large strain model using bilinear thick-shell elements (four-node, Marc Element~75), in which elbow ovalisation is captured directly by the shell discretisation rather than through an analytical flexibility factor. This element uses bilinear interpolation of coordinates, displacements and rotations, with membrane strains from the displacement field and curvatures from the rotation field; transverse shear strains are evaluated at the mid-edges and interpolated to the Gauss integration points, giving an efficient element that remains accurate in the thin-shell limit while avoiding tying constraints at plate intersections. The two ends of the model are connected to the FE mesh through RBE2 rigid-body elements, as shown in Figure~\ref{fig:shell-mesh-views}. RBE2 links can locally generate spurious over-stiffening and stress concentrations; this is considered acceptable here because stresses are not examined at the anchor points themselves (only the elbow region is of interest for stress results), so that the simpler RBE2 connection is preferred over an RBE3 connection. 
+    \item \textbf{MSC~Marc}, Figure \ref{fig:Marc}, a shell finite-element large strain model using bilinear thick-shell elements (four-node, Marc Element~75), in which elbow ovalization is captured directly by the shell discretization rather than through an analytical flexibility factor. This element uses bilinear interpolation of coordinates, displacements and rotations, with membrane strains from the displacement field and curvatures from the rotation field; transverse shear strains are evaluated at the mid-edges and interpolated to the Gauss integration points, giving an efficient element that remains accurate in the thin-shell limit while avoiding tying constraints at plate intersections. The two ends of the model are connected to the FE mesh through RBE2 rigid-body elements, as shown in Figure~\ref{fig:shell-mesh-views}. RBE2 links can locally generate spurious over-stiffening and stress concentrations; this is considered acceptable here because stresses are not examined at the anchor points themselves (only the elbow region is of interest for stress results), so that the simpler RBE2 connection is preferred over an RBE3 connection. 
 \begin{figure}[H] %[htbp]
 \centering
 \includegraphics[width=0.6\textwidth]{figures/mesh.png}   %0.82
-\caption{Additional shell-model views for the 80-elements-per-circumference discretisation: overall and zoomed renderings of the mesh around the elbow, together with the boundary-condition and constraint markers.}
+\caption{Additional shell-model views for the 80-elements-per-circumference discretization: overall and zoomed renderings of the mesh around the elbow, together with the boundary-condition and constraint markers.}
 \label{fig:shell-mesh-views}
 \end{figure}
 \end{itemize}
@@ -1099,9 +1088,9 @@ Two independent numerical models are used and cross-checked:
 \vspace{1.5\baselineskip}
 The critical region of this structure lies within the elbow. Under large thermal expansion loading, the initially circular cross-section becomes elongated and ovalized, resulting in changes to the moments of inertia that directly affect the elbow stiffness. 
 
-The two models are calibrated against one another on a purely elastic basis. Because the beam model represents elbow ovalisation only through the analytical flexibility factor $k$, which reduces the section moments of inertia $I_y$ and $I_z$, whereas the shell model captures it directly through the finite-element discretisation, the anchor reaction moment (at the RBE2 master node) is used as the key comparison quantity, since it is highly sensitive to the overall flexibility of the system. 
+The two models are calibrated against one another on a purely elastic basis. Because the beam model represents elbow ovalization only through the analytical flexibility factor $k$, which reduces the section moments of inertia $I_y$ and $I_z$, whereas the shell model captures it directly through the finite-element discretization, the anchor reaction moment (at the RBE2 master node) is used as the key comparison quantity, since it is highly sensitive to the overall flexibility of the system. 
 
-Without the section moment of inertia correction ($k=1$), the PEPS beam model predicts a reaction moment of 56\,702~N.m. In contrast, by applying the flexibility factor $k=10.1717$ (Equation~\ref{eq:flexfactor}), the increased flexibility of the elbow is taken into account, reducing the reaction moment to 39\,632~N.m. On the other side, the MSC Marc shell model was analyzed using several mesh densities and was found to converge with 80 elements along the circumferential direction (see Figure~\ref{fig:shell-mesh-views}). The final MSC Marc model predicts a reaction moment of 40\,526~N.m with large displacements (40\,290~N.m with small displacements), which is in good agreement with the PEPS beam model including the flexibility correction. All results are summarized in Table~\ref{tab:elastic-calib}.
+Without the section moment of inertia correction ($k=1$), the PEPS beam model predicts a reaction moment of 56\,702~N.m. In contrast, by applying the flexibility factor $k=10.1717$ (Equation~\ref{eq:flexfactor}), the increased flexibility of the elbow is taken into account, reducing the reaction moment to 39\,632~N.m. On the other hand, the MSC Marc shell model was analyzed using several mesh densities and was found to converge with 80 elements along the circumferential direction (see Figure~\ref{fig:shell-mesh-views}). The final MSC Marc model predicts a reaction moment of 40\,526~N.m with large displacements (40\,290~N.m with small displacements), which is in good agreement with the PEPS beam model including the flexibility correction. All results are summarized in Table~\ref{tab:elastic-calib}.
 
 
 \begin{table}[htbp]
@@ -1166,7 +1155,7 @@ A second consistency check is performed by comparing the displacement fields pre
 \subsection{Elasto-plastic analysis}
 \label{sec:elastoplastic-model}
 
-The elastoplastic shell analysis is performed using the von Mises yield criterion with isotropic hardening. For material A3.1S(LN) at $550^\circ$C, the Ramberg--Osgood parameters (Eq.~\eqref{eq:RO}) are specified in RCC-MRx A3.1S.451 as $C_0 = 1.198$ and $n_0 = 0.1125$ (see Table~\ref{tab:case-material}). The material properties are defined in MSC Marc using a Young's modulus of $E = 155\,000$ MPa and a Poisson's ratio of $\nu = 0.3$.
+The elastoplastic shell analysis is performed using the von Mises yield criterion with isotropic hardening. For material A3.3S at $550^\circ$C, the Ramberg--Osgood parameters (Eq.~\eqref{eq:RO}) are specified in RCC-MRx A3.3S.451 as $C_0 = 1.198$ and $n_0 = 0.1125$ (see Table~\ref{tab:case-material}). The material properties are defined in MSC Marc using a Young's modulus of $E = 155\,000$ MPa and a Poisson's ratio of $\nu = 0.3$.
 
 The von Mises yield condition is expressed as $\sigma_{\mathrm{VM}} \leq \sigma_{\mathrm{Y}}$, where the yield stress evolves with the equivalent plastic strain $\varepsilon_{p,\mathrm{eq}}$ according to the following isotropic hardening law, consistent with Eq.~\eqref{eq:RO}:
 
@@ -1370,8 +1359,7 @@ The deformed shapes predicted by the elastic and elastoplastic analyses are very
 \subsection{Observations and discussions}
 \label{sec:discussion}
 
-Following the RCC-MRx rules summarized in Section~\ref{sec:rccmrx}, PEPS determines a global (maximum) monotonic elastic follow-up factor of $r_M=2.641$. The regulatory abatement coefficient $g$ is then calculated in accordance with RCC-MRx RB 3651.1131 (Eq.~\ref{eq:gfull}), yielding $g=0.323$, which is applied uniformly throughout the entire model. As discussed in Section~\ref{sec:g_regulatory}, RCC-MRx requires the maximum elastic follow-up factor $r_M$ to be retained to satisfy Kachanov's proportional-stress assumption, in accordance with Roche's methodology (see Appendix~\ref{ApdxB}). However, it also prescribes the abatement of the elastic stresses to a specified stress level, $\sigma = \min\left(2,S^{},\frac{(R_{p0.2}){\mathrm{moy}}}{(R{p0.2}){\min}},, (R_m){\min}\right)$, where $S^{} = \alpha \left[ 0.426,(R_{p0.2}){\min}(\theta_m) + 0.032,(R_m){\min}(\theta_m) \right]$. This procedure is incorporated into the formulation of the abatement coefficient $g$ (Eq.~\ref{eq:gfull}), which is subsequently used in the assessment of $\overline{s_m+s_b}$ stresses (Eq.~\ref{eq:sm+sb}) against excessive deformation and plastic instability, with allowable stresses directly linked to the prescribed stress level $S^{*}$. This calculation procedure is defined and applied within the RCC-MRx regulatory framework for the assessment of type-P damage modes in piping systems.
-
+Following the RCC-MRx rules summarized in Section~\ref{sec:rccmrx}, PEPS determines a global (maximum) monotonic elastic follow-up factor of $r_M=2.641$. The regulatory abatement coefficient $g$ is then calculated in accordance with RCC-MRx RB 3651.1132 (Eq.~\ref{eq:gfull}), yielding $g=0.324$, which is applied uniformly throughout the entire model. As discussed in Section~\ref{sec:g_regulatory}, RCC-MRx requires the maximum elastic follow-up factor $r_M$ to be retained to satisfy Kachanov's proportional-stress assumption, in accordance with Roche's methodology (see Appendix~\ref{ApdxB}). However, it also prescribes the abatement of the elastic stresses to a specified stress level, $\sigma = \min\left(2\,S^{*}\,\frac{(R_{p0.2})_{\mathrm{moy}}}{(R_{p0.2})_{\min}},\, (R_m)_{\min}\right)$, where $S^{*} = \alpha \left[ 0.426\,(R_{p0.2})_{\min}(\theta_m) + 0.032\,(R_m)_{\min}(\theta_m) \right]$. This procedure is incorporated into the formulation of the abatement coefficient $g$ (Eq.~\ref{eq:gfull}), which is subsequently used in the assessment of $\overline{s_m+s_b}$ stresses (Eq.~\ref{eq:sm+sb}) against excessive deformation and plastic instability, with allowable stresses directly linked to the prescribed stress level $S^{*}$. This calculation procedure is defined and applied within the RCC-MRx regulatory framework for the assessment of type-P damage modes in piping systems.
 
 \begin{figure}[htbp]
 \centering
@@ -1549,12 +1537,12 @@ g \;=\; \frac{(\sigma-\sigma_P)(1+r_M)} {E\left[\varepsilon_{M,p}(\sigma)-\varep
 \end{equation} 
 with $\sigma = \min\left(2\,S^{*}\,\frac{(R_{p0.2})_{\mathrm{moy}}}{(R_{p0.2})_{\min}},\, (R_m)_{\min}\right)$, and $S^{*} = \alpha \left[ 0.426\,(R_{p0.2})_{\min}(\theta_m) + 0.032\,(R_m)_{\min}(\theta_m) \right]$.
 
-As shown in Eq.~\ref{eq:gfull2}, for the assessment of $\overline{s_m+s_b}$ stresses, RCC-MRx does not reduce the elastic stresses to the elastoplastic stress levels, but rather to a prescribed stress level $\sigma$, which depends solely on material properties and temperature. Consequently, a direct comparison between the results obtained from the detailed Marc finite element model and the regulatory abatement coefficient $g=0.323$ is not meaningful in the context of the present benchmark, since the allowable limit for $\overline{s_m+s_b}$ stresses is not considered in the analysis.
+As shown in Eq.~\ref{eq:gfull2}, for the assessment of $\overline{s_m+s_b}$ stresses, RCC-MRx does not reduce the elastic stresses to the elastoplastic stress levels, but rather to a prescribed stress level $\sigma$, which depends solely on material properties and temperature. Consequently, a direct comparison between the results obtained from the detailed Marc finite element model and the regulatory abatement coefficient $g=0.324$ is not meaningful in the context of the present benchmark, since the allowable limit for $\overline{s_m+s_b}$ stresses is not considered in the analysis.
 
 Therefore, to evaluate the suitability of Roche's method for quantifying elastic follow-up, a "re-abatement" procedure is proposed within the framework of the present benchmark, based on the elastoplastic stress estimated by Roche's method $\sigma_{\mathrm{est}}$. Specifically, the stress term $\sigma$ in Eq.~\eqref{eq:gfull} is replaced by the estimated elastoplastic stress $\sigma_{\mathrm{est}}=\SI{112.713}{MPa}$. For the present benchmark, $\sigma_P=0$; therefore, Eq.~\eqref{eq:gfull} reduces to
 
 \begin{equation} 
-g_{\mathrm{RCC-MRx,re-abated}} =\frac{\sigma_{\mathrm{est}}(1+r_M)} {E,\varepsilon_{M,p}(\sigma_{\mathrm{est}}) +\sigma_{3,\mathrm{est}}(1+r_M)} =0.433. 
+g_{\mathrm{RCC-MRx,re-abated}} =\frac{\sigma_{\mathrm{est}}(1+r_M)} {E,\varepsilon_{M,p}(\sigma_{\mathrm{est}}) +\sigma_{\mathrm{est}}(1+r_M)} =0.433. 
 \label{eq:fe-reconstructed-g} 
 \end{equation}
 
@@ -1832,10 +1820,14 @@ Finally, the ``non-covered zone'' is defined as the region where the points $(\s
 		\end{scope}
 		}
 		
-		\node[font=\scriptsize, scale=0.5] at (0,0) {uncovered ratio: 9\%};
-		\node[font=\scriptsize, scale=0.5] at (5.8,0) {uncovered ratio: 8\%};
-		\node[font=\scriptsize, scale=0.5] at (11.6,0) {uncovered ratio: 5\%};
-		\node[font=\scriptsize, scale=0.5] at (17.5,0) {uncovered ratio: 1\%};
+%		\node[font=\scriptsize, scale=0.5] at (0,0) {uncovered ratio: 9\%};
+%		\node[font=\scriptsize, scale=0.5] at (5.8,0) {uncovered ratio: 8\%};
+%		\node[font=\scriptsize, scale=0.5] at (11.6,0) {uncovered ratio: 5\%};
+%		\node[font=\scriptsize, scale=0.5] at (17.5,0) {uncovered ratio: 1\%};
+		\node[font=\scriptsize, scale=0.8] at (0,-3) {uncovered ratio: 9\%};
+		\node[font=\scriptsize, scale=0.8] at (5.8,-3) {uncovered ratio: 8\%};
+		\node[font=\scriptsize, scale=0.8] at (11.6,-3) {uncovered ratio: 5\%};
+		\node[font=\scriptsize, scale=0.8] at (17.5,-3) {uncovered ratio: 1\%};
 		\end{tikzpicture}
     \end{subfigure}
 
@@ -1873,7 +1865,7 @@ As shown in Figure~\ref{fig:g_Marc}, only a small fraction of the observation po
 %
 %\vspace{2cm}
 
-In addition to the above observations, further attention is given to the maximum von Mises stress, which occurs in the outermost layer (layer No.~11) of cross-section R, reaching approximately \SI{112.65}{MPa}. On the other hand, the application of Roche's methodology, through Eq.~\ref{eq:estimated_SP_elastoplastic_stress}, yields an estimated elastoplastic stress of $\sigma_{\mathrm{est}}=\SI{112.713}{MPa}$, which is in excellent agreement with the maximum von Mises stress obtained from the elastoplastic finite element analysis performed using MSC Marc. The relative difference between the two results is approximately 0.056\%. The same procedure is applied to Sections O, P, and Q, with the corresponding results summarized in the following table.
+In addition to the above observations, further attention is given to the maximum von Mises stress, which occurs in the outermost layer (layer No.~11) of cross-section R, reaching approximately \SI{112.65}{MPa}. On the other hand, the application of Roche's methodology, through Eq.~\ref{eq:estimated_SP_elastoplastic_stress}, yields an estimated elastoplastic stress of $\sigma_{\mathrm{est}}=\SI{112.713}{MPa}$, which is in excellent agreement with the maximum von Mises stress obtained from the elastoplastic finite element analysis performed using MSC Marc. The relative difference between the two results is approximately 0.056\%. The same procedure is applied to Sections O, P, and Q, with the corresponding results summarized in table~\ref{tab:Elastoplastic-comparison}. Again, very good agreement is observed between the maximum elastoplastic stresses predicted by Marc and Roche's method for cross-sections located within the elbow region.
 \begin{table}[htbp]
 \centering
 \small
@@ -1892,7 +1884,7 @@ Section R & 112.6 & 112.7 & 0.0\% \\
 \end{tabular}
 \end{table}
 
-Again, very good agreement is observed between the maximum elastoplastic stresses predicted by Marc and Roche's method for cross-sections located within the elbow region.
+
 
 
 %\begin{table}[htbp]
@@ -2039,7 +2031,7 @@ The RCC-MRx procedure presented in this paper accounts for plasticity indirectly
 
 The method was examined using a simple piping configuration subjected to restrained thermal expansion without internal pressure. The agreement between the elastic beam and shell models, and the comparison with the elasto-plastic shell analysis, provide encouraging results for this case. However, the comparison remains specific to the chosen geometry, loading, material law and boundary conditions; differences in geometric options between the elastic and elasto-plastic calculations also warrant further investigation before drawing general conclusions about conservatism.
 
-Further work should consider non-zero internal pressure and additional piping configurations. Pressure can affect elbow ovalisation and flexibility, while the associated primary pressure stress also enters the calculation of $g$. Studying these combined effects, together with different geometries and boundary conditions, would provide a broader assessment of the method.
+Further work should consider non-zero internal pressure and additional piping configurations. Pressure can affect elbow ovalization and flexibility, while the associated primary pressure stress also enters the calculation of $g$. Studying these combined effects, together with different geometries and boundary conditions, would provide a broader assessment of the method.
 
 The calculated abatement coefficient is also sensitive to the assumed work-hardening law. A NewSolver (PEPS) sensitivity study was performed on the same pressure-free thermal case at \SI{550}{\celsius}, varying the Ramberg--Osgood parameter $n_0$ with all other model inputs unchanged except $C_0$ where indicated. Table~\ref{tab:conclusion-hardening-sensitivity} compares two series: a fixed $C_0=1.198$, and a recalibrated $C_0=5^{n_0}$, which preserves the curve's \SI{0.2}{\percent} proof stress at \SI{106}{MPa} according to Eq.~\eqref{eq:RO}. The reported $r_M$ values are identical to the precision shown for both series.
 
@@ -2065,7 +2057,7 @@ $n_0$ & $r_M$ & $g$ & $C_0=5^{n_0}$ & $g$ \\
 \end{table}
 \FloatBarrier
 
-The contrasting trends show that the apparent sensitivity of $g$ to $n_0$ depends on whether the proof stress is preserved when the curve shape is changed. These are sensitivities of the code calculation, not direct measurements of the elasto-plastic moment reduction. Some calculations extrapolate the Ramberg--Osgood law beyond the \SI{1}{\percent} plastic-strain range specified for the RCC-MRx curve; in particular, very large strains are obtained at low $n_0$. These extrapolations should not be interpreted as validated material behaviour.
+The contrasting trends show that the apparent sensitivity of $g$ to $n_0$ depends on whether the proof stress is preserved when the curve shape is changed. These are sensitivities of the code calculation, not direct measurements of the elasto-plastic moment reduction. Some calculations extrapolate the Ramberg--Osgood law beyond the \SI{1}{\percent} plastic-strain range specified for the RCC-MRx curve; in particular, very large strains are obtained at low $n_0$. These extrapolations should not be interpreted as validated material behavior.
 
 The reference RCC-MRx curve uses fixed values of $n_0$ and $C_0$, while the proof stress depends on temperature. Experimental identification of Ramberg--Osgood parameters for 316LN has been reported at different temperatures~\cite{Pandey2024}, and other fitted parameters are available for tensile tests at \SI{288}{\celsius}~\cite{Cunto2017}. These results are not directly interchangeable with the RCC-MRx parameters because the material, strain measures and fitting ranges must be considered. Further work could identify curves representative of the material and operating temperature, then assess their effect on $r_M$ and $g$ against consistent elasto-plastic analyses. The present sensitivity study does not quantify that temperature effect or establish the applicability of alternative parameters in a code assessment.
 
@@ -2766,7 +2758,7 @@ Global resilience and the elastic follow-up factor:
 T=\frac{\frac{\sigma_{0,section}^2}{E} \times S \times L+\frac{\sigma_{0,spring}^2}{E/16} \times S_{spring} \times L_{spring}}{\sigma_{0,section} \times \varepsilon_M^p(\sigma_{0,section}) \times L \times S}=0.436 \ \ \ \ \ \ \ r_M=\frac{T}{t}-1=4 
 \end{equation*}
 
-Now, to estimate the elastoplastic solution, we resolve a system of two equations:
+Now, to estimate the elastoplastic solution, we solve a system of two equations:
 \begin{equation*} 
 \left\{ \begin{aligned} 
 \varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]
@@ -2816,7 +2808,7 @@ r_M=\frac{T}{t}-1=16
 \end{equation*}
 
 
-Now, to estimate the elastoplastic solution, we resolve a system of two equations:
+Now, to estimate the elastoplastic solution, we solve a system of two equations:
 \begin{equation*} 
 \left\{ \begin{aligned} 
 \varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]
@@ -2867,7 +2859,7 @@ r_M=\frac{T}{t}-1=2
 \end{equation*}
 
 
-Now, to estimate the elastoplastic solution, we resolve a system of two equations:
+Now, to estimate the elastoplastic solution, we solve a system of two equations:
 \begin{equation*} 
 \left\{ \begin{aligned} 
 \varepsilon &= \frac{\sigma}{E} + 0.01 \left( \frac{\sigma}{C_0\,R_{p0.2,\mathrm{mean}}} \right)^{\frac{1}{n_0}} \\[1em]

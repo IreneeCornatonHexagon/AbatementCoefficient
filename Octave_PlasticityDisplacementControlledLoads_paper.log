@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  22 DEC 2026 11:49
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.13)  22 DEC 2026 16:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1017,14 +1017,19 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 ) [1
 
 {c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/texlive/2026/
-texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}] [2
+texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
+Overfull \hbox (4.2058pt too wide) in paragraph at lines 146--146
+[]|$[]$| 
+ []
+
+[2
 
 ]
 <figures/Modele-visuel-bis_01.png, id=174, 1927.2pt x 988.69376pt>
 File: figures/Modele-visuel-bis_01.png Graphic file (type png)
 <use figures/Modele-visuel-bis_01.png>
 Package pdftex.def Info: figures/Modele-visuel-bis_01.png  used on input line 1
-69.
+67.
 (pdftex.def)             Requested size: 386.95897pt x 198.50464pt.
  [3
 
@@ -1032,38 +1037,32 @@ Package pdftex.def Info: figures/Modele-visuel-bis_01.png  used on input line 1
  <./figures/Modele-visuel-bis_01.png (PNG copy)>] [4] [5] [6
 
 ]
+Underfull \hbox (badness 10000) in paragraph at lines 524--525
+
+ []
+
 <figures/beam1ok.png, id=236, 777.50475pt x 481.8pt>
 File: figures/beam1ok.png Graphic file (type png)
 <use figures/beam1ok.png>
-Package pdftex.def Info: figures/beam1ok.png  used on input line 532.
+Package pdftex.def Info: figures/beam1ok.png  used on input line 530.
 (pdftex.def)             Requested size: 193.47578pt x 119.89098pt.
 <figures/beam2ok.png, id=238, 793.16325pt x 396.88275pt>
 File: figures/beam2ok.png Graphic file (type png)
 <use figures/beam2ok.png>
-Package pdftex.def Info: figures/beam2ok.png  used on input line 540.
+Package pdftex.def Info: figures/beam2ok.png  used on input line 538.
 (pdftex.def)             Requested size: 193.47578pt x 96.81018pt.
 <figures/beam3ok.png, id=239, 831.70724pt x 427.5975pt>
 File: figures/beam3ok.png Graphic file (type png)
 <use figures/beam3ok.png>
-Package pdftex.def Info: figures/beam3ok.png  used on input line 548.
+Package pdftex.def Info: figures/beam3ok.png  used on input line 546.
 (pdftex.def)             Requested size: 290.22107pt x 149.21117pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 558--559
+Underfull \hbox (badness 10000) in paragraph at lines 623--624
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 560--561
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 625--626
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 627--629
+Underfull \hbox (badness 10000) in paragraph at lines 625--627
 
  []
 
@@ -1072,71 +1071,71 @@ Underfull \hbox (badness 10000) in paragraph at lines 627--629
 [9]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 744.
+(hyperref)                removing `math shift' on input line 733.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 744.
+(hyperref)                removing `subscript' on input line 733.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 744.
+(hyperref)                removing `math shift' on input line 733.
 
 [10
 
 ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 843.
+(hyperref)                removing `math shift' on input line 832.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 843.
+(hyperref)                removing `math shift' on input line 832.
 
 [11] [12]
-<figures/FEA_model.png, id=323, 425.1885pt x 369.17924pt>
+<figures/FEA_model.png, id=324, 425.1885pt x 369.17924pt>
 File: figures/FEA_model.png Graphic file (type png)
 <use figures/FEA_model.png>
-Package pdftex.def Info: figures/FEA_model.png  used on input line 1018.
+Package pdftex.def Info: figures/FEA_model.png  used on input line 1007.
 (pdftex.def)             Requested size: 224.91727pt x 195.29227pt.
-<figures/Beam piping model.png, id=324, 606.01407pt x 472.01344pt>
+<figures/Beam piping model.png, id=325, 606.01407pt x 472.01344pt>
 File: figures/Beam piping model.png Graphic file (type png)
 <use figures/Beam piping model.png>
-Package pdftex.def Info: figures/Beam piping model.png  used on input line 1025
+Package pdftex.def Info: figures/Beam piping model.png  used on input line 1014
 .
 (pdftex.def)             Requested size: 251.52443pt x 195.91074pt.
  [13
 
  <./figures/FEA_model.png> <./figures/Beam piping model.png>]
-<figures/mesh.png, id=343, 1052.13075pt x 490.2315pt>
+<figures/mesh.png, id=344, 1052.13075pt x 490.2315pt>
 File: figures/mesh.png Graphic file (type png)
 <use figures/mesh.png>
-Package pdftex.def Info: figures/mesh.png  used on input line 1085.
+Package pdftex.def Info: figures/mesh.png  used on input line 1074.
 (pdftex.def)             Requested size: 290.22107pt x 135.22176pt.
 
 [14 <./figures/Mesh.png>]
-<figures/Displacement-Marc-final.png, id=357, 124.3044pt x 158.0304pt>
+<figures/Displacement-Marc-final.png, id=358, 124.3044pt x 158.0304pt>
 File: figures/Displacement-Marc-final.png Graphic file (type png)
 <use figures/Displacement-Marc-final.png>
 Package pdftex.def Info: figures/Displacement-Marc-final.png  used on input lin
-e 1132.
+e 1121.
 (pdftex.def)             Requested size: 111.2482pt x 141.43993pt.
-<figures/Displacement-PEPS-final.png, id=358, 138.5175pt x 193.6836pt>
+<figures/Displacement-PEPS-final.png, id=359, 138.5175pt x 193.6836pt>
 File: figures/Displacement-PEPS-final.png Graphic file (type png)
 <use figures/Displacement-PEPS-final.png>
 Package pdftex.def Info: figures/Displacement-PEPS-final.png  used on input lin
-e 1140.
+e 1129.
 (pdftex.def)             Requested size: 103.99304pt x 145.4101pt.
-<figures/Ovalisation.png, id=365, 172.7253pt x 177.7842pt>
+<figures/Ovalisation.png, id=366, 172.7253pt x 177.7842pt>
 File: figures/Ovalisation.png Graphic file (type png)
 <use figures/Ovalisation.png>
-Package pdftex.def Info: figures/Ovalisation.png  used on input line 1222.
+Package pdftex.def Info: figures/Ovalisation.png  used on input line 1211.
 (pdftex.def)             Requested size: 145.11053pt x 149.3648pt.
-<figures/Plastic-strain-layer-6.png, id=366, 175.1343pt x 177.7842pt>
+<figures/Plastic-strain-layer-6.png, id=367, 175.1343pt x 177.7842pt>
 File: figures/Plastic-strain-layer-6.png Graphic file (type png)
 <use figures/Plastic-strain-layer-6.png>
 Package pdftex.def Info: figures/Plastic-strain-layer-6.png  used on input line
- 1229.
+ 1218.
 (pdftex.def)             Requested size: 145.11053pt x 147.31125pt.
  [15 <./figures/Displacement-Marc-final.png> <./figures/Displacement-PEPS-final
 .png>]
@@ -1144,86 +1143,95 @@ PGFPlots: reading {ovalisation2.txt}
 PGFPlots: reading {ovalisation2.txt}
 PGFPlots: reading {ovalisation2.txt}
  [16 <./figures/Ovalisation.png> <./figures/Plastic-strain-layer-6.png>]
-<figures/g_RCC_MRx_cropped2.pdf, id=391, 492.35944pt x 241.0104pt>
+<figures/g_RCC_MRx_cropped2.pdf, id=392, 492.35944pt x 241.0104pt>
 File: figures/g_RCC_MRx_cropped2.pdf Graphic file (type pdf)
 <use figures/g_RCC_MRx_cropped2.pdf>
-Package pdftex.def Info: figures/g_RCC_MRx_cropped2.pdf  used on input line 137
-8.
+Package pdftex.def Info: figures/g_RCC_MRx_cropped2.pdf  used on input line 136
+6.
 (pdftex.def)             Requested size: 290.22107pt x 142.0662pt.
  [17
 
  <./figures/g_RCC_MRx_cropped2.pdf>]
-<figures/Moment-distributions-PEPS.png, id=438, 571.38469pt x 300.3722pt>
+<figures/Moment-distributions-PEPS.png, id=439, 571.38469pt x 300.3722pt>
 File: figures/Moment-distributions-PEPS.png Graphic file (type png)
 <use figures/Moment-distributions-PEPS.png>
 Package pdftex.def Info: figures/Moment-distributions-PEPS.png  used on input l
-ine 1417.
+ine 1405.
 (pdftex.def)             Requested size: 241.84843pt x 127.13628pt.
-<figures/All-sections-observation.png, id=441, 308.352pt x 178.266pt>
+<figures/All-sections-observation.png, id=442, 308.352pt x 178.266pt>
 File: figures/All-sections-observation.png Graphic file (type png)
 <use figures/All-sections-observation.png>
 Package pdftex.def Info: figures/All-sections-observation.png  used on input li
-ne 1431.
+ne 1419.
 (pdftex.def)             Requested size: 241.84843pt x 139.81941pt.
  [18 <./figures/Moment-distributions-PEPS.png> <./figures/All-sections-observat
 ion.png>]
 [19] (./Elastic-VM-stresses-sectionR.tex)
 PGFPlots: reading {sectionR_elastic.txt}
 
-Overfull \hbox (7.2pt too wide) in paragraph at lines 1664--1665
+Overfull \hbox (7.2pt too wide) in paragraph at lines 1652--1653
  [][] 
  []
 
 (./Elastoplastic-VM-stresses-sectionR.tex)
 PGFPlots: reading {sectionR_elastoplastic.txt}
 
-Overfull \hbox (7.21149pt too wide) in paragraph at lines 1729--1730
+Overfull \hbox (7.21149pt too wide) in paragraph at lines 1717--1718
  [][] 
  []
 
 [20]
-<figures/fig_nuages.pdf, id=498, 469.47046pt x 182.09764pt>
+<figures/fig_nuages.pdf, id=499, 469.47046pt x 182.09764pt>
 File: figures/fig_nuages.pdf Graphic file (type pdf)
 <use figures/fig_nuages.pdf>
-Package pdftex.def Info: figures/fig_nuages.pdf  used on input line 1785.
+Package pdftex.def Info: figures/fig_nuages.pdf  used on input line 1773.
 (pdftex.def)             Requested size: 386.95897pt x 150.0907pt.
 PGFPlots: reading {colorizeSection2.txt}
 PGFPlots: reading {colorizeSection2.txt}
- [21 <./figures/fig_nuages.pdf>] [22] [23
+
+
+Package caption Warning: \label without proper reference on input line 1873.
+See the caption package documentation for explanation.
+
+
+LaTeX Warning: Reference `tab:Elastoplastic-comparison' on page 21 undefined on
+ input line 1868.
+
+[21 <./figures/fig_nuages.pdf>] [22] [23
 
 ] [24
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 2180--2181
+Underfull \hbox (badness 10000) in paragraph at lines 2172--2173
 
  []
 
 [25
 
 ] [26] [27] [28] [29]
-Underfull \hbox (badness 10000) in paragraph at lines 2699--2700
+Underfull \hbox (badness 10000) in paragraph at lines 2691--2692
 
  []
 
 [30
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 2791--2792
+Underfull \hbox (badness 10000) in paragraph at lines 2783--2784
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2801--2802
+Underfull \hbox (badness 10000) in paragraph at lines 2793--2794
 
  []
 
 [31]
-Underfull \hbox (badness 10000) in paragraph at lines 2842--2843
+Underfull \hbox (badness 10000) in paragraph at lines 2834--2835
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2852--2853
+Underfull \hbox (badness 10000) in paragraph at lines 2844--2845
 
  []
 
@@ -1239,18 +1247,22 @@ Package microtype Info: Loading generic protrusion settings for font family
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `Octave_PlasticityDisplacementControlledLoads
 _paper.out' has not changed.
-(rerunfilecheck)             Checksum: 12702F25A811C48B6E12E7B90F5B7BBA;8323.
+(rerunfilecheck)             Checksum: 6C4D908EC8BFDC216F744DD0AC3CCF56;8318.
  ) 
 Here is how much of TeX's memory you used:
- 42726 strings out of 467349
- 1013788 string characters out of 5419862
- 3420130 words of memory out of 5000000
- 70764 multiletter control sequences out of 15000+600000
- 661842 words of font info for 247 fonts, out of 8000000 for 9000
+ 42735 strings out of 467349
+ 1013923 string characters out of 5419862
+ 3421105 words of memory out of 5000000
+ 70771 multiletter control sequences out of 15000+600000
+ 661873 words of font info for 248 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,21n,118p,1458b,2702s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,21n,118p,1471b,2702s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/tex
 live/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texlive/2026
 /texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2026/texmf-di
@@ -1274,19 +1286,20 @@ super/sfbx0900.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx
 1000.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb><
 c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb><c:/texlive
 /2026/texmf-dist/fonts/type1/public/cm-super/sfbx1728.pfb><c:/texlive/2026/texm
-f-dist/fonts/type1/public/cm-super/sfrm0600.pfb><c:/texlive/2026/texmf-dist/fon
-ts/type1/public/cm-super/sfrm0700.pfb><c:/texlive/2026/texmf-dist/fonts/type1/p
-ublic/cm-super/sfrm0800.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-s
-uper/sfrm0900.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1
-000.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb><c
-:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti0800.pfb><c:/texlive/
-2026/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb><c:/texlive/2026/texmf
--dist/fonts/type1/public/cm-super/sftt1000.pfb>
+f-dist/fonts/type1/public/cm-super/sfrm0500.pfb><c:/texlive/2026/texmf-dist/fon
+ts/type1/public/cm-super/sfrm0600.pfb><c:/texlive/2026/texmf-dist/fonts/type1/p
+ublic/cm-super/sfrm0700.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-s
+uper/sfrm0800.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm0
+900.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb><c
+:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb><c:/texlive/
+2026/texmf-dist/fonts/type1/public/cm-super/sfti0800.pfb><c:/texlive/2026/texmf
+-dist/fonts/type1/public/cm-super/sfti1000.pfb><c:/texlive/2026/texmf-dist/font
+s/type1/public/cm-super/sftt1000.pfb>
 Output written on Octave_PlasticityDisplacementControlledLoads_paper.pdf (33 pa
-ges, 2448406 bytes).
+ges, 2471463 bytes).
 PDF statistics:
- 909 PDF objects out of 1000 (max. 8388607)
- 689 compressed objects within 7 object streams
+ 914 PDF objects out of 1000 (max. 8388607)
+ 693 compressed objects within 7 object streams
  162 named destinations out of 1000 (max. 500000)
  66404 words of extra memory for PDF output out of 74296 (max. 10000000)
 
