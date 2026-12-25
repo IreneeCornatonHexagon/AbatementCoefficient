@@ -536,7 +536,7 @@ To illustrate elastic follow-up, Roland L. Roche \cite{Roche1987} proposed a tes
 	 \begin{subfigure}{1\textwidth} 
 	\centering 
 \includegraphics[width=0.4\textwidth]{figures/beam2ok.png}
-	\caption{Beam2 under secondary load (displacement imposed u=1.623mm) - purely secondary stress response}
+	\caption{Beam 2 under secondary load (displacement imposed u=1.623mm) - purely secondary stress response}
 	\label{fig:beam2}
 	\end{subfigure}
 
@@ -544,7 +544,7 @@ To illustrate elastic follow-up, Roland L. Roche \cite{Roche1987} proposed a tes
 	 \begin{subfigure}{1\textwidth} 
 	\hspace*{4.5cm}
 \includegraphics[width=0.6\textwidth]{figures/beam3ok.png}
-	\caption{Beam3 under secondary load (displacement imposed u=8.115mm) - intermediate primary-secondary stress response}
+	\caption{Beam 3 under secondary load (displacement imposed u=8.115mm) - intermediate primary-secondary stress response}
 	\label{fig:beam3}
 	\end{subfigure}
 
@@ -998,7 +998,7 @@ The piping configuration and finite-element models are shown in Figure~\ref{fig:
 
 The geometry, boundary conditions and thermal loading are summarized in Table~\ref{tab:case-geometry-loading}.
 
-The piping is made of material A3.3S (RCC-MRx 2022 Edition), the group for solution-annealed austenitic stainless steels in the 316L family, including X2CrNiMo17-12-2, X2CrNiMo17-12-3 and X2CrNiMo18-14-3 (Section III, Tome 1, Subsection Z, Appendix A3.3S). The nonlinear constitutive curve used below is specifically parameterized from 316L(N) tensile data at \SI{550}{\celsius}; thus A3.3S is the code property-group designation, while 316L(N) identifies the material dataset used in the analysis. The properties used for the benchmark at \SI{550}{\celsius} are listed in Table~\ref{tab:case-material}. The elastic analysis uses only the elastic and thermal properties; the Ramberg--Osgood parameters apply to the subsequent elasto-plastic analysis.
+The piping is made of material A3.3S (RCC-MRx 2022 Edition), the group for solution-annealed austenitic stainless steels in the 316L family, including X2CrNiMo17-12-2, X2CrNiMo17-12-3 and X2CrNiMo18-14-3 (Section III, Tome 1, Subsection Z, Appendix A3.3S). The nonlinear constitutive curve used below is specifically parameterized from 316L tensile data at \SI{550}{\celsius}; thus A3.3S is the code property-group designation, while 316L identifies the material dataset used in the analysis. The properties used for the benchmark at \SI{550}{\celsius} are listed in Table~\ref{tab:case-material}. The elastic analysis uses only the elastic and thermal properties; the Ramberg--Osgood parameters apply to the subsequent elasto-plastic analysis.
 
  \begin{figure}[htbp] 
 \centering 
@@ -1050,7 +1050,7 @@ Loading & Restrained thermal expansion; no pressure or creep \\
 \textbf{Property} & \textbf{Value} \\
 \midrule
 RCC-MRx material group & A3.3S \\
-Nonlinear material dataset & 316L(N) \\
+Nonlinear material dataset & 316L \\
 Young's modulus, $E$ & \SI{155}{GPa} \\
 Poisson's ratio, $\nu$ & 0.3 \\
 Average thermal expansion coefficient, $\alpha_m$ & \SI{18.5e-6}{\per\celsius} \\
@@ -1068,7 +1068,7 @@ Ramberg--Osgood parameter, $n_0$ & 0.1125 \\
 \newpage
 Two independent numerical models are used and cross-checked:
 \begin{itemize}
-    \item \textbf{MSC~Marc}, Figure \ref{fig:Marc}, a shell finite-element large strain model using bilinear thick-shell elements (four-node, Marc Element~75), in which elbow ovalization is captured directly by the shell discretization rather than through an analytical flexibility factor. This element uses bilinear interpolation of coordinates, displacements and rotations, with membrane strains from the displacement field and curvatures from the rotation field; transverse shear strains are evaluated at the mid-edges and interpolated to the Gauss integration points, giving an efficient element that remains accurate in the thin-shell limit while avoiding tying constraints at plate intersections. The two ends of the model are connected to the FE mesh through RBE2 rigid-body elements, as shown in Figure~\ref{fig:shell-mesh-views}. RBE2 links can locally generate spurious over-stiffening and stress concentrations; this is considered acceptable here because stresses are not examined at the anchor points themselves (only the elbow region is of interest for stress results), so that the simpler RBE2 connection is preferred over an RBE3 connection. 
+    \item \textbf{MSC~Marc}, Figure \ref{fig:Marc}, a shell finite-element large strain model using bilinear thick-shell elements (four-node, Marc Element~75), in which elbow ovalization is captured directly by the shell discretization rather than through an analytical flexibility factor. This element uses bilinear interpolation of coordinates, displacements and rotations, with membrane strains from the displacement field and curvatures from the rotation field; transverse shear strains are evaluated at the mid-edges and interpolated to the Gauss integration points, giving an efficient element that remains accurate in the thin-shell limit while avoiding tying constraints at plate intersections. At both ends of the model, reference nodes are coupled to the corresponding shell nodes through RBE2 rigid-body elements, as shown in Figure~\ref{fig:shell-mesh-views}. RBE2 links can locally generate spurious over-stiffening and stress concentrations; this is considered acceptable here because stresses are not examined at the anchor points themselves (only the elbow region is of interest for stress results), so that the simpler RBE2 connection is preferred over an RBE3 connection. 
 \begin{figure}[H] %[htbp]
 \centering
 \includegraphics[width=0.6\textwidth]{figures/mesh.png}   %0.82
@@ -1090,7 +1090,7 @@ The critical region of this structure lies within the elbow. Under large thermal
 
 The two models are calibrated against one another on a purely elastic basis. Because the beam model represents elbow ovalization only through the analytical flexibility factor $k$, which reduces the section moments of inertia $I_y$ and $I_z$, whereas the shell model captures it directly through the finite-element discretization, the anchor reaction moment (at the RBE2 master node) is used as the key comparison quantity, since it is highly sensitive to the overall flexibility of the system. 
 
-Without the section moment of inertia correction ($k=1$), the PepS beam model predicts a reaction moment of 56\,702~N.m. In contrast, by applying the flexibility factor $k=10.1717$ (Equation~\ref{eq:flexfactor}), the increased flexibility of the elbow is taken into account, reducing the reaction moment to 39\,632~N.m. On the other hand, the MSC Marc shell model was analyzed using several mesh densities and was found to converge with 80 elements along the circumferential direction (see Figure~\ref{fig:shell-mesh-views}). The final MSC Marc model predicts a reaction moment of 40\,526~N.m with large displacements (40\,290~N.m with small displacements), which is in good agreement with the PepS beam model including the flexibility correction. All results are summarized in Table~\ref{tab:elastic-calib}.
+Without the section moment of inertia correction ($k=1$), the PepS beam model predicts a reaction moment of 56\,702~N.m. In contrast, by applying the flexibility factor $k=10.1717$ (Equation~\ref{eq:flexfactor}), the increased flexibility of the elbow is taken into account, reducing the reaction moment to 39\,632~N.m. On the other hand, the MSC Marc shell model was analyzed using several mesh densities and was found to converge with 80 elements along the circumferential direction (see Figure~\ref{fig:shell-mesh-views}). The final MSC Marc model predicts a reaction moment of 40\,527~N.m with large displacements (40\,290~N.m with small displacements), which is in good agreement with the PepS beam model including the flexibility correction. All results are summarized in Table~\ref{tab:elastic-calib}.
 
 
 \begin{table}[htbp]
@@ -1106,7 +1106,7 @@ PepS beam model, with $k$-factor=10.1717 &  39632 \\
 MSC~Marc shell, 10 elements/circumference & 38595 \\
 MSC~Marc shell, 20 elements/circumference & 39899 \\
 MSC~Marc shell, 40 elements/circumference & 40419 \\
-MSC~Marc shell, 80 elements/circumference & 40526 \\
+MSC~Marc shell, 80 elements/circumference & 40527 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1417,7 +1417,7 @@ No cross-section was selected directly at the anchor location due to the presenc
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.5\textwidth]{figures/All-sections-observation.png}
-\caption{Von Mises stress distribution in the surface layer (Layer 11) of the elastoplastic model, showing the locations of the 18 cross-sections selected for subsequent analysis.}
+\caption{Von Mises stress distribution in the inner surface layer (Layer 11) of the elastoplastic model, showing the locations of the 18 cross-sections selected for subsequent analysis.}
 \label{fig:18_sections}
 \end{figure}
 
@@ -1451,7 +1451,7 @@ line width=0.8pt
 % Layer 11
 \draw[blue!70!black]
 (30:2.43) -- (3.165,1.215)
-node[right,black] {Layer 11};
+node[right,black] {Layer 1};
 
 % Layer 6
 \draw[blue!70!black]
@@ -1461,7 +1461,7 @@ node[right,black] {Layer 6};
 % Layer 1
 \draw[blue!70!black]
 (0:1.57) -- (3,0)
-node[right,black] {Layer 1};
+node[right,black] {Layer 11};
 
 
 \draw[black, thin]
@@ -1562,7 +1562,6 @@ Based on this relationship, $g_{\mathrm{RCC-MRx,re\text{-}abated}}$ is used as t
 \label{sec:local_observation}
 
 In the following analysis, the re-abated coefficient $g_{\mathrm{RCC-MRx,re\text{-}abated}}$, calculated using Roche's methodology (Eq.~\ref{eq:fe-reconstructed-g}), is compared with the local von Mises stress ratios obtained from the elastoplastic and elastic Marc models. These ratios are evaluated at each of the 80 observation points on each of the 11 layers through the thickness of the cross-sections located within the elbow region.
-
 The elastic and elastoplastic von Mises stress distributions in Section R, corresponding to the elbow midsection, are presented in Figure~\ref{fig:VM_comparison}.
 
 
@@ -1599,8 +1598,8 @@ The elastic and elastoplastic von Mises stress distributions in Section R, corre
     \hfill
     \begin{subfigure}[c]{0.32\textwidth}  
         \centering
-		\begin{tikzpicture}[scale=0.8]
-		\pgfplotstableread[header=true]{sectionR_elastic.txt}\elasticdata
+		\begin{tikzpicture}[scale=0.7]
+		\pgfplotstableread[header=true]{sectionR_elastic2.txt}\elasticdata
 		\begin{axis}[
 		  name=elastic,
 		  at={(-4.8cm,0)},
@@ -1663,8 +1662,8 @@ The elastic and elastoplastic von Mises stress distributions in Section R, corre
     \hfill
     \begin{subfigure}[c]{0.32\textwidth}
         \centering
-		\begin{tikzpicture}[scale=0.8]
-		\pgfplotstableread[header=true]{sectionR_elastoplastic.txt}\epdata
+		\begin{tikzpicture}[scale=0.7]
+		\pgfplotstableread[header=true]{sectionR_elastoplastic2.txt}\epdata
 		
 		
 		\begin{axis}[
@@ -1796,7 +1795,8 @@ Finally, the ``non-covered zone'' is defined as the region where the points $(\s
 		%  \node[font=\small,align=center] at (0,2.95) {\title\\$g_{\mathrm{lim}}=\threshold$};
 		  \node[font=\small,align=center] at (0,2.95) {\title};
 		  \foreach \layer in {1,...,11}{
-		    \pgfmathsetmacro{\rad}{1.57+(\layer-1)*0.086}
+		   % \pgfmathsetmacro{\rad}{1.57+(\layer-1)*0.086}
+		  \pgfmathsetmacro{\rad}{1.57+((12-\layer)-1)*0.086}
 		    \draw[black!75,line width=0.35pt] (0,0) circle[radius=\rad cm];
 		  }
 		  \foreach \row in {0,...,79}{
@@ -1807,7 +1807,8 @@ Finally, the ``non-covered zone'' is defined as the region where the points $(\s
 		      \pgfmathtruncatemacro{\gcol}{13*\section+\layer}
 		      \pgfplotstablegetelem{\row}{[index]\gcol}\of\datatable
 		      \let\gvalue\pgfplotsretval
-		      \pgfmathsetmacro{\rad}{1.57+(\layer-1)*0.086}
+		      %\pgfmathsetmacro{\rad}{1.57+(\layer-1)*0.086}
+		      \pgfmathsetmacro{\rad}{1.57+((12-\layer)-1)*0.086}
 		      % All values <= the section's threshold, including -1, are green.
 		      \ifdim\gvalue pt>\threshold pt
 		        \def\pointcolor{red}
@@ -1865,7 +1866,7 @@ As shown in Figure~\ref{fig:g_Marc}, only a small fraction of the observation po
 %
 %\vspace{2cm}
 
-In addition to the above observations, further attention is given to the maximum von Mises stress, which occurs in the surface layer (layer No.~11) of cross-section R, reaching approximately \SI{112.65}{MPa}. On the other hand, the application of Roche's methodology, through Eq.~\ref{eq:estimated_SP_elastoplastic_stress}, yields an estimated elastoplastic stress of $\sigma_{\mathrm{est}}=\SI{112.713}{MPa}$, which is in close agreement with the maximum von Mises stress obtained from the elastoplastic finite element analysis performed using MSC Marc. The relative difference between the two results is approximately 0.056\%. The same procedure is applied to Sections O, P, and Q, with the corresponding results summarized in Table~\ref{tab:Elastoplastic-comparison}. Again, very good agreement is observed between the maximum elastoplastic stresses predicted by Marc and Roche's method for cross-sections located within the elbow region.
+In addition to the above observations, further attention is given to the maximum von Mises stress, which occurs in the surface layer (layer No.~11) of cross-section R, reaching approximately \SI{112.65}{MPa}. On the other hand, the application of Roche's methodology, through Eq.~\ref{eq:estimated_SP_elastoplastic_stress}, yields an estimated elastoplastic stress of $\sigma_{\mathrm{est}}=\SI{112.713}{MPa}$, which is in close agreement with the maximum von Mises stress obtained from the elastoplastic finite element analysis performed using MSC Marc. The relative difference between the two results is approximately 0.056\%. The same procedure is applied to Sections O, P, and Q, with the corresponding results summarized in Table~\ref{tab:Elastoplastic-comparison}. Again, good agreement is observed between the maximum elastoplastic stresses predicted by Marc and Roche's method for cross-sections located within the elbow region.
 \begin{table}[htbp]
 \centering
 \small
@@ -1943,10 +1944,10 @@ g_{\mathrm{reaction}}=\frac{|M^{\mathrm{EP}}_z|}{|M^{\mathrm{E}}_z|}
 \end{equation}
 This ratio applies to the benchmark thermal loading and uses the elastic small-displacement calculation and the elasto-plastic large-strain calculation with follower forces. Using the elastic large-displacement result, \SI{40.53}{kN.m}, gives approximately $0.439$ instead. 
 
-Additionally, the internal bending moment at the midsection of the elbow is \SI{12}{kN.m} in the elastic model and \SI{5.314}{kN.m} in the elastoplastic model. Consequently, the moment reduction factor is given by
+Additionally, the internal bending moment at the midsection of the elbow is \SI{12}{kN.m} in the elastic model and \SI{5.411}{kN.m} in the elastoplastic model. Consequently, the moment reduction factor is given by
 
 \begin{equation}
-g_{\mathrm{moment,\,R}} = \frac{|M^{\mathrm{EP}}_z|}{|M^{\mathrm{E}}_z|} \simeq \frac{\SI{5.314}{kN.m}}{\SI{12}{kN.m}}= 0.443.
+g_{\mathrm{moment,\,R}} = \frac{|M^{\mathrm{EP}}_z|}{|M^{\mathrm{E}}_z|} \simeq \frac{\SI{5.411}{kN.m}}{\SI{12}{kN.m}}= 0.449.
 \end{equation}
 
 Both the reaction moment ratio $g_{\mathrm{reaction}}$ and the Section-R-moment ratio $g_{\mathrm{moment,R}}$ are approximately 0.44, in relatively good agreement with the reference re-abated abatement coefficient $g_{\mathrm{RCC-MRx,re\text{-}abated}}=0.43$ obtained at the mid-elbow Section R (see Eq.~\ref{eq:fe-reconstructed-g}).
@@ -2059,7 +2060,7 @@ $n_0$ & $r_M$ & $g$ & $C_0=5^{n_0}$ & $g$ \\
 
 The contrasting trends show that the apparent sensitivity of $g$ to $n_0$ depends on whether the proof stress is preserved when the curve shape is changed. These are sensitivities of the code calculation, not direct measurements of the elasto-plastic moment reduction. Some calculations extrapolate the Ramberg--Osgood law beyond the \SI{1}{\percent} plastic-strain range specified for the RCC-MRx curve; in particular, very large strains are obtained at low $n_0$. These extrapolations should not be interpreted as validated material behavior.
 
-The reference RCC-MRx curve uses fixed values of $n_0$ and $C_0$, while the proof stress depends on temperature. Experimental identification of Ramberg--Osgood parameters for 316LN has been reported at different temperatures~\cite{Pandey2024}, and other fitted parameters are available for tensile tests at \SI{288}{\celsius}~\cite{Cunto2017}. These results are not directly interchangeable with the RCC-MRx parameters because the material, strain measures and fitting ranges must be considered. Further work could identify curves representative of the material and operating temperature, then assess their effect on $r_M$ and $g$ against consistent elasto-plastic analyses. The present sensitivity study does not quantify that temperature effect or establish the applicability of alternative parameters in a code assessment.
+The reference RCC-MRx curve uses fixed values of $n_0$ and $C_0$, while the proof stress depends on temperature. Experimental identification of Ramberg--Osgood parameters for 316L has been reported at different temperatures~\cite{Pandey2024}, and other fitted parameters are available for tensile tests at \SI{288}{\celsius}~\cite{Cunto2017}. These results are not directly interchangeable with the RCC-MRx parameters because the material, strain measures and fitting ranges must be considered. Further work could identify curves representative of the material and operating temperature, then assess their effect on $r_M$ and $g$ against consistent elasto-plastic analyses. The present sensitivity study does not quantify that temperature effect or establish the applicability of alternative parameters in a code assessment.
 
 The evaluation of global resilience also merits investigation when elastic properties vary along the piping system, for example in multi-material configurations or under temperature gradients. An energy-based formulation may require weighting by local elastic compliance, rather than by stress squared alone as currently prescribed by the code. Under the appropriate assumptions, the two weightings coincide for a uniform Young's modulus. Further work should examine the assumptions involved in reducing the energy expression to a piping formulation, including the influence of Poisson's ratio, and assess the consequences for $r_M$ and $g$.
 
