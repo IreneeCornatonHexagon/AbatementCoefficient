@@ -185,7 +185,7 @@ In the Timoshenko beam formulation used in this work, a two-node spatial element
 
 A conventional beam element does not explicitly represent deformation of the pipe cross-section. This limitation is particularly important for bends: under bending, the initially circular section tends to ovalize, making the bend more flexible than a model that retains an undeformed cross-section. Figures~\ref{fig:vonmises} and~\ref{fig:ovalisation_full} illustrate the effect in a shell model. To account for this additional flexibility in beam-based piping analysis, design codes provide bend flexibility factors.
 
-Early work by von K\'arm\'an~\cite{VonKarman1911} and Hovgaard addressed bend flexibility, and simplified approximations were subsequently developed by Beskin. For the smooth, unpressurized elbow considered in the benchmark, the flexibility factor $k$ is expressed in terms of the non-dimensional flexibility characteristic $h$ as
+Early work by von K\'arm\'an~\cite{VonKarman1911} and Hovgaard~\cite{Hovgaard1927} addressed bend flexibility, and simplified approximations were subsequently developed by Beskin~\cite{Beskin1945}. For the smooth, unpressurized elbow considered in the benchmark, the flexibility factor $k$ is expressed in terms of the non-dimensional flexibility characteristic $h$ as
 \begin{equation}
 h = \frac{t\,R}{r^{2}}, \qquad k = \frac{1.65}{h},
 \label{eq:flexfactor}
@@ -1363,31 +1363,11 @@ The deformed shapes predicted by the elastic and elastoplastic analyses are very
 
 Following the RCC-MRx rules summarized in Section~\ref{sec:rccmrx}, PepS determines a global (maximum) monotonic elastic follow-up factor of $r_M=2.641$. The regulatory abatement coefficient $g$ is then calculated in accordance with RCC-MRx RB 3651.1132, Eq.~\eqref{eq:gfull}, yielding $g=0.324$, which is applied uniformly throughout the entire model. As discussed in Section~\ref{sec:g_regulatory}, RCC-MRx requires the maximum elastic follow-up factor $r_M$ to be retained to satisfy Kachanov's proportional-stress assumption, in accordance with Roche's methodology (see Appendix~\ref{ApdxA}). However, it also prescribes the abatement of the elastic stresses to a specified stress level, $\sigma = \min\left(2\,S^{*}\,\frac{(R_{p0.2})_{\mathrm{mean}}}{(R_{p0.2})_{\min}},\, (R_m)_{\min}\right)$, where $S^{*} = \alpha \left[ 0.426\,(R_{p0.2})_{\min}(\theta_m) + 0.032\,(R_m)_{\min}(\theta_m) \right]$. This procedure is incorporated into the formulation of the abatement coefficient $g$, Eq.~\eqref{eq:gfull}, which is subsequently used in the assessment of $\overline{s_m+s_b}$ stresses, Eq.~\eqref{eq:sm+sb}, against excessive deformation and plastic instability, with allowable stresses directly linked to the prescribed stress level $S^{*}$. This calculation procedure is defined and applied within the RCC-MRx regulatory framework for the assessment of type-P damage modes in piping systems.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.6\textwidth]{figures/g_RCC_MRx_cropped2.pdf}
-\caption{Regulatory abatement procedure prescribed by RCC-MRx RB 3651.1132.}
-\label{fig:abatement_regulatory}
-\end{figure}
-
-
-
-
-
-
 In the context of the present benchmark, the objective is not to reassess the regulatory aspects associated with the abatement coefficient $g$ in RCC-MRx, but rather to evaluate the calculation methodology proposed by Roche. To this end, a "re-abatement" procedure is introduced based on the elastoplastic stresses predicted by Roche's method, with a new formulation of the abatement coefficient $g_{\mathrm{RCC-MRx,re-abated}}$ detailed in Section~\ref{sec:re-abated g}. Unlike the regulatory abatement coefficient $g$, which is based on a prescribed stress level, the re-abated coefficient $g_{\mathrm{RCC-MRx,re-abated}}$ reduces the elastic stresses to the elastoplastic stress levels estimated by Roche's method. Consequently, $g_{\mathrm{RCC-MRx,re-abated}}$ becomes a local coefficient defined for each cross-section and is used as an alternative to the regulatory abatement coefficient $g$ in the analyses presented in Sections~\ref{sec:local_observation} and~\ref{sec:global-indicators}.
-
-\vspace{1cm}
 
 Excessive deformation and plastic instability are global failure modes. However, plastic deformation may develop locally, affecting specific cross-sections or regions within individual cross-sections. Therefore, the analysis considers multiple cross-sections and several points within each cross-section, as described in Section~\ref{sec:selection_analysis_points}.
 
-\vspace{1cm}
-
-
 To enable a quantitative comparison with the re-abated coefficient $g_{\mathrm{RCC-MRx,re-abated}}$, several stress and moment ratios are defined at different scales, ranging from local to global, based on the elastic and elastoplastic solutions obtained from the Marc models presented in Sections~\ref{sec:elastic-analysis} and~\ref{sec:elastoplastic-model}.
-
-\vspace{1cm}
-
 
 Finally, in conventional pressure equipment analysis, stress linearization is commonly employed as part of the assessment methodologies prescribed by design codes to separate membrane, bending, and nonlinear stress components. However, the formulation of shell element 75 assumes a linear strain distribution through the thickness, such that each component of the stress tensor varies linearly through the thickness in the elastic analysis. Consequently, additional stress linearization through the thickness would be redundant. Moreover, the present benchmark aims to establish a direct quantitative relationship between the elastic and elastoplastic solutions, whereas stress linearization is not conventionally applied to elastoplastic analyses. For these reasons, the present benchmark uses von Mises stresses and other observation parameters, rather than linearized stresses.
 
@@ -2890,6 +2870,16 @@ The elastoplastic solution obtained using MSC Marc is: $\sigma_{Marc}=90.3\mathr
 Th.~von K\'arm\'an,
 \emph{On the deformation of thin-walled tubes, in particular resilient expansion bends},
 Journal of the Association of German Engineers, Vol.~55, pp.~1889--1895, 1911.
+
+\bibitem{Hovgaard1927}
+W.~Hovgaard,
+\emph{The Elastic Deformation of Pipe-Bends},
+Journal of Mathematics and Physics, Vol.~6, pp.~69--118, 1927. doi:10.1002/sapm19276169.
+
+\bibitem{Beskin1945}
+L.~Beskin,
+\emph{Bending of Curved Thin Tubes},
+Journal of Applied Mechanics, Vol.~12, No.~1, pp.~A1--A7, 1945. doi:10.1115/1.4009414.
 
 \bibitem{Markl1955}
 A.R.C.~Markl,
