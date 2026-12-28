@@ -1866,7 +1866,7 @@ As shown in Figure~\ref{fig:g_Marc}, only a small fraction of the observation po
 %
 %\vspace{2cm}
 
-In addition to the above observations, further attention is given to the maximum von Mises stress, which occurs in the surface layer (layer No.~11) of cross-section R, reaching approximately \SI{112.65}{MPa}. On the other hand, the application of Roche's methodology, through Eq.~\ref{eq:estimated_SP_elastoplastic_stress}, yields an estimated elastoplastic stress of $\sigma_{\mathrm{est}}=\SI{112.713}{MPa}$, which is in close agreement with the maximum von Mises stress obtained from the elastoplastic finite element analysis performed using MSC Marc. The relative difference between the two results is approximately 0.056\%. The same procedure is applied to Sections O, P, and Q, with the corresponding results summarized in Table~\ref{tab:Elastoplastic-comparison}. Again, good agreement is observed between the maximum elastoplastic stresses predicted by Marc and Roche's method for cross-sections located within the elbow region.
+In addition to the above observations, further attention is given to the maximum von Mises stress, which occurs in the inner surface layer (layer No.~11) of cross-section R, reaching approximately \SI{112.65}{MPa}. On the other hand, the application of Roche's methodology, through Eq.~\ref{eq:estimated_SP_elastoplastic_stress}, yields an estimated elastoplastic stress of $\sigma_{\mathrm{est}}=\SI{112.713}{MPa}$, which is in close agreement with the maximum von Mises stress obtained from the elastoplastic finite element analysis performed using MSC Marc. The relative difference between the two results is approximately 0.056\%. The same procedure is applied to Sections O, P, and Q, with the corresponding results summarized in Table~\ref{tab:Elastoplastic-comparison}. Again, good agreement is observed between the maximum elastoplastic stresses predicted by Marc and Roche's method for cross-sections located within the elbow region.
 \begin{table}[htbp]
 \centering
 \small
@@ -1944,10 +1944,10 @@ g_{\mathrm{reaction}}=\frac{|M^{\mathrm{EP}}_z|}{|M^{\mathrm{E}}_z|}
 \end{equation}
 This ratio applies to the benchmark thermal loading and uses the elastic small-displacement calculation and the elasto-plastic large-strain calculation with follower forces. Using the elastic large-displacement result, \SI{40.53}{kN.m}, gives approximately $0.439$ instead. 
 
-Additionally, the internal bending moment at the midsection of the elbow is \SI{12}{kN.m} in the elastic model and \SI{5.411}{kN.m} in the elastoplastic model. Consequently, the moment reduction factor is given by
+Additionally, the internal bending moment at the midsection of the elbow is \SI{12.04}{kN.m} in the elastic model and \SI{5.411}{kN.m} in the elastoplastic model. Consequently, the moment reduction factor is given by
 
 \begin{equation}
-g_{\mathrm{moment,\,R}} = \frac{|M^{\mathrm{EP}}_z|}{|M^{\mathrm{E}}_z|} \simeq \frac{\SI{5.411}{kN.m}}{\SI{12}{kN.m}}= 0.449.
+g_{\mathrm{moment,\,R}} = \frac{|M^{\mathrm{EP}}_z|}{|M^{\mathrm{E}}_z|} \simeq \frac{\SI{5.411}{kN.m}}{\SI{12.04}{kN.m}}= 0.449.
 \end{equation}
 
 Both the reaction moment ratio $g_{\mathrm{reaction}}$ and the Section-R-moment ratio $g_{\mathrm{moment,R}}$ are approximately 0.44, in relatively good agreement with the reference re-abated abatement coefficient $g_{\mathrm{RCC-MRx,re\text{-}abated}}=0.43$ obtained at the mid-elbow Section R (see Eq.~\ref{eq:fe-reconstructed-g}).
