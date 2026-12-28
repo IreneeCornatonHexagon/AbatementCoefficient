@@ -185,7 +185,7 @@ In the Timoshenko beam formulation used in this work, a two-node spatial element
 
 A conventional beam element does not explicitly represent deformation of the pipe cross-section. This limitation is particularly important for bends: under bending, the initially circular section tends to ovalize, making the bend more flexible than a model that retains an undeformed cross-section. Figures~\ref{fig:vonmises} and \ref{fig:ovalisation_full} illustrate the effect in a shell model. To account for this additional flexibility in beam-based piping analysis, design codes provide bend flexibility factors.
 
-Early work by von K\'arm\'an and Hovgaard addressed bend flexibility, and simplified approximations were subsequently developed by Beskin. For the smooth, unpressurized elbow considered in the benchmark, the flexibility factor $k$ is expressed in terms of the non-dimensional flexibility characteristic $h$ as
+Early work by von K\'arm\'an~\cite{VonKarman1911} and Hovgaard addressed bend flexibility, and simplified approximations were subsequently developed by Beskin. For the smooth, unpressurized elbow considered in the benchmark, the flexibility factor $k$ is expressed in terms of the non-dimensional flexibility characteristic $h$ as
 \begin{equation}
 h = \frac{t\,R}{r^{2}}, \qquad k = \frac{1.65}{h},
 \label{eq:flexfactor}
@@ -815,7 +815,7 @@ Figure~\ref{fig:roche-graphical} illustrates this construction for a uniaxial re
 \node[anchor=west] at (7.0,0.15) {$\displaystyle r_M=-\frac{1}{\tan\theta}=-\frac{E}{d\sigma/d\varepsilon}=\frac{T}{t}-1$};
 \end{tikzpicture}%
 }
-\caption{Schematic elastic-follow-up construction, adapted from the technical note \cite{RochePipeStressNote}. The red line connects the elastic and elastoplastic states and extends to $Q$; its physical stress--strain slope is $-E/r_M$. The angle $\theta$ is measured clockwise, with axis scales chosen so that $\sigma_0$ and $\varepsilon_0$ have equal displayed lengths.}
+\caption{Schematic elastic-follow-up construction. The red line connects the elastic and elastoplastic states and extends to $Q$; its physical stress--strain slope is $-E/r_M$. The angle $\theta$ is measured clockwise, with axis scales chosen so that $\sigma_0$ and $\varepsilon_0$ have equal displayed lengths.}
 \label{fig:roche-graphical}
 \end{figure}
 
@@ -2899,11 +2899,6 @@ W.C.~Young, R.G.~Budynas,
 \emph{Roark's Formulas for Stress and Strain},
 7th edition, McGraw-Hill, New York, 2002.
 
-\bibitem{MillardRoche1981}
-A.~Millard, R.~Roche,
-\emph{Propagation of Ovalization along Straight Pipes and Elbows},
-International Conference on Structural Mechanics in Reactor Technology (SMiRT), 1981.
-
 \bibitem{Roche1981EFU}
 R.L.~Roche,
 \emph{Appraisal of Elastic Follow Up},
@@ -2918,19 +2913,6 @@ CEA-N-2456, Commissariat \`a l'\'energie atomique, December 1985.
 R.L.~Roche,
 \emph{Analyse à la fatigue -- Détermination de la variation réelle de deformation à partir d'un calcul élastique (facteur Ke))},
 1987.
-
-\bibitem{RochePipeStressNote}
-T.P.,
-\emph{Mathematical demonstrations for Roland Roche's method},
-internal technical note, May 2026.
-
-\bibitem{Flejou2024}
-J.-L.~Fl\'ejou,
-\emph{``Exact'' beam elements},
-Code\_Aster reference manual, Fascicule r3.08, 2024.
-
-\bibitem{NASAn1930}
-NASA Technical Reports Server, \url{https://ntrs.nasa.gov/citations/19930081614}.
 
 \bibitem{RCCMRx}
 AFCEN, \emph{RCC-MRx: Design and Construction Rules for Mechanical Components of Nuclear Installations},
