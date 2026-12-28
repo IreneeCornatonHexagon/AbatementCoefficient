@@ -1495,7 +1495,7 @@ The following analysis considers the purely elastic PepS results, including the 
 \label{eq:fe-reference-stress}
 \end{equation}
 
-Applying the code provisions given by Equations~\eqref{eq:rM_code} and~\eqref{eq:Tglobal} (see also Appendix~\ref{ApdxA}), PepS determines an elastic follow-up factor of $r_M=2.641$.
+For the planar case considered here, under pure bending, the torsional moment $m_1$ vanishes, so only the bending term of Equation~\eqref{eq:Tglobal} contributes. Applying the code provisions given by Equations~\eqref{eq:rM_code} and~\eqref{eq:Tglobal} (see also Appendix~\ref{ApdxA}), PepS determines an elastic follow-up factor of $r_M=2.641$.
 The corresponding elastoplastic stress is obtained by solving the elastic-follow-up compatibility relation together with the Ramberg-Osgood law of Eq.~\eqref{eq:RO}:
 \begin{equation}
 \frac{\sigma_{0,\mathrm{ref}}/E-\varepsilon(\sigma)}
@@ -1511,7 +1511,7 @@ with $E=\SI{155}{GPa}$, $C_0=1.198$, $n_0=0.1125$, and $R_{p0.2,\mathrm{mean}}=\
 Thus, the application of Roche's methodology, as adopted in RCC-MRx, yields an estimated elastoplastic stress of $\sigma_{\mathrm{est}}=\SI{112.713}{MPa}$, corresponding to point \textbf{SP} in Figure~\ref{fig:deviation}.
 
 
-For reference, the regulatory abatement coefficient $g$, as prescribed by RCC-MRx RB~3651.1132, is recalled as follows:
+For reference, the regulatory coefficient $g$ (RCC-MRx RB~3651.1132) is given by:
 
 \begin{equation} 
 g \;=\; \frac{(\sigma-\sigma_P)(1+r_M)} {E\left[\varepsilon_{M,p}(\sigma)-\varepsilon_{M,p}(\sigma_P)\right] + (\sigma-\sigma_P)(1+r_M)},
@@ -1519,7 +1519,7 @@ g \;=\; \frac{(\sigma-\sigma_P)(1+r_M)} {E\left[\varepsilon_{M,p}(\sigma)-\varep
 \end{equation} 
 with $\sigma = \min\left(2\,S^{*}\,\frac{(R_{p0.2})_{\mathrm{mean}}}{(R_{p0.2})_{\min}},\, (R_m)_{\min}\right)$, and $S^{*} = \alpha \left[ 0.426\,(R_{p0.2})_{\min}(\theta_m) + 0.032\,(R_m)_{\min}(\theta_m) \right]$.
 
-As shown in Eq.~\eqref{eq:gfull2}, for the assessment of $\overline{s_m+s_b}$ stresses, RCC-MRx does not reduce the elastic stresses to the elastoplastic stress levels, but rather to a prescribed stress level $\sigma$, which depends solely on material properties and temperature. Consequently, a direct comparison between the results obtained from the detailed Marc finite element model and the regulatory abatement coefficient $g=0.324$ is not meaningful in the context of the present benchmark, since the allowable limit for $\overline{s_m+s_b}$ stresses is not considered in the analysis.
+As shown in Eq.~\eqref{eq:gfull2}, for the assessment of $\overline{s_m+s_b}$ stresses, RCC-MRx reduces the elastic stresses to a prescribed level $\sigma$, which depends only on material properties and temperature, not to elastoplastic levels. A direct comparison of the Marc results with $g=0.324$ is therefore not meaningful, since the allowable limit for $\overline{s_m+s_b}$ stresses is not considered.
 
 Therefore, to evaluate the suitability of Roche's method for quantifying elastic follow-up, a ``re-abatement'' procedure is proposed within the framework of the present benchmark, based on the elastoplastic stress estimated by Roche's method $\sigma_{\mathrm{est}}$. Specifically, the stress term $\sigma$ in Eq.~\eqref{eq:gfull} is replaced by the estimated elastoplastic stress $\sigma_{\mathrm{est}}=\SI{112.713}{MPa}$. For the present benchmark, $\sigma_P=0$; therefore, Eq.~\eqref{eq:gfull} reduces to
 
@@ -1534,7 +1534,7 @@ g_{\mathrm{RCC-MRx,\,re\text{-}abated}}= \frac{\sigma_{\mathrm{VM}}^{EP}(\text{p
 \label{eq:g_adapted}
 \end{equation}
 
-Based on this relationship, $g_{\mathrm{RCC-MRx,re\text{-}abated}}$ is used as the reference criterion for the analyses presented in the remainder of this section.
+Based on this relationship, $g_{\mathrm{RCC-MRx,re\text{-}abated}}$ is the reference criterion below.
 
 
 \newpage
