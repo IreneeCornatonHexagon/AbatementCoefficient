@@ -521,7 +521,7 @@ Figure~\ref{fig:RO-n0-parametric} compares the benchmark curve with lower values
 
 \subsubsection{Three beams illustration}
 
-To illustrate elastic follow-up, Roland L. Roche \cite{Roche1987} proposed a test involving three bars of identical geometry. Bar 1 is subjected to a primary load, while Bar 2 is subjected to a secondary load. Bar 3 is identical to the other two bars but is connected to an additional spring and is also subjected to a secondary load. In his conclusions, Roland L. Roche showed that Bar 3, although subjected only to a secondary load, exhibits an intermediate behavior between those associated with purely primary and purely secondary loading. With our own selected beam geometry and material, the test is reproduced and shown in figure \ref{fig:3beams}; detailed calculations are given in Appendix~\ref{application_roche}. \\
+To illustrate elastic follow-up, Roland L. Roche \cite{Roche1987} proposed a test involving three bars of identical geometry. Bar 1 is subjected to a primary load, while Bar 2 is subjected to a secondary load. Bar 3 is identical to the other two bars but is connected to an additional spring and is also subjected to a secondary load. In his conclusions, Roland L. Roche showed that Bar 3, although subjected only to a secondary load, exhibits an intermediate behavior between those associated with purely primary and purely secondary loading. With our own selected beam geometry and material, the test is reproduced and shown in figure \ref{fig:3beams}; detailed calculations are given in Appendix~\ref{ApdxB}. \\
 
  \begin{figure}[htbp] 
 \centering 
@@ -622,7 +622,7 @@ When the Ramberg--Osgood plasticity law described in Section~\ref{sec:RO} is int
 
 Beam 3 in the preceding example can be regarded as a simplified representation of a piping structure. The common section represents a region where plasticity develops because of stress concentrations at local weak points in the structure. In reality, these vulnerable locations are not only subjected to direct local loading, but are also influenced by loads transferred through the surrounding parts of the piping system. These less vulnerable regions experience lower stress levels and therefore remain entirely within the elastic regime. In this context, the response of weak regions to imposed displacements may differ from that of an isolated section because of the elastic response of the surrounding structure (represented by the spring). \\
 
-In the example shown in figure \ref{fig:deviation}, the spring section has a relatively small stiffness compared with that of the common section, i.e., $k_{spring}=\frac{1}{4}k_{section}$ (see Appendix~\ref{application_roche}). This stiffness $k_{spring}$ might be viewed as representing a long adjacent piping segment containing several loops, which significantly reduces its overall stiffness. It is also worth noting that the spring section imposes a boundary condition for the common section. Owing to the flexibility of the surrounding piping, plastic deformation is more likely to develop in the weak zone (the common section). As a result, the position of point \textbf{SP} deviates from its initially predicted location (point \textbf{S}) under the applied secondary load. The displacement remains imposed at the boundary, but the deformation of the weak section is not fixed independently of the surrounding spring. \\
+In the example shown in figure \ref{fig:deviation}, the spring section has a relatively small stiffness compared with that of the common section, i.e., $k_{spring}=\frac{1}{4}k_{section}$ (see Appendix~\ref{ApdxB}). This stiffness $k_{spring}$ might be viewed as representing a long adjacent piping segment containing several loops, which significantly reduces its overall stiffness. It is also worth noting that the spring section imposes a boundary condition for the common section. Owing to the flexibility of the surrounding piping, plastic deformation is more likely to develop in the weak zone (the common section). As a result, the position of point \textbf{SP} deviates from its initially predicted location (point \textbf{S}) under the applied secondary load. The displacement remains imposed at the boundary, but the deformation of the weak section is not fixed independently of the surrounding spring. \\
 Moreover, if the spring stiffness is almost zero, plastic deformation can develop with little restraint in the weak zone. As a result, point \textbf{SP} converges toward the position of point \textbf{P} (the purely primary-load case), and Beam~3 exhibits essentially the same response as Beam~1. Conversely, if the surrounding structure is very stiff (with an almost infinite stiffness), the weak zone is strongly constrained and plasticity develops in a more controlled manner. In this case, point \textbf{SP} approaches the position of point \textbf{S} (the purely secondary-load case) on the elastoplastic curve, and Beam~3 exhibits essentially the same response as Beam~2. \\
 
 
@@ -714,7 +714,7 @@ Similarly, for point D, the initial spring stiffness is reduced to \(k/16\), and
 The three-beam example and additional parametric investigations (Figures~\ref{fig:deviation} and \ref{fig:parametric-EFU}) illustrates the limitations of the conventional secondary-stress concept in the presence of elastic follow-up effects. The spring stiffness, represented in Figure~\ref{fig:parametric-EFU}, significantly influences the elastoplastic response of the weak links. However, spring stiffness itself is not a general parameter for quantifying elastic follow-up in complex piping systems. 
 
 
-For a simple configuration characterized by a uniform stress distribution, Roche~\cite{Roche1987} proposed an energy-based approach, relying on the principle of virtual work, to establish a correlation between the elastic and elastoplastic solutions. This approach ultimately led to the introduction of the elastic follow-up factor $r_M$ (see Figure~\ref{fig:parametric-EFU}), which quantifies the extent to which secondary stresses deviate from their idealized behavior. The details of this calculation methodology are presented in Appendix~\ref{sec:firstApproach}, while numerical applications are provided in Appendix~\ref{application_roche}.
+For a simple configuration characterized by a uniform stress distribution, Roche~\cite{Roche1987} proposed an energy-based approach, relying on the principle of virtual work, to establish a correlation between the elastic and elastoplastic solutions. This approach ultimately led to the introduction of the elastic follow-up factor $r_M$ (see Figure~\ref{fig:parametric-EFU}), which quantifies the extent to which secondary stresses deviate from their idealized behavior. The details of this calculation methodology are presented in Appendix~\ref{sec:firstApproach}, while numerical applications are provided in Appendix~\ref{ApdxB}.
 
 However, a more fundamental measure is required to characterize the phenomenon independently of a particular mechanical idealization. In the next section, the concept of elastic follow-up is revisited from a more general perspective, and a suitable quantification method is introduced.
 
@@ -734,7 +734,7 @@ However, a more fundamental measure is required to characterize the phenomenon i
 \label{sec:rccmrx}
 % =============================================================================
 
-The RCC-MRx monotonic elastic follow-up factor relates the local response to the behavior of the whole piping system. The simplified derivations and their assumptions are retained for review in Appendix~\ref{ApdxB}.
+The RCC-MRx monotonic elastic follow-up factor relates the local response to the behavior of the whole piping system. The simplified derivations and their assumptions are retained for review in Appendix~\ref{ApdxA}.
 
 RB~3643.31 characterizes the monotonic elastic follow-up factor at a section using the elastic state $(\sigma_{\mathrm{el}},\varepsilon_{\mathrm{el}})$ and the corresponding monotonic stress and strain $(\sigma,\varepsilon)$:
 \begin{equation}
@@ -975,7 +975,7 @@ The ratio of mean to minimum proof stress is taken as 1.25 unless another value 
 With this calculation procedure, only elastic analyses are required to evaluate both the elastic follow-up factor \(r_M\) and the abatement coefficient \(g\).
 
 In Figure \ref{fig:rccmrx-official}, for a given material at a given temperature, points A and B are fixed. The position of point C is a function of \(g\). RCC-MRx requires the use of the maximum elastic follow-up factor \(r_M\). Consequently, \(\sigma_C\) is minimized, leading to the maximum value of \[ g=\frac{\sigma-\sigma_P}{\sigma_C-\sigma_P}. \] The coefficient \(g\) is subsequently applied to the displacement-controlled moments when assessing the $\overline{s_m+s_b}$ stress limits.
-This procedure is consistent with the Kachanov hypothesis adopted by Roland L. Roche (see Appendix \ref{ApdxB}), which relates elastic stresses to elastoplastic stresses through a homogeneous coefficient assumed to be constant throughout the structure. The assessment of excessive deformation and plastic instability, which are global failure modes, is therefore consistent with this global stress assumption.
+This procedure is consistent with the Kachanov hypothesis adopted by Roland L. Roche (see Appendix \ref{ApdxA}), which relates elastic stresses to elastoplastic stresses through a homogeneous coefficient assumed to be constant throughout the structure. The assessment of excessive deformation and plastic instability, which are global failure modes, is therefore consistent with this global stress assumption.
 
 
 
@@ -1068,7 +1068,7 @@ Ramberg--Osgood parameter, $n_0$ & 0.1125 \\
 \newpage
 Two independent numerical models are used and cross-checked:
 \begin{itemize}
-    \item \textbf{MSC~Marc}, Figure \ref{fig:Marc}, a shell finite-element large strain model using bilinear thick-shell elements (four-node, Marc Element~75), in which elbow ovalization is captured directly by the shell discretization rather than through an analytical flexibility factor. This element uses bilinear interpolation of coordinates, displacements and rotations, with membrane strains from the displacement field and curvatures from the rotation field; transverse shear strains are evaluated at the mid-edges and interpolated to the Gauss integration points, giving an efficient element that remains accurate in the thin-shell limit while avoiding tying constraints at plate intersections. At both ends of the model, reference nodes are coupled to the corresponding shell nodes through RBE2 rigid-body elements, as shown in Figure~\ref{fig:shell-mesh-views}. RBE2 links can locally generate spurious over-stiffening and stress concentrations; this is considered acceptable here because stresses are not examined at the anchor points themselves (only the elbow region is of interest for stress results), so that the simpler RBE2 connection is preferred over an RBE3 connection. 
+    \item \textbf{MSC~Marc}, Figure \ref{fig:Marc}, a shell finite-element large strain model using bilinear thick-shell elements (four-node, Marc Element~75), in which elbow ovalization is captured directly by the shell discretization rather than through an analytical flexibility factor. This element uses bilinear interpolation of coordinates, displacements and rotations, with membrane strains from the displacement field and curvatures from the rotation field; transverse shear strains are evaluated at the mid-edges and interpolated to the Gauss integration points, giving an efficient element that remains accurate in the thin-shell limit while avoiding tying constraints at plate intersections. At both ends of the model, reference nodes are coupled to the corresponding shell nodes through RBE2 rigid-body elements, as shown in Figure~\ref{fig:shell-mesh-views}. RBE2 links can locally generate spurious over-stiffening and stress concentrations; this is considered acceptable here because stresses are not examined at the anchor points themselves (only the elbow region is of interest for stress results), so that RBE2 is used here instead of RBE3. 
 \begin{figure}[H] %[htbp]
 \centering
 \includegraphics[width=0.6\textwidth]{figures/mesh.png}   %0.82
@@ -1088,7 +1088,7 @@ Two independent numerical models are used and cross-checked:
 \vspace{1.5\baselineskip}
 The critical region of this structure lies within the elbow. Under large thermal expansion loading, the initially circular cross-section becomes elongated and ovalized, resulting in changes to the moments of inertia that directly affect the elbow stiffness. 
 
-The two models are calibrated against one another on a purely elastic basis. Because the beam model represents elbow ovalization only through the analytical flexibility factor $k$, which reduces the section moments of inertia $I_y$ and $I_z$, whereas the shell model captures it directly through the finite-element discretization, the anchor reaction moment (at the RBE2 master node) is used as the key comparison quantity, since it is highly sensitive to the overall flexibility of the system. 
+The two models are calibrated against one another on a purely elastic basis. Because the beam model represents elbow ovalization only through the analytical flexibility factor $k$, which reduces the section moments of inertia $I_y$ and $I_z$, whereas the shell model captures it directly through the finite-element discretization, the anchor reaction moment (at the RBE2 reference node) is used as the key comparison quantity, since it is highly sensitive to the overall flexibility of the system. 
 
 Without the section moment of inertia correction ($k=1$), the PepS beam model predicts a reaction moment of 56\,702~N.m. In contrast, by applying the flexibility factor $k=10.1717$ (Equation~\ref{eq:flexfactor}), the increased flexibility of the elbow is taken into account, reducing the reaction moment to 39\,632~N.m. On the other hand, the MSC Marc shell model was analyzed using several mesh densities and was found to converge with 80 elements along the circumferential direction (see Figure~\ref{fig:shell-mesh-views}). The final MSC Marc model predicts a reaction moment of 40\,527~N.m with large displacements (40\,290~N.m with small displacements), which is in good agreement with the PepS beam model including the flexibility correction. All results are summarized in Table~\ref{tab:elastic-calib}.
 
@@ -1359,7 +1359,7 @@ The deformed shapes predicted by the elastic and elastoplastic analyses are very
 \subsection{Observations and discussions}
 \label{sec:discussion}
 
-Following the RCC-MRx rules summarized in Section~\ref{sec:rccmrx}, PepS determines a global (maximum) monotonic elastic follow-up factor of $r_M=2.641$. The regulatory abatement coefficient $g$ is then calculated in accordance with RCC-MRx RB 3651.1132 (Eq.~\ref{eq:gfull}), yielding $g=0.324$, which is applied uniformly throughout the entire model. As discussed in Section~\ref{sec:g_regulatory}, RCC-MRx requires the maximum elastic follow-up factor $r_M$ to be retained to satisfy Kachanov's proportional-stress assumption, in accordance with Roche's methodology (see Appendix~\ref{ApdxB}). However, it also prescribes the abatement of the elastic stresses to a specified stress level, $\sigma = \min\left(2\,S^{*}\,\frac{(R_{p0.2})_{\mathrm{moy}}}{(R_{p0.2})_{\min}},\, (R_m)_{\min}\right)$, where $S^{*} = \alpha \left[ 0.426\,(R_{p0.2})_{\min}(\theta_m) + 0.032\,(R_m)_{\min}(\theta_m) \right]$. This procedure is incorporated into the formulation of the abatement coefficient $g$ (Eq.~\ref{eq:gfull}), which is subsequently used in the assessment of $\overline{s_m+s_b}$ stresses (Eq.~\ref{eq:sm+sb}) against excessive deformation and plastic instability, with allowable stresses directly linked to the prescribed stress level $S^{*}$. This calculation procedure is defined and applied within the RCC-MRx regulatory framework for the assessment of type-P damage modes in piping systems.
+Following the RCC-MRx rules summarized in Section~\ref{sec:rccmrx}, PepS determines a global (maximum) monotonic elastic follow-up factor of $r_M=2.641$. The regulatory abatement coefficient $g$ is then calculated in accordance with RCC-MRx RB 3651.1132 (Eq.~\ref{eq:gfull}), yielding $g=0.324$, which is applied uniformly throughout the entire model. As discussed in Section~\ref{sec:g_regulatory}, RCC-MRx requires the maximum elastic follow-up factor $r_M$ to be retained to satisfy Kachanov's proportional-stress assumption, in accordance with Roche's methodology (see Appendix~\ref{ApdxA}). However, it also prescribes the abatement of the elastic stresses to a specified stress level, $\sigma = \min\left(2\,S^{*}\,\frac{(R_{p0.2})_{\mathrm{moy}}}{(R_{p0.2})_{\min}},\, (R_m)_{\min}\right)$, where $S^{*} = \alpha \left[ 0.426\,(R_{p0.2})_{\min}(\theta_m) + 0.032\,(R_m)_{\min}(\theta_m) \right]$. This procedure is incorporated into the formulation of the abatement coefficient $g$ (Eq.~\ref{eq:gfull}), which is subsequently used in the assessment of $\overline{s_m+s_b}$ stresses (Eq.~\ref{eq:sm+sb}) against excessive deformation and plastic instability, with allowable stresses directly linked to the prescribed stress level $S^{*}$. This calculation procedure is defined and applied within the RCC-MRx regulatory framework for the assessment of type-P damage modes in piping systems.
 
 \begin{figure}[htbp]
 \centering
@@ -1513,7 +1513,7 @@ The following analysis considers the purely elastic PepS results, including the 
 \label{eq:fe-reference-stress}
 \end{equation}
 
-Applying the code provisions given by Equations~\eqref{eq:rM_code} and~\eqref{eq:Tglobal} (see also Appendix~\ref{ApdxB}), PepS determines an elastic follow-up factor of $r_M=2.641$.
+Applying the code provisions given by Equations~\eqref{eq:rM_code} and~\eqref{eq:Tglobal} (see also Appendix~\ref{ApdxA}), PepS determines an elastic follow-up factor of $r_M=2.641$.
 The corresponding elasto-plastic stress is obtained by solving the elastic-follow-up compatibility relation together with the Ramberg--Osgood law of Eq.~\eqref{eq:RO}:
 \begin{equation}
 \frac{\sigma_{0,\mathrm{ref}}/E-\varepsilon(\sigma)}
@@ -1942,7 +1942,7 @@ g_{\mathrm{reaction}}=\frac{|M^{\mathrm{EP}}_z|}{|M^{\mathrm{E}}_z|}
 \simeq\frac{\SI{17.81}{kN.m}}{\SI{40.29}{kN.m}}=0.442.
 \label{eq:g-reaction}
 \end{equation}
-This ratio applies to the benchmark thermal loading and uses the elastic small-displacement calculation and the elasto-plastic large-strain calculation with follower forces. Using the elastic large-displacement result, \SI{40.53}{kN.m}, gives approximately $0.439$ instead. 
+This ratio applies to the benchmark thermal loading and uses the elastic small-displacement calculation and the elasto-plastic large-strain calculation. Using the elastic large-displacement result, \SI{40.53}{kN.m}, gives approximately $0.439$ instead. 
 
 Additionally, the internal bending moment at the midsection of the elbow is \SI{12.04}{kN.m} in the elastic model and \SI{5.411}{kN.m} in the elastoplastic model. Consequently, the moment reduction factor is given by
 
@@ -2083,7 +2083,7 @@ The authors thank Cadence for providing the MSC Marc software (\href{http://www.
 
 
 \section{\texorpdfstring{}{Appendix \thesection: }Definition of elastic follow-up factor}
-\label{ApdxB}
+\label{ApdxA}
 
 The first assumption pertains to loading-path nonlinearity and is based on Kachanov's hypothesis of a radially proportional (self-similar) stress redistribution:
 \begin{equation}
@@ -2436,9 +2436,9 @@ For practical use, Roche considers the factor $2(1+\nu)/3$ sufficiently close to
 %
 %Local resilience and global resilience are indicators of the inverse degree of plasticity present in a structure, at the local and global scales, respectively. Of particular interest is the fact that both \(t\) and \(T\) are determined solely from the results of a linear elastic analysis (point \textbf{E}). In other words, determining \(r_M\) requires only a linear elastic analysis together with knowledge of the material's plastic constitutive law.
 %
-%Knowing \(r_M\), which corresponds to the inverse of the slope of the EFU segment (see Figure \ref{fig:deviation}), and using the Ramberg--Osgood relation implicitly defines a system of two equations. Solving this system makes it possible to determine the position of point \textbf{SP} from the elastic solution represented by point \textbf{E}. The detailed calculations are provided in Appendix \ref{application_roche}.
+%Knowing \(r_M\), which corresponds to the inverse of the slope of the EFU segment (see Figure \ref{fig:deviation}), and using the Ramberg--Osgood relation implicitly defines a system of two equations. Solving this system makes it possible to determine the position of point \textbf{SP} from the elastic solution represented by point \textbf{E}. The detailed calculations are provided in Appendix \ref{ApdxB}.
 %
-%Moreover, the elastic follow-up factor \(r_M\) provides a means of quantifying the degree of elastic follow-up in a generalized piping system without explicitly considering spring stiffness. The higher the value of \(r_M\), the greater the degree of elastic follow-up present in the structure. The parametric study of the spring effect presented in Figure \ref{fig:parametric-EFU} is revisited in Appendix \ref{application_roche}, this time using \(r_M\) as the observing parameter. The results demonstrate that, for the simple case of a straight pipe with a variable cross-section, the objective outlined at the end of §\ref{sec:EFF} is indeed achieved.
+%Moreover, the elastic follow-up factor \(r_M\) provides a means of quantifying the degree of elastic follow-up in a generalized piping system without explicitly considering spring stiffness. The higher the value of \(r_M\), the greater the degree of elastic follow-up present in the structure. The parametric study of the spring effect presented in Figure \ref{fig:parametric-EFU} is revisited in Appendix \ref{ApdxB}, this time using \(r_M\) as the observing parameter. The results demonstrate that, for the simple case of a straight pipe with a variable cross-section, the objective outlined at the end of §\ref{sec:EFF} is indeed achieved.
 %
 %
 %
@@ -2688,7 +2688,7 @@ For practical use, Roche considers the factor $2(1+\nu)/3$ sufficiently close to
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 \section{\texorpdfstring{}{Appendix \thesection: }Applications of Roche's method}
-\label{application_roche}
+\label{ApdxB}
 In this section, the parametric analysis of spring stiffness (Figure~\ref{fig:parametric-EFU}) is revisited, but this time the elastic follow-up is quantified using the factor \(r_M\). Because Beam~3 behaves primarily in axial loading, the first approach proposed by Roland L. Roche, presented in \S\ref{sec:firstApproach}, is used here. \\
 
 The spring has a different effective Young's modulus from the common section. The calculations therefore use the general energy-weighted definition \(T=\int \sigma_0\varepsilon_0 A\,ds/\int \sigma_0\varepsilon_0^p A\,ds\), with \(\varepsilon_0=\sigma_0/E_{\mathrm{local}}\), rather than the homogeneous-modulus form of Eq.~\eqref{eq:Tglobal}.
