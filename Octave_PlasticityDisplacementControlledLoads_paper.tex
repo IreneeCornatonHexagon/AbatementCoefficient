@@ -1000,7 +1000,7 @@ The piping configuration and finite-element models are shown in Figure~\ref{fig:
 
 The geometry, boundary conditions and thermal loading are summarized in Table~\ref{tab:case-geometry-loading}.
 
-The piping is made of material A3.3S (RCC-MRx 2022 Edition), the group for solution-annealed austenitic stainless steels in the 316L family, including X2CrNiMo17-12-2, X2CrNiMo17-12-3 and X2CrNiMo18-14-3 (Section III, Tome 1, Subsection Z, Appendix A3.3S). The nonlinear constitutive curve used below is specifically parameterized from 316L tensile data at \SI{550}{\celsius}; thus A3.3S is the code property-group designation, while 316L identifies the material dataset used in the analysis. The properties used for the benchmark at \SI{550}{\celsius} are listed in Table~\ref{tab:case-material}. The elastic analysis uses only the elastic and thermal properties; the Ramberg-Osgood parameters apply to the subsequent elastoplastic analysis.
+The piping is made of material A3.3S (RCC-MRx 2022 Edition), the group for solution-annealed austenitic stainless steels in the 316L family, including X2CrNiMo17-12-2, X2CrNiMo17-12-3 and X2CrNiMo18-14-3 (Section III, Tome 1, Subsection Z, Appendix A3.3S). The nonlinear constitutive curve used below is the RCC-MRx Ramberg-Osgood curve of group A3.3S at \SI{550}{\celsius} (fixed parameters, Eq.~\eqref{eq:RO}). The analysed material is 316L, which belongs to this group. The properties used for the benchmark at \SI{550}{\celsius} are listed in Table~\ref{tab:case-material}. The elastic analysis uses only the elastic and thermal properties; the Ramberg-Osgood parameters apply to the subsequent elastoplastic analysis.
 
  \begin{figure}[htbp] 
 \centering 
